@@ -9,7 +9,7 @@
       "rationale": "Prevents temporal boundary contamination without claiming live detection or assuming identical dataset policies."
     }
   },
-  "closure_verdict": "PENDING_RESEARCHER_REVIEW",
+  "closure_verdict": "PASS_RESEARCHER_APPROVED",
   "content_classification": {
     "approved_design": "A17-A18 and 70 operational policies; no claim they are empirical findings.",
     "derived": "Arithmetic reconciliations explicitly identified as derived from measured counts.",
@@ -1298,7 +1298,7 @@
     "hash_semantics": "Hashes establish reproducibility and consistency, not cryptographic authentication.",
     "root_distinction": "The current root index is the Phase 2 closure snapshot, not permanently frozen: later explicitly authorized validation/test preparation may update only the root index and must not modify frozen train artifacts or exclusions.",
     "root_manifest_snapshot_sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
-    "train_partition": "immutable after researcher approval"
+    "train_partition": "immutable; researcher-approved on 2026-11-30"
   },
   "historical_information_exposure": {
     "archived_evidence": [
@@ -2476,7 +2476,7 @@
       "n_equals_singletons_plus_duplicate_records": true
     }
   },
-  "status": "technical work and production train execution approved; Step 2.11 closure package pending final researcher acceptance",
+  "status": "Phase 2 formally closed; Step 2.11, methodology v1.3 and reconciled package at 9be4a52c287407708040c17ab0c70830e5ca361f researcher-approved on 2026-11-30; Phase 3 planning only",
   "temporal": {
     "all_36_exclusions": [
       {

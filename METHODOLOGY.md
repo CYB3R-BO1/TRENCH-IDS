@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.3 (proposed; pending Phase 2 closure acceptance)
+**Version:** 1.3 (researcher-approved)
 **Date:** 2026-11-30  
-**Status:** Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10, the executable UNSW F0-v1 contract and the verified production training execution are researcher-approved. Step 2.11 has prepared this version for final Phase 2 closure review. Validation/test preprocessing, Phase 3 and later implementation remain unauthorized. Professor review is separate and pending.
+**Status:** Phases 0, 1 and 2 are formally closed. Step 2.11, methodology v1.3, the executable UNSW F0-v1 contract and the verified training artifacts are researcher-approved as of 2026-11-30. Phase 3 planning is authorized; validation/test preprocessing and Phase 3 or later implementation remain unauthorized. Professor review is separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -126,7 +126,7 @@ The preliminary roles are 24 core, 10 conditional, 11 excluded, 6 structural, 2 
 
 ## Phase 2 — Data validation and preprocessing
 
-**Objective:** Produce checksum-gated, traceable, leakage-controlled flow records using a fixed parameter-free UNSW contract. Steps 2.1–2.10 are technically approved; formal Phase 2 closure awaits acceptance of Step 2.11.
+**Objective:** Produce checksum-gated, traceable, leakage-controlled flow records using a fixed parameter-free UNSW contract. Steps 2.1–2.11 are researcher-approved; Phase 2 was formally closed on 2026-11-30.
 
 The complete 70-policy register (RV01–RV10, ID01–ID05, DP01–DP07, SP01–SP12, FV01–FV10, FE01–FE10 and PD01–PD16), rationales and evidence provenance are preserved in [phase2_results.json](evidence/phase-2/phase2_results.json). The original identifier mapping was recovered from the researcher-approved conversation; the entries are substantive, non-verbatim closure synopses expanded with the approved executable behavior and later refinements, not quotations.
 
@@ -211,9 +211,9 @@ The approved implementation is [src/preprocess.py](src/preprocess.py), verified 
 
 The F0-v1 train partition contains 1,655,479 records and the complete output is 393,452,153 bytes. Specification fingerprint is `13d7e0590957ce4b5586f5ad514d645c16172e4ee26cbe3f465092b2366260f4`; canonical train-manifest fingerprint is `8e1cc4cb0b4098d3ffb53932b42cff794530675d831d7ccd5c0da6e4ef6ecd75`; physical train manifest SHA-256 is `16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80`.
 
-After acceptance, the complete train directory and exclusion evidence are immutable. The root manifest is the Phase 2 closure snapshot, not permanently frozen: a later explicitly authorized validation/test preparation may update the root index but must not modify the train arrays, train manifest or existing exclusions. Hashes establish reproducibility and integrity consistency, not authentication.
+The complete train directory and exclusion evidence are immutable after researcher approval. The root manifest is the Phase 2 closure snapshot, not permanently frozen: a later explicitly authorized validation/test preparation may update the root index but must not modify the train arrays, train manifest or existing exclusions. Hashes establish reproducibility and integrity consistency, not authentication.
 
-**Output/gate:** Verified train-only UNSW F0-v1 artifacts, traceable IDs, approved strict split/feature/storage policy and reproducibility evidence. Formal closure remains pending researcher acceptance; no task construction, graph construction or model training is implied.
+**Output/gate:** Verified train-only UNSW F0-v1 artifacts, traceable IDs, approved strict split/feature/storage policy and reproducibility evidence. Phase 2 is formally closed; no task construction, graph construction or model training is implied.
 
 ## Phase 3 — Attack-class analysis and continual learning task construction
 
@@ -447,4 +447,4 @@ References motivate the design; they do not establish the novelty or expected pe
 
 **Experimental:** graph benefit, relation contribution, estimator validity, prototype design, warm-up, fusion, EWC vs replay, weighting direction, memory lifecycle and final adaptive mechanism.
 
-Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10 and the production train result are approved; methodology v1.3 and formal Phase 2 closure remain pending Step 2.11 acceptance. Professor review remains separate. No Phase 3 or later implementation is authorized by this document.
+Phases 0, 1 and 2 are formally closed. Step 2.11 and methodology v1.3 were researcher-approved on 2026-11-30. Professor review remains separate. Phase 3 planning is authorized; no Phase 3 or later implementation is authorized by this document.

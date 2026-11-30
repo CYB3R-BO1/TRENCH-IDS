@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10 and the verified F0-v1 training execution are researcher-approved. Step 2.11 has prepared the closure package and is pending final researcher acceptance. Phase 3 is not authorized.
+**Status:** Phases 0, 1 and 2 are formally closed. Step 2.11, methodology v1.3 and the verified F0-v1 training artifacts were researcher-approved on 2026-11-30. Phase 3 planning is authorized; implementation is not authorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -8,8 +8,8 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 |---|---|---|
 | 00 | Research design and information-access protocol | Closed — researcher approved 2026-11-30 |
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
-| 02 | Data validation and preprocessing | Technical work approved; closure package pending acceptance |
-| 03 | Attack analysis and task construction | Not authorized |
+| 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
+| 03 | Attack analysis and task construction | Planning authorized; implementation not authorized |
 | 04 | Heterogeneous graph construction | Not authorized |
 | 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
@@ -117,12 +117,12 @@ Phase 1 was formally closed on 2026-11-30 at commit `166fcf9cfa49976dcd1e7f9bb34
 - **Limitations:** Independent numerical reconstruction covers 36 distinct examples, not every F0 value. Duplicate content fingerprints were not recomputed. Hashes establish consistency, not authentication.
 - **Reference:** Step 2.10 verifier/results in the verification bundle and local ignored F0-v1 output.
 
-### Step 2.11 — Phase review and closure preparation
+### Step 2.11 — Phase review and closure
 
 - **Purpose:** Consolidate approved decisions, preserve publication-safe evidence, update methodology v1.3 and define the freeze/handoff.
-- **Current result:** Closure package prepared, verified and pushed at commit `30f605a67e8f8bf308abb55dcbd43e377861ef93`; this reconciliation corrects its policy-ID register without changing measured results. The train directory and exclusion evidence are proposed immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
-- **Status:** Pending final researcher acceptance. Do not mark Phase 2 formally closed, commit, push or create `phase2-frozen` without authorization.
+- **Result:** Closure package prepared, verified and pushed at commit `30f605a67e8f8bf308abb55dcbd43e377861ef93`; policy-ID reconciliation at `9be4a52c287407708040c17ab0c70830e5ca361f` preserved measured results. The train directory and exclusion evidence are immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
+- **Status:** Researcher approved Step 2.11, the reconciled package and methodology v1.3 on 2026-11-30. Phase 2 is formally closed. The final status-only commit/push and annotated `phase2-frozen` tag were authorized. No later implementation is authorized.
 
-## Phase 3 handoff — not authorized
+## Phase 3 handoff — planning only
 
 Phase 3 may consume only the verified training features and aligned metadata. It must separately establish final attack eligibility, window support, deterministic task membership, benign allocation, task ordering/manifests, stable references, validation authorization and learner-facing restrictions. It must not assume archived graph/task counts remain identical under strict completed-flow isolation or silently change historically motivated contrasts when new permitted evidence differs.

@@ -2,7 +2,7 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phase 0 and Phase 1 are closed. Phase 2 technical work, the UNSW F0-v1 implementation and the verified production training execution are researcher-approved. Step 2.11 has prepared the Phase 2 closure package and awaits final researcher acceptance. Validation and test preprocessing remain deferred; Phase 3, graph construction and model training are not authorized. Professor approval remains separate.
+**Current status:** Phases 0, 1 and 2 are formally closed. The researcher approved Step 2.11, methodology v1.3 and the verified UNSW F0-v1 training artifacts on 2026-11-30. Phase 3 planning is authorized; implementation, validation/test preparation, graph construction and model training require separate approval. Professor approval remains separate.
 
 This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. EWC and replay remain comparisons rather than assumed winners.
 
@@ -10,7 +10,7 @@ This solo research project investigates whether representations learned from pre
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative methodology v1.3 proposal and approved Phase 0–2 scientific contract |
+| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative researcher-approved methodology v1.3 and approved Phase 0–2 scientific contract |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
 | [AGENTS.md](AGENTS.md) | Human-guided execution and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
@@ -61,4 +61,4 @@ Do **not** rerun preparation against the existing frozen F0-v1 root. Preparation
 
 ## Next gate
 
-The only current operation is researcher review of the Step 2.11 closure package. Final Phase 2 closure, the proposed `phase2-frozen` tag and any commit/push require explicit authorization. Phase 3 must separately establish task eligibility, window support, deterministic membership, benign allocation, task order and learner-facing access controls.
+Phase 2 is formally closed. The next gate is Phase 3 planning; task eligibility, window support, deterministic membership, benign allocation, task order and learner-facing access controls must be separately specified and approved before implementation. The researcher authorized the final status-only closure commit and annotated `phase2-frozen` tag. Preserve all frozen train artifacts and existing historical tags.

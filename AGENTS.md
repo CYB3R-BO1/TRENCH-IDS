@@ -4,7 +4,7 @@
 
 This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at tag `step1-frozen`.
 
-Phase 0 and Phase 1 are closed. Phase 2 technical work and the verified UNSW F0-v1 training execution are approved; Step 2.11 closure preparation awaits final researcher review. Professor approval is separate. Phase 3 implementation is not authorized.
+Phases 0, 1 and 2 are formally closed. Step 2.11 and methodology v1.3 were researcher-approved on 2026-11-30. Professor approval is separate. Phase 3 planning is authorized; implementation is not authorized.
 
 ## Human-guided workflow
 
@@ -44,4 +44,4 @@ Phase 0 and Phase 1 are closed. Phase 2 technical work and the verified UNSW F0-
 
 ## Current gate
 
-The only permitted action is researcher review and possible final acceptance of Step 2.11. No Phase 3 task construction, graph construction, benign allocation, validation preparation or model training is authorized.
+The current gate is Phase 3 planning only. Obtain separate researcher approval for each implementation operation. No Phase 3 task construction, graph construction, benign allocation, validation preparation or model training is authorized.
