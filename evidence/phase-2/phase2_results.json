@@ -1301,15 +1301,30 @@
     "train_partition": "immutable after researcher approval"
   },
   "historical_information_exposure": {
-    "assessment": "No established learner-level leakage or test-driven model selection in available audited repository evidence; researcher-level exposure is confirmed and retained as a limitation.",
+    "archived_evidence": [
+      "archive/step-1/STEP1_FINAL_REPORT.md",
+      "archive/step-1/attack_class_similarity.py",
+      "archive/step-1/diagnostics.py",
+      "archive/step-1/window_sweep.py",
+      "archive/step-1/ton_bootstrap.py",
+      "archive/step-1/ton_class_contiguous.py",
+      "archive/step-1/ton_temporal_relations.py",
+      "archive/step-1/ton_window_sweep.py",
+      "archive/step-1/outputs/ton_full/split_manifest.json",
+      "archive/step-1/outputs/ton_global_chrono/provenance.json",
+      "archive/step-1/outputs/ton_global_chrono/split_manifest.json",
+      "archive/step-1/outputs/ton_class_contiguous/split_manifest.json"
+    ],
+    "assessment": "Available audited repository evidence did not establish learner-level leakage or test-driven model selection; this absence of evidence is not proof that leakage never occurred. Researcher-level exposure is confirmed and retained as a limitation.",
     "findings": [
       "Qualify existing UNSW and ToN-IoT evaluation populations as historically researcher-exposed development evidence: historical work included all-split descriptive inspection/screening; UNSW screening cutoffs overlap canonical graph validation/test membership; ToN-IoT had historical preprocessing exposure followed by corrections. Available audited repository evidence did not establish learner-level leakage or test-driven model selection, but external/unavailable work cannot be excluded. Corrected preprocessing does not erase exposure. Future learner access/model selection must be strictly isolated; existing held-out results are retrospective/qualified rather than pristine.",
       "UNSW historical screening train included 227 canonical graph-validation rows; screening validation included 480 canonical graph-test rows.",
       "Canonical boundary-crossing evidence is 23 flows at t70 and 13 at t85.",
       "Historical repository paths included all-population L7 diagnostics and full-population timestamp/category/window support summaries.",
+      "ToN-IoT archived full and global-chronological outputs retain historical fitted-preprocessing and descriptive exposure, while class-contiguous and later chronological manifests document subsequent corrections. These are researcher/development exposures that qualify retrospective held-out claims; the available artifacts do not establish learner leakage.",
       "ToN-IoT historical split/preprocessing policy must be established from its own manifests; no new ToN feature inspection was performed in Phase 2."
     ],
-    "source_note": "No standalone Step 2.1 program/result was created; this is the approved narrative finding, not a reconstructed rerun.",
+    "source_note": "No standalone Step 2.1 program/result was created; this is the approved narrative finding traced to the listed archived scripts, manifests, provenance and reports, not a reconstructed rerun. External or unavailable historical work remains outside the audit.",
     "standalone_machine_evidence_available": false
   },
   "implementation": {
@@ -1356,143 +1371,143 @@
     "groups": {
       "DP": [
         {
-          "decision": "Restrict content fingerprinting and duplicate statistics to strict training rows; do not inspect held-out feature content.",
+          "decision": "Distinguish exact H55 duplicates, repeated H53 observations, supervision conflicts and repeated traffic patterns; identical five-tuples or F0 observations are not by themselves proof of duplicate traffic.",
           "id": "DP01",
-          "rationale": "Maintains the information-access boundary."
+          "rationale": "Different equality questions have different scientific and eligibility implications."
         },
         {
-          "decision": "Define H55 over all 55 parsed raw strings and H53 over the 53 nonsupervisory strings using unambiguous compact UTF-8 JSON arrays and SHA-256.",
+          "decision": "Retain exact duplicates with their stable record IDs in primary experiments; do not deduplicate the frozen F0-v1 training population.",
           "id": "DP02",
-          "rationale": "Separates exact records from observation/supervision comparisons."
+          "rationale": "Removal could change support, chronology and the approved primary population."
         },
         {
-          "decision": "Verify candidate hash groups by exact parsed-field equality in a bounded second pass; do not equate hash equality with proof.",
+          "decision": "Use unambiguous compact UTF-8 JSON-array serialization and SHA-256 only to identify candidate H55/H53 groups, then verify exact parsed-field equality with bounded memory; hash equality alone is not proof.",
           "id": "DP03",
-          "rationale": "Eliminates collision-based assumptions."
+          "rationale": "This establishes content equality without a collision assumption or normalization."
         },
         {
-          "decision": "Retain all exact duplicates and stable IDs; do not deduplicate production records.",
+          "decision": "Restrict duplicate fingerprints, frequencies and conflict inspection to the permitted strict training population; do not inspect held-out feature content.",
           "id": "DP04",
-          "rationale": "Duplicate removal could alter support and temporal evidence."
+          "rationale": "Maintains the approved information-access boundary."
         },
         {
-          "decision": "Retain supervision conflicts without repair if found and distinguish binary from malicious-category conflicts.",
+          "decision": "Permit only an optional future deterministic training-only exact-deduplication sensitivity that retains the lowest record number per exact H55 group; it requires separate authorization and does not authorize changing the frozen primary training population.",
           "id": "DP05",
-          "rationale": "Prevents silent label correction."
+          "rationale": "A sensitivity can measure duplicate dependence without redefining the approved primary evidence."
         },
         {
-          "decision": "Treat hypothetical lowest-ID deduplication counts as audit evidence only; repeated five-tuples or F0 vectors are not proof of duplicate traffic.",
+          "decision": "Preserve raw evidence for any repeated H53 observation with conflicting binary or attack-category supervision, distinguish conflict types and flag affected records for eligibility review; do not automatically repair, merge or discard them.",
           "id": "DP06",
-          "rationale": "Avoids overclaiming semantic identity."
+          "rationale": "Conflicting supervision requires an explicit research decision rather than silent label correction."
         },
         {
-          "decision": "Recognize that exact duplicates including identical timestamps cannot cross deterministic global chronological UNSW partitions, while duplicate policy remains separate from split policy.",
+          "decision": "Retain repeated five-tuples, near-duplicates and identical F0 observations unless they independently violate an approved eligibility rule; do not treat them as exact duplicates or run unapproved similarity removal.",
           "id": "DP07",
-          "rationale": "Clarifies partition isolation without authorizing deletion."
+          "rationale": "Repeated communication can be genuine traffic and must not be removed by proxy."
         }
       ],
       "FE": [
         {
-          "decision": "Encode the fixed 24 raw core fields into exactly 38 dimensions.",
+          "decision": "Apply one invariant F0 transformation and encoded ordering across tasks and authorized partitions; do not fit task-specific preprocessing state.",
           "id": "FE01",
-          "rationale": "Freezes base representation dimensionality."
+          "rationale": "Task-invariant inputs are required for comparable continual-learning evidence."
         },
         {
-          "decision": "Use the approved order: four traffic volumes, eight client bits, eight server bits, three durations, three packet lengths, four retransmission values, two TCP windows and six retained IAT values.",
+          "decision": "Apply the natural logarithm log1p to each of the 22 validated nonnegative integral numerical fields.",
           "id": "FE02",
-          "rationale": "Prevents feature-order drift."
+          "rationale": "This fixed parameter-free transform compresses heavy-tailed magnitudes while preserving zero."
         },
         {
-          "decision": "Transform each validated numerical integer with Float64 math.log1p followed by explicit Float32 storage.",
+          "decision": "Use no fitted normalization, scaler or other population-derived preprocessing parameter.",
           "id": "FE03",
-          "rationale": "Provides fixed parameter-free scaling."
+          "rationale": "Avoids future-population dependence and task-specific fitted state."
         },
         {
-          "decision": "Decode masks in FIN,SYN,RST,PSH,ACK,URG,ECE,CWR bit order using (mask >> bit_index) & 1.",
+          "decision": "Apply the same log1p transformation to both validated TCP-window measurements; do not use a separate fitted scale.",
           "id": "FE04",
-          "rationale": "Provides exact directional TCP semantics."
+          "rationale": "Keeps the numerical policy uniform and parameter-free."
         },
         {
-          "decision": "For non-TCP flows set all 16 flag dimensions, four retransmission dimensions and two TCP-window dimensions to zero.",
+          "decision": "Decode each directional TCP mask as FIN,SYN,RST,PSH,ACK,URG,ECE,CWR using (mask >> bit_index) & 1.",
           "id": "FE05",
-          "rationale": "Provides the approved neutral representation."
+          "rationale": "The fixed bit order prevents directional flag drift."
         },
         {
-          "decision": "Use no fitted scaler, normalization, imputation, clipping, service vocabulary or predictive masks.",
+          "decision": "For non-TCP flows use a protocol-dependent neutral zero representation for all 16 directional flag dimensions, four retransmission dimensions and two TCP-window dimensions while preserving raw validity/applicability metadata separately.",
           "id": "FE06",
-          "rationale": "Prevents global/future-fitted preprocessing state."
+          "rationale": "Nonapplicability is represented without treating it as missingness or fitting a mask."
         },
         {
-          "decision": "Exclude endpoint identities, timestamps, record IDs, labels and attack codes from F0; keep structural, temporal, quality and supervision metadata separate.",
+          "decision": "Encode exactly 38 dimensions in the approved order: four traffic volumes; eight client bits; eight server bits; three durations; three packet lengths; four retransmission values; two TCP windows; and six retained IAT values.",
           "id": "FE07",
-          "rationale": "Prevents identity and supervision leakage."
+          "rationale": "Freezes representation dimensionality and prevents feature-order drift."
         },
         {
-          "decision": "Preserve valid L7 raw UTF-8 identities outside F0 with explicit availability/status; do not fabricate a shared unknown value.",
+          "decision": "Compute math.log1p in Float64 and then explicitly convert each numerical output to finite little-endian Float32; do not validate mathematical integrality through Float32/Float64 coercion.",
           "id": "FE08",
-          "rationale": "Keeps future graph-service policy open."
+          "rationale": "Provides the approved deterministic numerical behavior while exact parsing prevents truncation."
         },
         {
-          "decision": "Require invariance to record ID, order, endpoints, timestamps, consistent supervision and excluded/conditional fields; allow future valid values beyond observed maxima.",
+          "decision": "Keep F0 predictive values separate from structural identities, exact timestamps, stable record IDs, L7 identities, quality/applicability metadata and supervision; none of these metadata enter F0.",
           "id": "FE09",
-          "rationale": "Ensures F0 depends only on approved predictive content."
+          "rationale": "Prevents endpoint, temporal, identity and label leakage into predictive inputs."
         },
         {
-          "decision": "Require exactly 38 finite little-endian Float32 values and the four approved reference-vector hashes.",
+          "decision": "Validate each applicable source measurement before transformation and require exactly 38 finite Float32 outputs; invalid applicable input or nonfinite transformation blocks readiness, with no clipping or imputation.",
           "id": "FE10",
-          "rationale": "Provides cross-implementation fixtures."
+          "rationale": "Failing before emission prevents silent numerical corruption; the four approved vector hashes remain fixed regression fixtures."
         }
       ],
       "FV": [
         {
-          "decision": "The approved F0 raw core is the fixed 24-column set at positions 9,10,11,12,14,15,16,17,18,22,23,24,27,28,29,30,38,39,47,48,49,51,52,53.",
+          "decision": "Require IN/OUT bytes and packets to be finite, nonnegative, mathematically integral values; preserve valid zeros and record directional byte/packet zero-status inconsistencies as semantic warnings rather than automatic repair or exclusion.",
           "id": "FV01",
-          "rationale": "Freezes the validated predictive source fields."
+          "rationale": "Traffic-volume domain validity and accounting semantics are distinct questions."
         },
         {
-          "decision": "Require the 22 numerical core measurements to be finite, nonnegative and mathematically integral; accept integral decimal/exponent spellings without truncation.",
+          "decision": "Require applicable client/server TCP masks to be mathematically integral in 0..255; retain their directional identities, and for non-TCP records treat masks as nonapplicable raw metadata with neutral encoded zeros while warning on valid unexpected nonzero values.",
           "id": "FV02",
-          "rationale": "Preserves exact domain semantics."
+          "rationale": "Exact mask validity supports lossless directional bit expansion without making nonapplicable fields mandatory."
         },
         {
-          "decision": "Require applicable client/server TCP masks to be integral in 0..255.",
+          "decision": "Require reported and directional durations to be finite, nonnegative and mathematically integral; preserve the reported duration, accept a reported-minus-derived difference of -1 ms as the approved exporter convention, and warn independently on other discrepancies or directional durations exceeding the overall duration.",
           "id": "FV03",
-          "rationale": "Supports exact eight-bit expansion."
+          "rationale": "Observed exporter rounding is accepted without recalculation, while unresolved inconsistencies remain visible."
         },
         {
-          "decision": "Treat the two masks, four retransmission measures and two TCP windows as TCP-specific; non-TCP representation is neutral zero while raw status/applicability remains metadata.",
+          "decision": "Require retained packet-length fields to be finite, nonnegative and mathematically integral; preserve minimum/maximum ordering warnings and accept the absent-outbound convention only when MIN_IP_PKT_LEN=0, OUT_PKTS=0, OUT_BYTES=0 and SHORTEST_FLOW_PKT>0, flagging other shortest/minimum mismatches.",
           "id": "FV04",
-          "rationale": "Avoids treating nonapplicability as missingness."
+          "rationale": "This separates observed exporter representation from unexpected packet-length inconsistency."
         },
         {
-          "decision": "Set retransmission accounting warning bit 13 when any independently evaluable retransmitted byte or packet count exceeds its corresponding directional total; keep zero-status bit 15 separate.",
+          "decision": "Require applicable retransmitted byte/packet measurements to be finite, nonnegative and mathematically integral; independently warn when any of RETRANSMITTED_IN_BYTES>IN_BYTES, RETRANSMITTED_OUT_BYTES>OUT_BYTES, RETRANSMITTED_IN_PKTS>IN_PKTS or RETRANSMITTED_OUT_PKTS>OUT_PKTS, and keep directional retransmission byte/packet zero-status warning bit 15 separate.",
           "id": "FV05",
-          "rationale": "Preserves measurements while exposing accounting anomalies."
+          "rationale": "All four accounting comparisons remain independently evaluable without changing F0 readiness or repairing measurements."
         },
         {
-          "decision": "Accept the absent-outbound minimum-length convention only when MIN_IP_PKT_LEN=0, OUT_PKTS=0, OUT_BYTES=0 and SHORTEST_FLOW_PKT>0; flag other mismatches.",
+          "decision": "Require applicable TCP window values to be finite, nonnegative and mathematically integral; do not impose observed training maxima, but warn when a valid window exceeds 65535; use nonapplicable neutral encoding for non-TCP records.",
           "id": "FV06",
-          "rationale": "Distinguishes an exporter convention from unexpected inconsistency."
+          "rationale": "Domain validity, empirical protocol expectations and protocol applicability remain separate."
         },
         {
-          "decision": "Keep finite nonnegative IAT values provisionally usable; evaluate MIN>AVG, AVG>MAX and MIN>MAX independently in each direction and do not let invalid excluded MIN suppress retained AVG>MAX warnings.",
+          "decision": "Require retained IAT measurements to be finite and nonnegative while provisionally preserving observed values; evaluate MIN>AVG, AVG>MAX and MIN>MAX independently for each direction, so invalid excluded MIN cannot suppress an evaluable retained AVG>MAX warning, and do not repair one-packet or other IAT observations.",
           "id": "FV07",
           "rationale": "Warnings do not repair data or change F0 readiness."
         },
         {
-          "decision": "Allow valid fractional/zero L7 identities and allow missing or invalid L7 without automatic structural ineligibility; preserve status and exact valid raw text.",
+          "decision": "Require valid IPv4 endpoints, protocol and applicable port identities under their structural domains; allow finite nonnegative zero or fractional L7 codes as exact raw-string identities, and allow missing, parse-invalid, nonfinite or negative L7 classification without automatic structural or F0 ineligibility while preserving explicit status and no fabricated unknown identity.",
           "id": "FV08",
-          "rationale": "Corrects the original Step 2.7 fixture defect."
+          "rationale": "Mandatory network identities remain strict while optional service classification does not repeat the corrected Step 2.7 defect."
         },
         {
-          "decision": "Evaluate all sixteen approved semantic conditions only when their own required operands are valid; bits 0-1 are accepted observations and bits 2-15 are unresolved warnings, not automatic exclusions.",
+          "decision": "Do not add predictive validity or applicability masks to F0; preserve all status and semantic-condition evidence in separate nonpredictive quality metadata.",
           "id": "FV09",
-          "rationale": "Separates domain validity from semantic evidence."
+          "rationale": "Status metadata supports auditing without becoming a learned shortcut."
         },
         {
-          "decision": "A record is F0-ready only when all applicable core domains and mandatory structure are valid; valid semantic warnings remain usable and no predictive validity/applicability masks are added.",
+          "decision": "Never silently repair, impute, clip, truncate, wrap, normalize away or remove raw measurements; valid semantic warnings remain provisionally usable, while genuinely invalid applicable core input prevents F0 readiness and requires review.",
           "id": "FV10",
-          "rationale": "Implements the approved readiness boundary."
+          "rationale": "Preserves raw evidence and makes every coverage failure explicit."
         }
       ],
       "ID": [
@@ -1502,224 +1517,224 @@
           "rationale": "Dataset qualification prevents cross-version ambiguity."
         },
         {
-          "decision": "Preserve logical IDs through sorting, filtering, splitting and later task construction; do not renumber outputs.",
+          "decision": "Assign the one-based logical CSV record number before filtering, validation, partitioning or sorting and preserve it without renumbering through every output.",
           "id": "ID02",
           "rationale": "Maintains reversible provenance."
         },
         {
-          "decision": "Require IDs to span 1..2,365,424 uniquely in the raw UNSW CSV; retain known fixture IDs 2337 and 2392.",
+          "decision": "Use (start timestamp, record number) as the deterministic chronological sort key, with the immutable record number breaking timestamp ties.",
           "id": "ID03",
-          "rationale": "Empirically verifies stable enumeration."
+          "rationale": "Sorting is reproducible without changing identity."
         },
         {
-          "decision": "Use (start timestamp, record number) as the deterministic chronological sort key.",
+          "decision": "Keep content fingerprints such as H55/H53 separate from record identity; matching content never collapses distinct qualified record IDs.",
           "id": "ID04",
-          "rationale": "Record number provides stable tie-breaking."
+          "rationale": "Identity tracks source provenance, whereas fingerprints answer content-equality questions."
         },
         {
-          "decision": "Treat record IDs and content fingerprints as metadata only, never predictive inputs.",
+          "decision": "Treat record IDs and content fingerprints as metadata only and exclude them from all predictive inputs.",
           "id": "ID05",
           "rationale": "Avoids identity shortcuts."
         }
       ],
       "PD": [
         {
-          "decision": "Embed the exact 55-column schema, dataset identity, source count, frozen cutoffs and expected population/category counts in an immutable DatasetSpec.",
+          "decision": "Store fixed-width outputs in explicit little-endian typed NumPy arrays without object dtype or pickle and support bounded read-only memory-mapped access.",
           "id": "PD01",
-          "rationale": "Makes production assumptions explicit."
+          "rationale": "Typed arrays provide portable, bounded-memory storage and verification."
         },
         {
-          "decision": "Checksum- and schema-gate production input; provide no production bypass flag.",
+          "decision": "Keep the permanent implementation minimal: src/preprocess.py and tests/test_preprocess.py only, with side-effect-free imports and no unnecessary framework or configuration files.",
           "id": "PD02",
-          "rationale": "Prevents accidental processing of another dataset."
+          "rationale": "The approved operation required a direct auditable implementation with minimal dependencies."
         },
         {
-          "decision": "Require an explicit single partition for preparation and never prepare all partitions automatically.",
+          "decision": "Write physically separated train, validation and test partition directories, and create only the explicitly authorized partition; never prepare all partitions automatically.",
           "id": "PD03",
-          "rationale": "Enforces authorization boundaries."
+          "rationale": "Physical separation reinforces chronological authorization and prevents accidental cross-partition use."
         },
         {
-          "decision": "During a requested partition run parse nonrequested rows only for approved structure/timestamp/supervision routing; do not validate or encode their feature content.",
+          "decision": "Store exact UInt64 record numbers and timestamps, UInt32 IPv4 identities, lossless protocol/port identities with explicit status, and never coerce structural or temporal identities into predictive magnitudes.",
           "id": "PD04",
-          "rationale": "Prevents unauthorized held-out feature access."
+          "rationale": "Lossless structural and temporal metadata preserve provenance without predictive leakage."
         },
         {
-          "decision": "Store features, packed metadata, supervision and quality in explicit little-endian NumPy schemas without object dtype or pickle.",
+          "decision": "Append each valid exact raw L7 UTF-8 identity to l7_codes.bin with checked UInt64 offset and UInt32 length; unavailable or invalid L7 has zero length, explicit status and no fabricated shared identity or fitted vocabulary.",
           "id": "PD05",
-          "rationale": "Supports portable bounded-memory verification."
+          "rationale": "Exact service identities remain recoverable without global fitted state."
         },
         {
-          "decision": "Store valid raw L7 UTF-8 bytes in l7_codes.bin with checked UInt64 offsets/UInt32 lengths; unavailable values have zero length and no identity.",
+          "decision": "Store canonical label and attack code in a separate supervision array; content preparation and content readiness must not depend on supervision, while the supervised writer additionally requires exact consistent supervision.",
           "id": "PD06",
-          "rationale": "Avoids a fitted service dictionary."
+          "rationale": "Separating supervision prevents labels from controlling predictive feature generation."
         },
         {
-          "decision": "Stream CSV input into capacity-gated memory maps and prevent publication on unexpected count or applicable-feature failure.",
+          "decision": "Store the 24 raw-core validity statuses and UInt32 semantic-condition flags in compact nonpredictive quality metadata; accepted bits 0-1 remain distinguished from unresolved warning bits 2-15 and reserved bits remain zero.",
           "id": "PD07",
-          "rationale": "Avoids silent shrinkage and large Python record stores."
+          "rationale": "Quality evidence remains auditable without entering F0."
         },
         {
-          "decision": "Retain exact duplicates and deterministically sort all aligned fixed arrays with np.lexsort((record_number,start_ms)) using bounded copying.",
+          "decision": "Apply one deterministic (start_ms,record_number) permutation to features, metadata, supervision and quality, with L7 offsets traveling in metadata so every aligned row retains the same record identity.",
           "id": "PD08",
-          "rationale": "Preserves population and alignment."
+          "rationale": "All arrays must describe the same flow after sorting."
         },
         {
-          "decision": "Record canonical scientific configuration, population counts, schemas, quality definitions, hashes and completion state in partition manifests; keep runtime/environment noncanonical.",
+          "decision": "Use streaming strict-CSV ingestion into capacity-gated staging arrays, deterministic np.lexsort((record_number,start_ms)) and bounded chunk copying; retain duplicates and avoid full-record Python dictionaries.",
           "id": "PD09",
-          "rationale": "Separates scientific identity from execution metadata."
+          "rationale": "The design fits the approved machine while preserving deterministic output."
         },
         {
-          "decision": "Publish only inside the ignored processed-data root; reject raw/archive overlap and existing completed destinations.",
+          "decision": "Require an explicit requested partition and restrict feature parsing, validation, semantic analysis and encoding to eligible rows of that partition; nonrequested rows are read only for approved structure, timestamps and supervision routing, and no production bypass disables checksum/schema/count gates.",
           "id": "PD10",
-          "rationale": "Protects source and user data."
+          "rationale": "This enforces the learner information-access boundary for each preparation operation."
         },
         {
-          "decision": "Use unique same-filesystem staging, exclusive operation locking and owned-temporary cleanup; do not overwrite completed outputs.",
+          "decision": "Maintain separate content_ready and supervised_ready states; label-free natural-inference content preparation never requires or reads ground-truth supervision, while production supervised publication requires canonical valid supervision.",
           "id": "PD11",
-          "rationale": "Provides non-overwriting publication safety."
+          "rationale": "Content eligibility must remain independent of labels."
         },
         {
-          "decision": "Flush/close maps, verify staged counts, layouts, hashes, order and scientific invariants, then atomically rename the partition where supported.",
+          "decision": "Preserve approved boundary exclusions with stable IDs, permitted timestamp/supervision metadata and reasons; fail closed on unexpected counts, mandatory identity failures, applicable-feature failures, malformed rows or source changes and never silently shrink a partition.",
           "id": "PD12",
-          "rationale": "Prevents apparently complete invalid output."
+          "rationale": "Every exclusion or publication refusal remains explicit and reproducible."
         },
         {
-          "decision": "Register only the partition published by the current operation, preserve previously registered compatible entries and make interrupted root-index updates detectable.",
+          "decision": "Use versioned checksum-backed root and partition manifests containing dataset/specification identities, source count, schema, exact feature ordering, population counts, dtypes, quality definitions, fixed supervision mapping, L7 semantics, sort key, source-code fingerprint, file sizes/hashes and completion state; production verification independently checks scientific content against DatasetSpec in bounded chunks, and hashes establish consistency rather than authentication.",
           "id": "PD13",
-          "rationale": "Prevents silent adoption of unrelated partitions."
+          "rationale": "Canonical manifests make scientific identity and corruption/inconsistency detection reproducible."
         },
         {
-          "decision": "Recheck source size, SHA-256 and modification timestamp immediately before publication and abort if changed.",
+          "decision": "Publish only a complete verified partition through unique same-filesystem staging, exclusive locking, closed/flushed maps, non-overwriting atomic rename where supported and owned-temporary cleanup; reject raw/archive overlap, existing completed destinations, stale/malformed or incompatible root state and unexpected partitions, register only the current verified partition, preserve compatible registered entries, detect interrupted root updates, and reverify source size, SHA-256 and modification timestamp before publication. Run preparation as a single process with no concurrent operation.",
           "id": "PD14",
-          "rationale": "Detects observed source mutation during a run."
+          "rationale": "Fail-closed publication protects sources and completed outputs while acknowledging that workflow controls are not an adversarial filesystem sandbox."
         },
         {
-          "decision": "Expose explicit inspect, prepare and verify CLI commands; production verify uses PRODUCTION_SPEC and independently checks stored scientific invariants in bounded chunks.",
+          "decision": "Implement the UNSW pipeline with CPU-based Python standard library and NumPy only; expose explicit inspect, prepare and verify commands without installing additional dependencies.",
           "id": "PD15",
-          "rationale": "Supports controlled reproducibility."
+          "rationale": "Matches the approved 16 GB CPU-capable environment and keeps reproduction direct."
         },
         {
-          "decision": "Require the 67-test suite, single-process preparation, no concurrent preparation and explicit validation/test deferral; hashes provide consistency, not authentication.",
+          "decision": "Require comprehensive unittest regression coverage for checksum/schema gates, exact parsing, temporal routing, isolation, L7 correction, semantic refinements, reference hashes, storage layouts, alignment, manifests, scientific content verification, root-index compatibility, source mutation, side-effect-free imports and failure/publication paths; all 67 approved tests must pass before production execution.",
           "id": "PD16",
-          "rationale": "Matches the approved machine and workflow limits."
+          "rationale": "Targeted regressions preserve the executable contract and every independently reviewed correction."
         }
       ],
       "RV": [
         {
-          "decision": "Gate production input by exact dataset SHA-256, size, ordered 55-column schema, strict UTF-8 CSV parsing and exact row width.",
+          "decision": "Gate production input by exact dataset SHA-256, file size, expected source-record count, ordered 55-column schema, strict UTF-8 CSV parsing and exact row width; provide no production bypass.",
           "id": "RV01",
           "rationale": "Prevents silent dataset/version or structural drift."
         },
         {
-          "decision": "Assign the one-based logical CSV record number before filtering, routing or sorting.",
+          "decision": "Parse start/end timestamps as exact nonnegative mathematical integers without floating-point conversion, reject missing, malformed, fractional, negative or reversed timestamps, and apply approved chronological validity and routing rules.",
           "id": "RV02",
-          "rationale": "Preserves immutable raw-to-output traceability."
+          "rationale": "Exact timestamp arithmetic prevents cutoff ambiguity and invalid chronology."
         },
         {
-          "decision": "Parse timestamps exactly as nonnegative mathematical integers and require start <= end.",
+          "decision": "Require both source and destination endpoints to be valid IPv4 identities and store them losslessly as nonpredictive UInt32 metadata.",
           "id": "RV03",
-          "rationale": "Avoids floating-point boundary errors and invalid chronology."
+          "rationale": "Endpoints are mandatory structural identities but never predictive magnitudes."
         },
         {
-          "decision": "Require both endpoints to be valid IPv4 identities and protocol to be integral in 0..255.",
+          "decision": "Require protocol to be mathematically integral within 0..255 and representable before UInt8 storage; never truncate or permit unsigned wraparound.",
           "id": "RV04",
-          "rationale": "Mandatory structural identities must be representable without repair."
+          "rationale": "Protocol is a mandatory structural identity with an exact storage domain."
         },
         {
-          "decision": "Validate ports as integral 0..65535; require both for TCP/UDP and retain status metadata without automatic rejection for other protocols.",
+          "decision": "Validate each port as mathematically integral within 0..65535 and distinguish a valid zero from unavailable/invalid status; require both ports for TCP/UDP and preserve status without automatic rejection for other protocols pending later relation policy.",
           "id": "RV05",
           "rationale": "Separates identity validity from protocol applicability."
         },
         {
-          "decision": "Missing, parse-invalid, nonfinite or negative L7 classification does not automatically invalidate an otherwise eligible flow; record availability/status separately and do not fabricate an unknown-service identity.",
+          "decision": "Preserve each valid finite nonnegative L7 code as its exact raw string, including fractional and numerically zero identities; missing, parse-invalid, nonfinite or negative L7 classification records explicit availability/validity metadata but does not automatically invalidate an otherwise eligible flow, fabricate a shared unknown identity or fit a vocabulary.",
           "id": "RV06",
           "rationale": "Service classification is optional structural metadata and its graph representation is deferred."
         },
         {
-          "decision": "Accept raw supervision labels only as exact strings '0' or '1' and require the exact approved Label/Attack pairing.",
+          "decision": "Accept raw labels only as canonical exact strings '0' or '1' (not '1.0', '1e0' or '+1'), require exact approved Label/Attack pairs and category strings, and preserve supervision separately from predictive content.",
           "id": "RV07",
           "rationale": "Prevents permissive numerical spellings and supervision ambiguity."
         },
         {
-          "decision": "Preserve genuine zeros separately from missing, parse-invalid, nonfinite, negative, nonintegral and out-of-domain states.",
+          "decision": "Validate applicable feature domains with exact/lossless numerical parsing: accept mathematically integral decimal/exponent spellings for integral measurements without truncating fractional values; distinguish VALID, MISSING, PARSE_INVALID, NONFINITE, NEGATIVE, NONINTEGRAL and OUT_OF_DOMAIN with deterministic precedence; preserve genuine zeros and evaluate each semantic warning only when its own operands are valid.",
           "id": "RV08",
-          "rationale": "Zero is a measured value, not an imputation marker."
+          "rationale": "Feature validity, protocol applicability and semantic consistency remain auditable and do not silently change measurements."
         },
         {
-          "decision": "Separate temporal eligibility, structural eligibility, content readiness and supervised readiness; label-free content preparation must not read supervision.",
+          "decision": "Separate raw record/timestamp validity, structural eligibility, F0 content readiness and supervised readiness from later experimental, category, task and graph eligibility; label-free content preparation must not require supervision.",
           "id": "RV09",
-          "rationale": "Prevents labels from controlling predictive feature generation."
+          "rationale": "A valid flow need not be eligible for every experiment, and labels cannot control predictive content generation."
         },
         {
-          "decision": "Fail closed on mandatory identity, applicable-feature, schema, count or publication failures; do not silently repair, impute, wrap, clip or drop records.",
+          "decision": "Restrict feature-content access to explicitly authorized populations, prohibit future-task/test-driven policy revisions and fitted state from unauthorized partitions, and fail closed on information-access or mandatory integrity failures without silent repair, dropping or publication.",
           "id": "RV10",
-          "rationale": "Makes coverage failures explicit and reproducible."
+          "rationale": "Preserves the researcher/learner/evaluator boundary and prevents test-driven preprocessing."
         }
       ],
       "SP": [
         {
-          "decision": "Preserve frozen UNSW cutoffs t70=1424238120000 and t85=1424250480000 from the authoritative graph manifest; do not recompute them.",
+          "decision": "Use one global chronological UNSW split policy over the full source chronology rather than class-contiguous or per-task split boundaries.",
           "id": "SP01",
-          "rationale": "Maintains comparability with the approved protocol."
+          "rationale": "A common chronology prevents task-specific temporal leakage and preserves population comparability."
         },
         {
-          "decision": "Retain historical start-time membership only as metadata: train start<t70, validation t70<=start<t85, test start>=t85.",
+          "decision": "Preserve the authoritative frozen cutoffs t70=1424238120000 and t85=1424250480000 from the graph manifest.",
           "id": "SP02",
-          "rationale": "Supports audit reconciliation."
+          "rationale": "Frozen boundaries maintain comparability with the approved historical protocol."
         },
         {
-          "decision": "Require 0<=start<=end before strict routing and assign stable IDs before validation.",
+          "decision": "Require strict completed-flow membership: train 0<=start<=end<t70, validation t70<=start<=end<t85 and test t85<=start<=end.",
           "id": "SP03",
-          "rationale": "Provides deterministic timestamp eligibility."
+          "rationale": "Every retained flow is wholly contained in one chronological partition."
         },
         {
-          "decision": "Strict train requires 0<=start<=end<t70; validation requires t70<=start<=end<t85; test requires t85<=start<=end.",
+          "decision": "Exclude the union of flows crossing either frozen cutoff without truncation, modification or reassignment to another partition.",
           "id": "SP04",
-          "rationale": "Prevents completed flows from crossing held-out boundaries."
+          "rationale": "Boundary isolation is achieved without inventing altered records or double counting overlapping conditions."
         },
         {
-          "decision": "Exclude the union of cutoff-crossing flows without truncation, repair or reassignment.",
+          "decision": "Preserve stable record IDs, start/end timestamps, historical partition, crossed boundary or boundaries, supervision and exact exclusion reasons for every temporal exclusion.",
           "id": "SP05",
-          "rationale": "Avoids double counting and temporal contamination."
+          "rationale": "The 36 approved exclusions remain reviewable without exposing other feature content."
         },
         {
-          "decision": "Preserve all 36 exclusions with permitted timestamp/supervision metadata and exact reasons.",
+          "decision": "Retain historical start-time membership as reconciliation metadata: train start<t70, validation t70<=start<t85 and test start>=t85.",
           "id": "SP06",
-          "rationale": "Provides reviewable boundary evidence."
+          "rationale": "Historical counts remain traceable while strict membership governs preparation."
         },
         {
-          "decision": "Retain flows that cross ordinary internal graph-window boundaries when they remain inside one strict partition.",
+          "decision": "Never recalculate, quantile-fit or move the frozen cutoffs after timestamp validation, feature filtering, duplicate decisions or later experimental selection.",
           "id": "SP07",
-          "rationale": "Partition isolation is distinct from graph-window duration."
+          "rationale": "Post hoc boundary changes would alter held-out populations and invalidate comparability."
         },
         {
-          "decision": "Use epoch-aligned start windows; divisibility of both cutoffs by 5s, 10s, 30s and 60s prevents a start-time window from straddling a cutoff.",
+          "decision": "Sort every eligible partition deterministically by (start_ms,record_number) while preserving immutable IDs.",
           "id": "SP08",
-          "rationale": "Preserves window-level split isolation."
+          "rationale": "Record number provides stable tie-breaking for shared timestamps."
         },
         {
-          "decision": "Sort eligible records by (start_ms, record_number) and preserve IDs.",
+          "decision": "Use epoch-aligned start-time windows; because both cutoffs are divisible by the approved 5s, 10s, 30s and 60s widths, one start-window ID cannot straddle or belong to two partitions.",
           "id": "SP09",
-          "rationale": "Ensures deterministic output."
+          "rationale": "Exact integer alignment preserves window-level partition isolation."
         },
         {
-          "decision": "Preserve all raw attack categories and reconcile exact per-partition label/category support.",
+          "decision": "Retain flows crossing ordinary internal graph-window boundaries when their completed interval remains within one strict chronological partition.",
           "id": "SP10",
-          "rationale": "Avoids premature task selection."
+          "rationale": "Partition isolation is distinct from whether a flow outlasts its start-time graph window."
         },
         {
-          "decision": "Use the >=1,000 malicious-flow rule only as historical support evidence; it does not authorize task or graph allocation.",
+          "decision": "Enforce information-access boundaries during splitting and preparation: full-source access is limited to approved structure/timestamp/supervision routing, and predictive/structural feature content is processed only for the explicitly authorized eligible partition.",
           "id": "SP11",
-          "rationale": "Separates flow support from Phase 3 decisions."
+          "rationale": "Chronological membership must not become a route to inspect future feature content."
         },
         {
-          "decision": "Interpret completed-flow features retrospectively; use separate future ToN-IoT physical-window isolation rules rather than copying UNSW policy.",
+          "decision": "Defer ToN-IoT splitting and require separate dataset-specific physical-window isolation from its own manifests before use; do not copy UNSW cutoffs or assume identical partition policy.",
           "id": "SP12",
-          "rationale": "Prevents real-time and cross-dataset overclaims."
+          "rationale": "ToN has distinct historical preprocessing and temporal structure requiring an independent policy."
         }
       ]
     },
-    "wording_note": "The exact verbatim conversational wording and original item-to-ID register were not persisted locally. These entries are a substantive, non-verbatim closure synopsis recovered from approved operation specifications, verified programs/results and the executable contract; uncertainty is not represented as verbatim approval."
+    "wording_note": "The original identifier mapping was recovered from the researcher-approved conversation. Each entry is summarized non-verbatim and expanded with the existing approved scientific specifications, verified programs/results, executable contract and later implementation refinements; no entry is represented as a verbatim quotation."
   },
   "production": {
     "artifacts": {
@@ -2221,7 +2236,9 @@
     "approved_step29_commit": "7daea8f34112be6a1e06951f5161834017cd5b1d",
     "frozen_tag_commit": "4e172e09dc182bf77fd20431a9f1fc792f8a4595",
     "frozen_tag_object": "15b86829adf61e57f385ea908104c80034f46bdc",
-    "phase1_closure_commit": "5ee466fb57cfe154eeeb256a1e0ab3b6136de680",
+    "phase1_closure_commit": "166fcf9cfa49976dcd1e7f9bb34b263acb09f3be",
+    "phase1_endpoint_publication_correction_and_phase2_start": "5ee466fb57cfe154eeeb256a1e0ab3b6136de680",
+    "phase2_closure_package_commit": "30f605a67e8f8bf308abb55dcbd43e377861ef93",
     "step29_original_commit": "620d28bb00ff6dfaa6e139219f30f4111e948f3a"
   },
   "schema_version": "1.0",

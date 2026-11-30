@@ -128,7 +128,7 @@ The preliminary roles are 24 core, 10 conditional, 11 excluded, 6 structural, 2 
 
 **Objective:** Produce checksum-gated, traceable, leakage-controlled flow records using a fixed parameter-free UNSW contract. Steps 2.1–2.10 are technically approved; formal Phase 2 closure awaits acceptance of Step 2.11.
 
-The complete 70-policy register (RV01–RV10, ID01–ID05, DP01–DP07, SP01–SP12, FV01–FV10, FE01–FE10 and PD01–PD16), rationales and evidence provenance are preserved in [phase2_results.json](evidence/phase-2/phase2_results.json). The entries are substantive closure synopses; exact verbatim conversational item-to-ID wording was not persisted locally and is not represented as a quote.
+The complete 70-policy register (RV01–RV10, ID01–ID05, DP01–DP07, SP01–SP12, FV01–FV10, FE01–FE10 and PD01–PD16), rationales and evidence provenance are preserved in [phase2_results.json](evidence/phase-2/phase2_results.json). The original identifier mapping was recovered from the researcher-approved conversation; the entries are substantive, non-verbatim closure synopses expanded with the approved executable behavior and later refinements, not quotations.
 
 ### Dataset and identity contract
 

@@ -30,7 +30,7 @@ Steps 0.1–0.7 fixed the research questions, domain-incremental binary setting,
 | 1.7 | Preliminary 55-column roles, F0/F1 candidates and shortcut controls approved |
 | 1.8 | Reproducibility program, machine results and feature dictionary preserved; methodology v1.2 approved |
 
-Phase 1 was formally closed on 2026-11-30 at commit `5ee466fb57cfe154eeeb256a1e0ab3b6136de680`. Its evidence remains unchanged in [evidence/phase-1/](evidence/phase-1/).
+Phase 1 was formally closed on 2026-11-30 at commit `166fcf9cfa49976dcd1e7f9bb34b263acb09f3be`. Commit `5ee466fb57cfe154eeeb256a1e0ab3b6136de680` subsequently corrected endpoint publication in the Phase 1 evidence and is the Phase 2 starting reference. Its evidence remains unchanged in [evidence/phase-1/](evidence/phase-1/). The detailed Phase 0/1 operational record remains pinned in [FLOW.md at the Phase 1 closure commit](https://github.com/CYB3R-BO1/TRENCH-IDS/blob/166fcf9cfa49976dcd1e7f9bb34b263acb09f3be/FLOW.md).
 
 ## Phase 2 operation record
 
@@ -38,16 +38,16 @@ Phase 1 was formally closed on 2026-11-30 at commit `5ee466fb57cfe154eeeb256a1e0
 
 - **Purpose:** Determine what UNSW and ToN-IoT validation/test information historical research accessed and distinguish researcher exposure from learner/evaluation leakage.
 - **Approved decision:** A17 qualifies both datasets as historically researcher-exposed development evidence. Corrected preprocessing does not erase exposure; future learner access and model selection must be isolated.
-- **Evidence/result:** Historical all-split descriptive/screening paths were confirmed. UNSW historical screening train included 227 canonical validation rows and screening validation included 480 canonical test rows. Repository evidence did not establish historical learner leakage or test-driven model selection.
+- **Evidence/result:** Historical all-split descriptive/screening paths were confirmed. UNSW historical screening train included 227 canonical validation rows and screening validation included 480 canonical test rows. ToN exposure remains traceable through the archived full/global-chronological outputs, split manifests, preprocessing/sweep scripts and reports listed in the consolidated evidence. Available repository evidence did not establish historical learner leakage or test-driven model selection; absence of that evidence is not proof that leakage never occurred.
 - **Limitations:** External or unavailable historical work cannot be excluded. No standalone audit program or machine-readable Step 2.1 result was created; the approved narrative is preserved in methodology and consolidated results.
-- **Reference:** [phase2_results.json](evidence/phase-2/phase2_results.json), A17.
+- **Reference:** [phase2_results.json](evidence/phase-2/phase2_results.json), A17, [archived Step 1 report](archive/step-1/STEP1_FINAL_REPORT.md), [ToN full split manifest](archive/step-1/outputs/ton_full/split_manifest.json) and [ToN global-chronological provenance](archive/step-1/outputs/ton_global_chrono/provenance.json).
 
 ### Step 2.2 — Record-validation policy
 
 - **Purpose:** Freeze record, identity, information-access and validation semantics before implementation.
 - **Approved decision:** RV01–RV10 define checksum/schema gates, exact timestamps, mandatory structure, canonical supervision, optional L7 availability, separated content/supervised readiness and fail-closed behavior.
 - **Evidence/result:** Policies were exercised by Steps 2.5, 2.7, the implementation and 67 tests.
-- **Limitations:** The exact verbatim conversational item-to-ID register was not persisted locally; the closure evidence contains a substantive non-verbatim synopsis tied to executable behavior.
+- **Limitations:** The original identifier mapping was recovered from the researcher-approved conversation. The closure evidence summarizes it non-verbatim and expands each identifier with the approved executable behavior and later refinements.
 - **Reference:** Policy register in [phase2_results.json](evidence/phase-2/phase2_results.json).
 
 ### Step 2.3 — Duplicate records and stable identifiers
@@ -120,7 +120,7 @@ Phase 1 was formally closed on 2026-11-30 at commit `5ee466fb57cfe154eeeb256a1e0
 ### Step 2.11 — Phase review and closure preparation
 
 - **Purpose:** Consolidate approved decisions, preserve publication-safe evidence, update methodology v1.3 and define the freeze/handoff.
-- **Current result:** Closure package prepared and verified. The train directory and exclusion evidence are proposed immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
+- **Current result:** Closure package prepared, verified and pushed at commit `30f605a67e8f8bf308abb55dcbd43e377861ef93`; this reconciliation corrects its policy-ID register without changing measured results. The train directory and exclusion evidence are proposed immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
 - **Status:** Pending final researcher acceptance. Do not mark Phase 2 formally closed, commit, push or create `phase2-frozen` without authorization.
 
 ## Phase 3 handoff — not authorized
