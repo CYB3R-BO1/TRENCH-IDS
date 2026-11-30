@@ -1,11 +1,11 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.0  
-**Date:** 2026-11-28  
-**Status:** Proposed final research methodology; project-owner approved for repository documentation, pending professor review. No new experimental outcomes are claimed.
+**Version:** 1.1  
+**Date:** 2026-11-30  
+**Status:** Phase 0 research protocol approved by the researcher on 2026-11-30; professor review remains separate and pending. Engineering and empirical feasibility have not yet been demonstrated.
 
-This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). New replay arms, natural-traffic evaluation and changes to frozen task construction require an explicit protocol amendment; do not silently modify the archive.
+This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
 ## 1. Motivation and research objective
 
@@ -29,6 +29,7 @@ All hypotheses may fail. Negative and inconclusive results are valid and must be
 
 | Component | Scope |
 |---|---|
+| Project | Solo academic research under professor supervision, started August 2026; no formal deadline, efficient completion prioritized |
 | Domain | Network intrusion detection from NetFlow records |
 | Primary dataset | NF-UNSW-NB15-v3 |
 | Secondary dataset | NF-ToN-IoT-v3 |
@@ -59,7 +60,40 @@ Out of scope initially: task-free learning, automatic attack discovery, multicla
 
 The researcher may use dataset metadata and training-only screening statistics to design tasks. The learner may access current-task training data and labels, previously learned parameters, and only the historical memory permitted by its method. Validation access must follow the declared protocol. Future-task training features, labels, fitted statistics and representations must not enter the learner before task introduction. Offline all-class analysis must not become model input. Reserve test results from architecture, hyperparameter, estimator and adaptive-mechanism selection. Development uses synthetic data, training subsets and permitted validation only. Any inspection of held-out data for integrity or support must be predefined and must not use test performance.
 
-**Output/gate:** Approved protocol, information-access policy and resource/verification plan.
+## Phase 0 approved protocol (2026-11-30)
+
+The researcher approved Steps 0.1–0.7. The approvals fix the research design and information constraints, not unmeasured hardware feasibility, final hyperparameters, or a winning algorithm. See [FLOW.md](FLOW.md#phase-0-approval-record) for the operational closure record. Professor approval is separate.
+
+### Active amendments to archived Step 1
+
+| ID | Approved amendment |
+|---|---|
+| A01 | Add static flat/host/heterogeneous comparisons; strongly recommend flat + structural statistics. |
+| A02 | Add frozen source encoder and matched frozen random encoder controls, relation probes and explicit edge-only versus information-group masks. |
+| A03 | Validate attack and discriminative prototypes and frozen probe gain against measured transfer. |
+| A04 | Permit bounded historical graph replay in sequential CL arms. Keep initial pairwise representation-transfer arms replay-free; retain offline joint training as an explicitly unrestricted reference. |
+| A05 | Use common architecture/base recipe and comparable, prespecified validation-only method-specific tuning budgets for CL. No per-arm tuning or early stopping in matched representation-transfer comparisons. |
+| A06 | Require separate label-independent natural traffic evaluation on UNSW; ToN natural evaluation needs a valid physical-window holdout first. |
+| A07 | Validate estimators on held-out transfer conditions, preferably grouped by target; restrict claims if independent support is insufficient. |
+| A08 | Account for actual persistent bytes, exposure, elapsed time, peak RAM/VRAM and additional method overhead; compare the adaptive candidate with its parent under matched relevant budgets. |
+| A09 | Stage execution from synthetic checks to one-task and two-task pilots before scaling. Reduce breadth rather than remove necessary controls. |
+| A10 | Audit archived screening versus graph split boundaries and flow-duration overlap. If prior screening saw observations in the proposed test population, disclose exposure and define a clean confirmatory evaluation or restrict claims; recomputation alone does not undo exposure. |
+| A11 | Compare source/target prototypes in compatible encoder spaces. Resolve sequential memory lifecycle before full adaptive runs. |
+| A12 | Use CUDA-enabled PyTorch/PyG on the primary GPU; benchmark batching against the archived one-graph recipe, amending update budgets and loss reduction if adopted. |
+
+### Information isolation
+
+Researcher, learner and evaluator are logically distinct. Researcher access to the whole raw dataset is for declared preparation and integrity checks, with distribution-based decisions restricted to allowed training/validation data. Graph membership is filtered before graph-local statistics and edges are computed. No hidden historical disk access is permitted. In the initial protocol reset optimizer state at task boundaries; fine-tuning and EWC retain only their permitted model/consolidation state, ordinary replay retains bounded historical training graphs, and adaptive memory must be declared. Previous validation data are evaluation-only, not replay or prototype data or gradient sources. During development use declared current/seen validation access; freeze configurations before confirmatory tests. Test measurements may be evaluated retrospectively or sealed during training. No target-dependent fitting or calibration before zero-shot evaluation. Natural-traffic thresholds must use only permitted validation populations without future-attack graph context; disclose validation/test distribution mismatch.
+
+### Computational strategy
+
+This is solo research, not the separate team project. Primary hardware: Intel Core i5, 16 GB RAM, NVIDIA GeForce RTX 3050 with 4 GB VRAM, 512 GB SSD. Optional secondary machine: Ryzen laptop with 8 GB RAM; no dependency on it. CUDA-enabled PyTorch and PyTorch Geometric are the preferred training stack, with CPU compatibility for verification and preprocessing. Begin in FP32; 32-dimensional embeddings and lightweight message passing are provisional. Benchmark representative small/median/large graphs, CPU and CUDA, throughput, peak RAM/VRAM and free storage; consider mini-batching, caching and AMP only after correctness checks. Keep Fisher/prototype accumulation in FP32 initially. Use memory-efficient ingestion and lazy graph loading, preserve complete windows across input chunks, avoid storing all embeddings, and never silently drop oversized graphs. No paid compute initially. Reuse immutable source/scratch checkpoints only when dataset, membership, feature policy, architecture, initialization, seed and training recipe match; distinguish research execution savings from algorithmic cost. One independent experiment at a time on the primary GPU initially.
+
+### Scaling and confirmatory freeze
+
+First complete an end-to-end UNSW pilot (Exploits → Fuzzers, seed 11) using permitted development data; then expand to the six archived directed contrasts and full five-class sequences. Target seeds 11, 23, 37, 53, 71 and order seeds 101, 227, 307, 401, 503 remain the reference. A predetermined reduced candidate (training seeds 11, 23, 37; order seeds 101, 227, 307) is NOT yet a replacement; decide from measured workload before final testing, never from favorable outcomes. Keep all five eligible UNSW categories and seven semantic groups if making the corresponding full-scope claims. Begin all seven masks on Exploits ↔ Fuzzers; obtain additional independent relation-transfer conditions to support estimator generalization or report exploratory results. Prefer a defensible UNSW study before scaling ToN. The original 2,214,535-update workload excludes additional arms and is not a measured runtime. Freeze architecture, transforms, exact budgets, schedules, tuning ranges, seeds/orders, endpoints, practical effect margins and statistical procedures before confirmatory testing. Report negative and inconclusive outcomes.
+
+**Output/gate:** Phase 0 research design approved and documented. Empirical feasibility and configuration freeze remain downstream gates.
 
 ## Phase 1 — Dataset acquisition and understanding
 
@@ -91,7 +125,7 @@ Keep raw data immutable and gitignored. Recorded historical counts are 2,365,424
 
 ### Split policy
 
-UNSW initially uses the archived global chronological 70/85-percentile cuts aligned to 60 seconds (approximately 70/15/15 train/validation/test); use the authoritative graph split manifest, not the separate similarity-screening cut. ToN initially uses the archived per-class contiguous chronological cuts; verify physical-window split integrity. ToN task introductions are synthetic, not a global historical timeline. Audit long flows crossing split boundaries and require a purged or otherwise temporally isolated comparison if overlap is material. Start-time windows with completed-flow features are retrospective, not claims of real-time detection.
+UNSW initially uses the archived global chronological 70/85-percentile cuts aligned to 60 seconds (approximately 70/15/15 train/validation/test); use the authoritative graph split manifest, not the separate similarity-screening cut. Audit any prior screening overlap with held-out data under A10. ToN initially uses the archived per-class contiguous chronological cuts; verify physical-window split integrity. ToN task introductions are synthetic, not a global historical timeline. Audit long flows crossing split boundaries and require a purged or otherwise temporally isolated comparison if overlap is material. Start-time windows with completed-flow features are retrospective, not claims of real-time detection.
 
 ### Feature policy
 
@@ -260,9 +294,9 @@ If replay-free learning is required, prioritize A and retain replay as external 
 
 ### Detection and transfer
 
-Primary detection metric: AP with attack prevalence/no-skill reference. Secondary: AUROC (no-skill 0.5), recall, FPR, precision and F1. Use fixed thresholds (archived 0.5) or thresholds chosen only on allowed validation. Report recall and realized test FPR at a threshold selected on validation to maximize recall under an empirical 1% FPR cap, including the no-detection option and archived tie rules. Task-specific thresholds are diagnostic only; use a task-agnostic threshold for operational results.
+Primary detection metric: non-interpolated AP (scikit-learn average_precision_score) with counts and attack prevalence as the conventional no-skill PR reference (not the exact expected finite-sample random-ranking AP). Secondary: AUROC (no-skill 0.5), recall, FPR, precision and F1. Use fixed thresholds (archived 0.5) or thresholds chosen only on allowed validation. Report recall and realized test FPR at a threshold selected on validation to maximize recall under an empirical 1% FPR cap, including the no-detection option and archived tie rules. Task-specific thresholds are diagnostic only; use a task-agnostic threshold for operational results.
 
-Report zero-shot detection, matched final transfer advantage, early learning curves, encoder-only transfer and direction-specific effects.
+Report zero-shot detection, matched final transfer advantage (primary transfer endpoint), early learning curves, encoder-only transfer and direction-specific effects. Supplement with trapezoidal area under the matched AP-advantage curve over normalized actual update fractions; specify whether zero is included. Primary relation endpoint is C_r using matched encoder-only transfer. Primary estimator endpoint is held-out Spearman rank correlation, with within-pair relation ranking distinguished from across-pair generalization; report undefined scores rather than inventing values. Report top-k and harmful-transfer identification only with a prespecified rule; calibrated error metrics only for predictions in AP units.
 
 ### Continual learning
 
@@ -270,15 +304,15 @@ Let R_{i,j} be AP (or separately AUROC) on immutable task j evaluation graphs af
 
 BWT = mean_{j<T}(R_{T,j} − R_{j,j}).
 
-Forgetting F_j = R_{j,j} − R_{T,j}; retain negative values as improvement. This end-of-own-phase definition is not peak-to-final forgetting. Report per-task and average values.
+Forgetting F_j = R_{j,j} − R_{T,j}; retain negative values as improvement. This end-of-own-phase definition is not peak-to-final forgetting. Mean final forgetting equals −BWT and is not independent evidence. Report per-task and average values. Primary CL endpoint is final macro-average AP. At phase i > 1, stability is mean AP on previous tasks and plasticity is current-task AP; report both separately.
 
 ### Natural traffic evaluation
 
-Construct natural graphs from all valid flows in held-out physical windows, without using labels to choose membership or build features. Include mixed and benign-only windows. Group predictions afterward by ground truth to report seen and unseen attacks, and overall benign/attack performance. Count each benign flow once in pooled metrics. This evaluates retrospective traffic, not live deployment.
+Construct natural graphs from all valid flows in held-out physical windows, without using labels to choose membership or build features. Include mixed and benign-only windows. Group predictions afterward by ground truth to report seen and unseen attacks, and overall benign/attack performance. Count each benign flow once in pooled metrics. For category-specific AP specify the benign reference; do not relabel other attacks as benign. Use one task-agnostic threshold fitted only on permitted validation data, without future attack context. ToN natural evaluation requires a physically isolated holdout; do not combine training flows into test graphs. This evaluates retrospective traffic, not live deployment.
 
 ### Resources and uncertainty
 
-Report parameter count, persistent memory in bytes, peak RAM/GPU memory, graph construction, source training, adaptation, method overhead and inference time. Report individual paired-seed results, means, sample standard deviations and suitable uncertainty. Account for temporal dependence; do not treat flows, windows, seeds or relation scores as independent attack-level repetitions. Distinguish screening bootstrap uncertainty from training-run variability. Preserve direction-specific results; use equal target weighting within full orders and equal order weighting if using the archived aggregation.
+Report parameter count, persistent memory in bytes, peak RAM/GPU memory, graph construction, source training, adaptation, method overhead and inference time. Report individual paired-seed results, means, sample standard deviations and suitable uncertainty. Account for temporal dependence; do not treat flows, windows, seeds or relation scores as independent attack-level repetitions. Distinguish screening bootstrap uncertainty from training-run variability. Prespecify practical effect margins and any statistical tests/multiple-comparison corrections after development and before confirmatory testing. Small numbers of independent attack classes constrain inference. Compare adaptive versus parent and matched guidance controls; an improvement must be considered alongside stability, plasticity and resource costs. Preserve direction-specific results; use equal target weighting within full orders and equal order weighting if using the archived aggregation.
 
 ### Ablations and sensitivity
 
@@ -336,4 +370,4 @@ References motivate the design; they do not establish the novelty or expected pe
 
 **Experimental:** graph benefit, relation contribution, estimator validity, prototype design, warm-up, fusion, EWC vs replay, weighting direction, memory lifecycle and final adaptive mechanism.
 
-Phase 0 remains pending formal protocol review and professor approval; no implementation operation is approved by this document alone.
+Phase 0 was approved by the researcher on 2026-11-30. Professor review remains separate. No code implementation operation is approved by this document alone; Phase 1 starts with understanding NetFlow and dataset provenance.

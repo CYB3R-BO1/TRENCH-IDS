@@ -2,7 +2,9 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Clean research workspace; methodology v1.0 documented for professor review. Phase 0 protocol discussion is next. No new implementation or experimental results are claimed.
+**Current status:** Phase 0 research design approved by the researcher (2026-11-30); methodology v1.1. Phase 1 — Dataset acquisition and understanding — is next. Professor review remains separate. No new implementation or experimental results are claimed.
+
+Solo research under professor supervision, started August 2026. Primary execution target: Intel Core i5, 16 GB RAM, RTX 3050 (4 GB VRAM), 512 GB SSD; CUDA-enabled PyTorch/PyG with CPU compatibility.
 
 The project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new attack categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. EWC and experience replay will be compared rather than assuming a winner.
 
@@ -10,7 +12,7 @@ The project investigates whether representations learned from previous attack ca
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative proposed research methodology, hypotheses, phases and evaluation |
+| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative researcher-approved research methodology, hypotheses, phases and evaluation |
 | [FLOW.md](FLOW.md) | Operational roadmap and approval status |
 | [AGENTS.md](AGENTS.md) | Human-guided implementation rules |
 | [archive/](archive/) | Previous research, code, notebooks and evidence |
