@@ -303,9 +303,9 @@ class HostAssociation:
             key=lambda pair: (-pair[1][2], -pair[1][0], pair[0]),
         )[:top]
 
-        def summarized(host, counts):
+        def summarized(rank, counts):
             return {
-                "host_id": "host_" + hashlib.sha256(host.encode("utf-8")).hexdigest()[:10],
+                "host_rank": rank,
                 "support": counts[0], "share_pct": pct(counts[0], denominator),
                 "benign": counts[1], "attack": counts[2], "unexpected_label": counts[3],
                 "attack_pct": pct(counts[2], counts[1] + counts[2]),
@@ -316,10 +316,10 @@ class HostAssociation:
             "tracked_cardinality": len(self.data),
             "exact": self.dropped_new_key_observations == 0,
             "dropped_new_key_observations": self.dropped_new_key_observations,
-            "top": [summarized(host, counts) for host, counts in ordered],
+            "top": [summarized(rank, counts) for rank, (_, counts) in enumerate(ordered, 1)],
             "attack_associated_host_count": sum(counts[2] > 0 for counts in self.data.values()),
             "attack_support_total": sum(counts[2] for counts in self.data.values()),
-            "top_by_attack_support": [summarized(host, counts) for host, counts in attack_ordered],
+            "top_by_attack_support": [summarized(rank, counts) for rank, (_, counts) in enumerate(attack_ordered, 1)],
         }
 
 
@@ -976,6 +976,12 @@ categorical_summary = {name: counter.summary() for name, counter in categorical.
 for name in categorical_summary:
     categorical_summary[name]["empty"] = categorical_empty[name]
     categorical_summary[name]["invalid"] = categorical_invalid[name]
+for endpoint_name in ("src_ip", "dst_ip"):
+    summary = categorical_summary[endpoint_name]
+    summary["frequencies"] = [
+        (rank, count) for rank, (_, count) in enumerate(summary["frequencies"], 1)
+    ]
+    summary["frequency_key"] = "within-table rank (1-based)"
 categorical_summary["port_domain_violations"] = dict(port_domain_violations)
 
 l7_associations = []
@@ -1147,7 +1153,7 @@ results = {
         "scientific_algorithm_changes": [],
         "limitations": [
             "quantiles are approximate whenever the relevant reservoir sampled its population",
-            "host identifiers are one-way truncated SHA-256 labels; raw endpoint identities are omitted",
+            "Endpoint frequency and association tables use independent 1-based within-table ranks, not IP addresses or hashes; cross-table host identity linkage is intentionally omitted.",
             "formula agreement is empirical and does not prove exporter implementation",
             "historical L7 names and several exporter semantics remain unresolved without a verified codebook",
             "the historical information-exposure audit remains incomplete and is deferred to Phase 2",
