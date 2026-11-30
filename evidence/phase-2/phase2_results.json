@@ -1,0 +1,3095 @@
+{
+  "amendments": {
+    "A17": {
+      "decision": "Qualify existing UNSW and ToN-IoT evaluation populations as historically researcher-exposed development evidence: historical work included all-split descriptive inspection/screening; UNSW screening cutoffs overlap canonical graph validation/test membership; ToN-IoT had historical preprocessing exposure followed by corrections. Available audited repository evidence did not establish learner-level leakage or test-driven model selection, but external/unavailable work cannot be excluded. Corrected preprocessing does not erase exposure. Future learner access/model selection must be strictly isolated; existing held-out results are retrospective/qualified rather than pristine.",
+      "rationale": "Preserves the A10 audit result without equating researcher exposure with learner leakage."
+    },
+    "A18": {
+      "decision": "Preserve canonical cutoffs while requiring strict completed-flow chronological isolation, exclusion of cutoff-crossing flows without truncation/reassignment, retention of ordinary internal-window crossings, and retrospective completed-flow interpretation. ToN-IoT requires separately verified physical-window rules.",
+      "rationale": "Prevents temporal boundary contamination without claiming live detection or assuming identical dataset policies."
+    }
+  },
+  "closure_verdict": "PENDING_RESEARCHER_REVIEW",
+  "content_classification": {
+    "approved_design": "A17-A18 and 70 operational policies; no claim they are empirical findings.",
+    "derived": "Arithmetic reconciliations explicitly identified as derived from measured counts.",
+    "measured": "Empirical counts, hashes, runtimes and audit outputs reproduced from approved evidence.",
+    "untested": "Validation/test preparation, Phase 3 task/graph decisions, ToN-IoT rebuild and model behavior remain untested/deferred."
+  },
+  "corrected_fixtures": {
+    "corrected_l7_policy": {
+      "l7_missing_or_invalid_blocks_f0_readiness": false,
+      "l7_missing_or_invalid_blocks_record_eligibility": false,
+      "l7_missing_or_invalid_blocks_structural_eligibility": false,
+      "shared_unknown_identity_fabricated": false,
+      "unavailable_service_graph_representation": "deferred to Phase 4",
+      "valid_raw_identity_preserved": true
+    },
+    "correction_verdict": "PASS",
+    "l7_cases": {
+      "missing": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": true,
+          "numeric_zero": false,
+          "observation_status": "not_applicable",
+          "preserved_raw_identity": null,
+          "raw_field_present": false,
+          "service_classification_available": false,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": false,
+          "validity": "missing"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "negative": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": true,
+          "numeric_zero": false,
+          "observation_status": "not_applicable",
+          "preserved_raw_identity": null,
+          "raw_field_present": true,
+          "service_classification_available": false,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": false,
+          "validity": "negative"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "nonfinite": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": true,
+          "numeric_zero": false,
+          "observation_status": "not_applicable",
+          "preserved_raw_identity": null,
+          "raw_field_present": true,
+          "service_classification_available": false,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": false,
+          "validity": "nonfinite"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "parse_invalid": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": true,
+          "numeric_zero": false,
+          "observation_status": "not_applicable",
+          "preserved_raw_identity": null,
+          "raw_field_present": true,
+          "service_classification_available": false,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": false,
+          "validity": "parse_invalid"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "valid_fractional": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": true,
+          "graph_representation_deferred_to_phase_4": false,
+          "numeric_zero": false,
+          "observation_status": "unseen",
+          "preserved_raw_identity": "12.5",
+          "raw_field_present": true,
+          "service_classification_available": true,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": true,
+          "validity": "valid"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "valid_numeric_zero": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": false,
+          "numeric_zero": true,
+          "observation_status": "unseen",
+          "preserved_raw_identity": "0",
+          "raw_field_present": true,
+          "service_classification_available": true,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": true,
+          "validity": "valid"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "valid_observed": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": false,
+          "graph_representation_deferred_to_phase_4": false,
+          "numeric_zero": false,
+          "observation_status": "observed",
+          "preserved_raw_identity": "7",
+          "raw_field_present": true,
+          "service_classification_available": true,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": true,
+          "validity": "valid"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      },
+      "valid_unseen": {
+        "f0_identical_to_valid_baseline": true,
+        "f0_ready": true,
+        "l7": {
+          "fractional": true,
+          "graph_representation_deferred_to_phase_4": false,
+          "numeric_zero": false,
+          "observation_status": "unseen",
+          "preserved_raw_identity": "999.5",
+          "raw_field_present": true,
+          "service_classification_available": true,
+          "shared_unknown_service_identity_fabricated": false,
+          "valid": true,
+          "validity": "valid"
+        },
+        "structural_eligible": true,
+        "supervision_consistent_or_not_required": true,
+        "temporal_partition": "train",
+        "vector_emitted": true,
+        "vector_finite_38d": true,
+        "vector_sha256": "cf108d8267833e96e3731d183a91516e9ece4e1ae3cf9cef9dd0bdb9edd6d0e5"
+      }
+    },
+    "missing_l7_root_cause": "The original validate_structure function included l7_status == 'valid' in its mandatory structural-validity conjunction, conflating optional service-classification availability with mandatory flow structure.",
+    "original_result_sha256": "5f7e048ee5afc7f62b321c21dfb976a77ee4935c9275a9721a2924c91e269c93",
+    "reference_vectors": {
+      "passed": true,
+      "vectors": {
+        "A": {
+          "dimensions": 38,
+          "expected_sha256": "0bc336a174bdba8fccff5341a97a6e2b5b1acf93fcf41d1b90c99c568a505b2f",
+          "logical_record_number": 2337,
+          "recomputed_sha256": "0bc336a174bdba8fccff5341a97a6e2b5b1acf93fcf41d1b90c99c568a505b2f",
+          "stored_sha256": "0bc336a174bdba8fccff5341a97a6e2b5b1acf93fcf41d1b90c99c568a505b2f",
+          "unchanged": true
+        },
+        "B": {
+          "dimensions": 38,
+          "expected_sha256": "5e13933edf3b1f906328567459bcc71826f3977a765e54652e23f49f3996f4bd",
+          "logical_record_number": 2392,
+          "recomputed_sha256": "5e13933edf3b1f906328567459bcc71826f3977a765e54652e23f49f3996f4bd",
+          "stored_sha256": "5e13933edf3b1f906328567459bcc71826f3977a765e54652e23f49f3996f4bd",
+          "unchanged": true
+        },
+        "C": {
+          "dimensions": 38,
+          "expected_sha256": "d6aed032d947dcfd8e359500ab0e2874d9cd2993442c7c4bdd9af8f57a9531aa",
+          "logical_record_number": 2366,
+          "recomputed_sha256": "d6aed032d947dcfd8e359500ab0e2874d9cd2993442c7c4bdd9af8f57a9531aa",
+          "stored_sha256": "d6aed032d947dcfd8e359500ab0e2874d9cd2993442c7c4bdd9af8f57a9531aa",
+          "unchanged": true
+        },
+        "E": {
+          "dimensions": 38,
+          "expected_sha256": "b706380379045b35b9cc5db33743f2e1874fbffe94a47e705d6c8020f67195a1",
+          "logical_record_number": 2407,
+          "recomputed_sha256": "b706380379045b35b9cc5db33743f2e1874fbffe94a47e705d6c8020f67195a1",
+          "stored_sha256": "b706380379045b35b9cc5db33743f2e1874fbffe94a47e705d6c8020f67195a1",
+          "unchanged": true
+        }
+      }
+    }
+  },
+  "dataset": {
+    "columns": 55,
+    "doi": "10.48610/6e0eda1",
+    "git_state": "ignored and untracked",
+    "name": "NF-UNSW-NB15-v3",
+    "path": "data/UNSW/data/NF-UNSW-NB15-v3.csv",
+    "publisher": "University of Queensland",
+    "records": 2365424,
+    "sha256": "4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5",
+    "size_bytes": 577360958
+  },
+  "deferred": [
+    "Formal Phase 2 closure acceptance",
+    "Validation and test preprocessing",
+    "ToN-IoT rebuild and isolation verification",
+    "Phase 3 eligibility, temporal window support, deterministic task membership, benign allocation, task order and manifests",
+    "Graph construction",
+    "Model training and evaluation"
+  ],
+  "encoding_contract": {
+    "always_zero_training_flag_dimensions": [
+      "CLIENT_TCP_ECE",
+      "CLIENT_TCP_CWR",
+      "CLIENT_TCP_URG",
+      "SERVER_TCP_ECE",
+      "SERVER_TCP_CWR",
+      "SERVER_TCP_URG"
+    ],
+    "dimensions": 38,
+    "encoded_order": [
+      "IN_BYTES",
+      "IN_PKTS",
+      "OUT_BYTES",
+      "OUT_PKTS",
+      "CLIENT_TCP_FLAGS_FIN",
+      "CLIENT_TCP_FLAGS_SYN",
+      "CLIENT_TCP_FLAGS_RST",
+      "CLIENT_TCP_FLAGS_PSH",
+      "CLIENT_TCP_FLAGS_ACK",
+      "CLIENT_TCP_FLAGS_URG",
+      "CLIENT_TCP_FLAGS_ECE",
+      "CLIENT_TCP_FLAGS_CWR",
+      "SERVER_TCP_FLAGS_FIN",
+      "SERVER_TCP_FLAGS_SYN",
+      "SERVER_TCP_FLAGS_RST",
+      "SERVER_TCP_FLAGS_PSH",
+      "SERVER_TCP_FLAGS_ACK",
+      "SERVER_TCP_FLAGS_URG",
+      "SERVER_TCP_FLAGS_ECE",
+      "SERVER_TCP_FLAGS_CWR",
+      "FLOW_DURATION_MILLISECONDS",
+      "DURATION_IN",
+      "DURATION_OUT",
+      "SHORTEST_FLOW_PKT",
+      "MIN_IP_PKT_LEN",
+      "MAX_IP_PKT_LEN",
+      "RETRANSMITTED_IN_BYTES",
+      "RETRANSMITTED_IN_PKTS",
+      "RETRANSMITTED_OUT_BYTES",
+      "RETRANSMITTED_OUT_PKTS",
+      "TCP_WIN_MAX_IN",
+      "TCP_WIN_MAX_OUT",
+      "SRC_TO_DST_IAT_MAX",
+      "SRC_TO_DST_IAT_AVG",
+      "SRC_TO_DST_IAT_STDDEV",
+      "DST_TO_SRC_IAT_MAX",
+      "DST_TO_SRC_IAT_AVG",
+      "DST_TO_SRC_IAT_STDDEV"
+    ],
+    "fitted_state": "none",
+    "non_tcp_neutral_dimensions": 22,
+    "numerical_transform": "Float64 math.log1p(validated integer), then IEEE little-endian Float32",
+    "predictive_masks": "none",
+    "raw_core_positions": [
+      9,
+      10,
+      11,
+      12,
+      14,
+      15,
+      16,
+      17,
+      18,
+      22,
+      23,
+      24,
+      27,
+      28,
+      29,
+      30,
+      38,
+      39,
+      47,
+      48,
+      49,
+      51,
+      52,
+      53
+    ],
+    "tcp_bits": [
+      "FIN",
+      "SYN",
+      "RST",
+      "PSH",
+      "ACK",
+      "URG",
+      "ECE",
+      "CWR"
+    ]
+  },
+  "evidence": {
+    "archive_unchanged": true,
+    "bundle": {
+      "inventory": [
+        {
+          "member": "results/step210_results.json",
+          "original_sha256": "8c1dfc5e52bee9e738996bb9acf0a3f34eae78f5246061178523af695a909603",
+          "original_size_bytes": 13195,
+          "publication_status": "byte-identical original",
+          "published_sha256": "8c1dfc5e52bee9e738996bb9acf0a3f34eae78f5246061178523af695a909603",
+          "published_size_bytes": 13195,
+          "sanitization": [],
+          "source_name": "step210_results_temp.json"
+        },
+        {
+          "member": "results/step23_results.json",
+          "original_sha256": "30d58a74311266235b8531218fa6076f82f3ac006779e05a3c5f08ea41b4a815",
+          "original_size_bytes": 10993,
+          "publication_status": "publication-safe derivative",
+          "published_sha256": "4a1cce35a0e1c59b2517fe6bcd37a2a3a940064823de3e8c45eee447096d4633",
+          "published_size_bytes": 10820,
+          "sanitization": [
+            {
+              "field": "dataset.path",
+              "original_kind": "absolute_path",
+              "published_value": "data/UNSW/data/NF-UNSW-NB15-v3.csv"
+            },
+            {
+              "field": "resources.temporary_directory",
+              "original_kind": "absolute_path",
+              "published_value": "<redacted-absolute-path>/Temp"
+            },
+            {
+              "field": "resources.database_path",
+              "original_kind": "absolute_path",
+              "published_value": "<private-temporary-sqlite-database-removed-after-audit>"
+            },
+            {
+              "field": "resources.output_path",
+              "original_kind": "absolute_path",
+              "published_value": "results/step23_results.json"
+            }
+          ],
+          "source_name": "step23_results_temp.json"
+        },
+        {
+          "member": "results/step24_results.json",
+          "original_sha256": "9488985c9fcf808b87c0cd83dd6e1a88816456be7912a01907eb5a8f9c79d936",
+          "original_size_bytes": 29819,
+          "publication_status": "publication-safe derivative",
+          "published_sha256": "988ec4a864cb8b84b65181f08464c45f86c95f5e9e33820c4ac663bfaf5b8da1",
+          "published_size_bytes": 29710,
+          "sanitization": [
+            {
+              "field": "dataset.path",
+              "original_kind": "absolute_path",
+              "published_value": "data/UNSW/data/NF-UNSW-NB15-v3.csv"
+            },
+            {
+              "field": "authoritative_manifest.path",
+              "original_kind": "absolute_path",
+              "published_value": "archive/step-1/outputs/unsw_window_sweep/split_manifest.json"
+            }
+          ],
+          "source_name": "step24_results_temp.json"
+        },
+        {
+          "member": "results/step25_results.json",
+          "original_sha256": "f23c7eff4b47f8c0cfe5449b5bb8a33ce5129c485d4bf17b017e5fc6c50ee410",
+          "original_size_bytes": 43272,
+          "publication_status": "publication-safe derivative",
+          "published_sha256": "050cae1453b7ca81ae5f7173ae56583f280688d09993fc26135d521dd8281c91",
+          "published_size_bytes": 43218,
+          "sanitization": [
+            {
+              "field": "dataset.path",
+              "original_kind": "absolute_path",
+              "published_value": "data/UNSW/data/NF-UNSW-NB15-v3.csv"
+            }
+          ],
+          "source_name": "step25_results_temp.json"
+        },
+        {
+          "member": "results/step27_results.json",
+          "original_sha256": "5f7e048ee5afc7f62b321c21dfb976a77ee4935c9275a9721a2924c91e269c93",
+          "original_size_bytes": 39924,
+          "publication_status": "byte-identical original",
+          "published_sha256": "5f7e048ee5afc7f62b321c21dfb976a77ee4935c9275a9721a2924c91e269c93",
+          "published_size_bytes": 39924,
+          "sanitization": [],
+          "source_name": "step27_results_temp.json"
+        },
+        {
+          "member": "results/step27_results_corrected.json",
+          "original_sha256": "8417c0ef66ccffb0050a68fe18a38d076f90d04829ee1e7faf477cfcc21635c4",
+          "original_size_bytes": 12885,
+          "publication_status": "publication-safe derivative",
+          "published_sha256": "07353c46c552e10592e5fee7ed6b13683fa4beee878138258803a479cf4336f8",
+          "published_size_bytes": 12708,
+          "sanitization": [
+            {
+              "field": "source_artifacts.original_script.path",
+              "original_kind": "absolute_path",
+              "published_value": "scripts/step27_manual_examples.py"
+            },
+            {
+              "field": "source_artifacts.original_results.path",
+              "original_kind": "absolute_path",
+              "published_value": "results/step27_results.json"
+            }
+          ],
+          "source_name": "step27_results_corrected_temp.json"
+        },
+        {
+          "member": "scripts/step210_execution_verify.py",
+          "original_sha256": "29bba9073fc3cfb5a19ed475f123489d27d42d60883b6075579595cde1bd4089",
+          "original_size_bytes": 38502,
+          "publication_status": "byte-identical original",
+          "published_sha256": "29bba9073fc3cfb5a19ed475f123489d27d42d60883b6075579595cde1bd4089",
+          "published_size_bytes": 38502,
+          "sanitization": [],
+          "source_name": "step210_execution_verify.py"
+        },
+        {
+          "member": "scripts/step23_duplicate_audit.py",
+          "original_sha256": "2a556e2df014a7ee9042144fe374af6d1045bf316a213e488ca56adce0003c86",
+          "original_size_bytes": 30829,
+          "publication_status": "byte-identical original",
+          "published_sha256": "2a556e2df014a7ee9042144fe374af6d1045bf316a213e488ca56adce0003c86",
+          "published_size_bytes": 30829,
+          "sanitization": [],
+          "source_name": "step23_duplicate_audit.py"
+        },
+        {
+          "member": "scripts/step24_temporal_audit.py",
+          "original_sha256": "ba670aa426b366f4369545bb65a2d453b0ccffe072c08ea99a0b96bc5b79be7e",
+          "original_size_bytes": 25291,
+          "publication_status": "byte-identical original",
+          "published_sha256": "ba670aa426b366f4369545bb65a2d453b0ccffe072c08ea99a0b96bc5b79be7e",
+          "published_size_bytes": 25291,
+          "sanitization": [],
+          "source_name": "step24_temporal_audit.py"
+        },
+        {
+          "member": "scripts/step25_feature_validity_audit.py",
+          "original_sha256": "3175b4520c5b5616a1e7c78a47827a214e15147cede5a95ca6510828c6cfdedf",
+          "original_size_bytes": 42445,
+          "publication_status": "byte-identical original",
+          "published_sha256": "3175b4520c5b5616a1e7c78a47827a214e15147cede5a95ca6510828c6cfdedf",
+          "published_size_bytes": 42445,
+          "sanitization": [],
+          "source_name": "step25_feature_validity_audit.py"
+        },
+        {
+          "member": "scripts/step27_manual_examples.py",
+          "original_sha256": "b1d5eec5e4430509c7c96aba9b5677d80ae97bedea8576f165ecb65a2e51c3da",
+          "original_size_bytes": 34565,
+          "publication_status": "byte-identical original",
+          "published_sha256": "b1d5eec5e4430509c7c96aba9b5677d80ae97bedea8576f165ecb65a2e51c3da",
+          "published_size_bytes": 34565,
+          "sanitization": [],
+          "source_name": "step27_manual_examples.py"
+        },
+        {
+          "member": "scripts/step27_manual_examples_corrected.py",
+          "original_sha256": "57c466194961bb0b8c776d60ed3ca9d68aaca06a87e3fe49cb463b0f30c06c39",
+          "original_size_bytes": 14824,
+          "publication_status": "byte-identical original",
+          "published_sha256": "57c466194961bb0b8c776d60ed3ca9d68aaca06a87e3fe49cb463b0f30c06c39",
+          "published_size_bytes": 14824,
+          "sanitization": [],
+          "source_name": "step27_manual_examples_corrected.py"
+        }
+      ],
+      "member_count": 14,
+      "path": "evidence/phase-2/verification_bundle.zip",
+      "privacy_review": {
+        "absolute_personal_paths_in_published_members": false,
+        "credentials_detected": false,
+        "endpoint_frequency_keys_included": false,
+        "endpoint_hashes_included": false,
+        "packed_endpoint_values_included": false,
+        "processed_arrays_included": false,
+        "raw_dataset_rows_included": false,
+        "raw_endpoint_addresses_in_results": false,
+        "synthetic_documentation_range_ips_in_scripts": true
+      },
+      "sha256": "c3c0822b336dd806e4d3896de50b00e56c5b02b36d0297904b88a5cb063b46f5",
+      "size_bytes": 75206
+    },
+    "phase1_unchanged": true
+  },
+  "feature_validity": {
+    "core": {
+      "individual_domain_invalid_measurements": 0,
+      "per_feature": [
+        {
+          "domain_invalid": 0,
+          "feature": "IN_BYTES",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 9,
+          "valid": 1655479,
+          "valid_zero": 0
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "IN_PKTS",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 10,
+          "valid": 1655479,
+          "valid_zero": 0
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "OUT_BYTES",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 11,
+          "valid": 1655479,
+          "valid_zero": 32594
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "OUT_PKTS",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 12,
+          "valid": 1655479,
+          "valid_zero": 32594
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "CLIENT_TCP_FLAGS",
+          "kind": "flag_mask",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 14,
+          "valid": 1655479,
+          "valid_zero": 385282
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "SERVER_TCP_FLAGS",
+          "kind": "flag_mask",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 15,
+          "valid": 1655479,
+          "valid_zero": 387820
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "FLOW_DURATION_MILLISECONDS",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 16,
+          "valid": 1655479,
+          "valid_zero": 69677
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "DURATION_IN",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 17,
+          "valid": 1655479,
+          "valid_zero": 305954
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "DURATION_OUT",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 18,
+          "valid": 1655479,
+          "valid_zero": 336759
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "SHORTEST_FLOW_PKT",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 22,
+          "valid": 1655479,
+          "valid_zero": 0
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "MIN_IP_PKT_LEN",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 23,
+          "valid": 1655479,
+          "valid_zero": 32594
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "MAX_IP_PKT_LEN",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 24,
+          "valid": 1655479,
+          "valid_zero": 0
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "RETRANSMITTED_IN_BYTES",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 27,
+          "valid": 1655479,
+          "valid_zero": 418898
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "RETRANSMITTED_IN_PKTS",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 28,
+          "valid": 1655479,
+          "valid_zero": 418898
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "RETRANSMITTED_OUT_BYTES",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 29,
+          "valid": 1655479,
+          "valid_zero": 471781
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "RETRANSMITTED_OUT_PKTS",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 30,
+          "valid": 1655479,
+          "valid_zero": 471781
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "TCP_WIN_MAX_IN",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 38,
+          "valid": 1655479,
+          "valid_zero": 417518
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "TCP_WIN_MAX_OUT",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 39,
+          "valid": 1655479,
+          "valid_zero": 386313
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "SRC_TO_DST_IAT_MAX",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 47,
+          "valid": 1655479,
+          "valid_zero": 293946
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "SRC_TO_DST_IAT_AVG",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 48,
+          "valid": 1655479,
+          "valid_zero": 865176
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "SRC_TO_DST_IAT_STDDEV",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 49,
+          "valid": 1655479,
+          "valid_zero": 750756
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "DST_TO_SRC_IAT_MAX",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 51,
+          "valid": 1655479,
+          "valid_zero": 327503
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "DST_TO_SRC_IAT_AVG",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 52,
+          "valid": 1655479,
+          "valid_zero": 890175
+        },
+        {
+          "domain_invalid": 0,
+          "feature": "DST_TO_SRC_IAT_STDDEV",
+          "kind": "numerical",
+          "missing": 0,
+          "negative": 0,
+          "nonfinite": 0,
+          "nonintegral": 0,
+          "out_of_range": 0,
+          "parse_invalid": 0,
+          "raw_position": 53,
+          "valid": 1655479,
+          "valid_zero": 750341
+        }
+      ],
+      "unique_records_with_any_raw_core_invalidity": 0
+    },
+    "directional_volume": {
+      "both_packet_counters_zero": 0,
+      "duration": {
+        "directional_exceeds_overall": {},
+        "eligible": 1655479,
+        "reported_minus_timestamp_derived": {
+          "-1": 776275,
+          "0": 879204
+        }
+      },
+      "in": {
+        "packets_positive|bytes_positive": 1655479
+      },
+      "out": {
+        "packets_positive|bytes_positive": 1622885,
+        "packets_zero|bytes_zero": 32594
+      }
+    },
+    "iat": {
+      "directions": {
+        "dst_to_src": {
+          "conditions": {
+            "any_order_violation": 181,
+            "min_gt_avg": 181
+          },
+          "examples": [],
+          "overlaps": {},
+          "retained_avg_gt_max_attack_support": {},
+          "retained_avg_gt_max_discrepancy": {
+            "count": 0,
+            "distinct_magnitudes": 0,
+            "frequencies": [],
+            "maximum": null,
+            "minimum": null
+          },
+          "zero_one_packet_states": {
+            "packets_0_all_retained_iat_zero": 32594,
+            "packets_0_avg_zero": 32594,
+            "packets_0_max_zero": 32594,
+            "packets_0_records": 32594,
+            "packets_0_std_zero": 32594,
+            "packets_1_all_retained_iat_zero": 140,
+            "packets_1_any_retained_iat_nonzero": 1595,
+            "packets_1_avg_nonzero": 1595,
+            "packets_1_avg_zero": 140,
+            "packets_1_max_nonzero": 1595,
+            "packets_1_max_zero": 140,
+            "packets_1_records": 1735,
+            "packets_1_std_nonzero": 1595,
+            "packets_1_std_zero": 140
+          }
+        },
+        "src_to_dst": {
+          "conditions": {
+            "any_order_violation": 116,
+            "min_gt_avg": 116
+          },
+          "examples": [],
+          "overlaps": {},
+          "retained_avg_gt_max_attack_support": {},
+          "retained_avg_gt_max_discrepancy": {
+            "count": 0,
+            "distinct_magnitudes": 0,
+            "frequencies": [],
+            "maximum": null,
+            "minimum": null
+          },
+          "zero_one_packet_states": {
+            "packets_1_all_retained_iat_zero": 29019,
+            "packets_1_any_retained_iat_nonzero": 16133,
+            "packets_1_avg_nonzero": 14620,
+            "packets_1_avg_zero": 30532,
+            "packets_1_max_nonzero": 16133,
+            "packets_1_max_zero": 29019,
+            "packets_1_records": 45152,
+            "packets_1_std_nonzero": 14803,
+            "packets_1_std_zero": 30349
+          }
+        }
+      },
+      "policy": "finite nonnegative observed values remain provisionally usable; no clipping or repair",
+      "unique_records_any_direction_any_order_or_std_violation": 286,
+      "unique_records_with_only_excluded_minimum_field_involvement": 286,
+      "unique_records_with_retained_avg_gt_max": 0
+    },
+    "minimum_packet_length": {
+      "A_B_C_D_identical": true,
+      "A_B_C_identical": true,
+      "definitions": {
+        "A": "SHORTEST_FLOW_PKT != MIN_IP_PKT_LEN",
+        "B": "OUT_PKTS == 0",
+        "C": "MIN_IP_PKT_LEN == 0",
+        "D": "OUT_BYTES == 0"
+      },
+      "ordering": {
+        "eligible": 1655479
+      },
+      "representative_training_only_discrepancies": [
+        {
+          "attack": "Reconnaissance",
+          "label": "1",
+          "min_ip_pkt_len": 0,
+          "out_bytes": 0,
+          "out_pkts": 0,
+          "record_number": 2407,
+          "shortest_flow_pkt": 84
+        },
+        {
+          "attack": "Reconnaissance",
+          "label": "1",
+          "min_ip_pkt_len": 0,
+          "out_bytes": 0,
+          "out_pkts": 0,
+          "record_number": 2511,
+          "shortest_flow_pkt": 84
+        },
+        {
+          "attack": "Reconnaissance",
+          "label": "1",
+          "min_ip_pkt_len": 0,
+          "out_bytes": 0,
+          "out_pkts": 0,
+          "record_number": 2674,
+          "shortest_flow_pkt": 84
+        },
+        {
+          "attack": "Reconnaissance",
+          "label": "1",
+          "min_ip_pkt_len": 0,
+          "out_bytes": 0,
+          "out_pkts": 0,
+          "record_number": 2745,
+          "shortest_flow_pkt": 63
+        },
+        {
+          "attack": "Benign",
+          "label": "0",
+          "min_ip_pkt_len": 0,
+          "out_bytes": 0,
+          "out_pkts": 0,
+          "record_number": 2757,
+          "shortest_flow_pkt": 64
+        }
+      ],
+      "set_counts": {
+        "A": 32594,
+        "A_and_B": 32594,
+        "A_and_B_and_C": 32594,
+        "A_and_B_and_C_and_D": 32594,
+        "A_and_C": 32594,
+        "A_and_D": 32594,
+        "B": 32594,
+        "B_and_C": 32594,
+        "B_and_D": 32594,
+        "C": 32594,
+        "C_and_D": 32594,
+        "D": 32594
+      },
+      "shortest_positive": {
+        "MIN_IP_PKT_LEN": 30,
+        "SHORTEST_FLOW_PKT": 28
+      }
+    },
+    "readiness": {
+      "all_applicable_f0_basic_domains_ready": 1655479,
+      "dimensions": {
+        "with_eight_per_field_tcp_masks": 46,
+        "with_one_shared_tcp_applicability_mask": 39,
+        "without_predictive_masks": 38
+      },
+      "feature_unready_attack_support": {},
+      "mandatory_record_eligible": 1655479,
+      "mask_recommendation": "No predictive applicability masks provisionally; retain applicability as metadata.",
+      "no_processed_vectors_created": true,
+      "semantic_warning_attack_support": {
+        "Analysis": 318,
+        "Backdoor": 2035,
+        "Benign": 766229,
+        "DoS": 1967,
+        "Exploits": 11797,
+        "Fuzzers": 10821,
+        "Generic": 8212,
+        "Reconnaissance": 5668,
+        "Shellcode": 907,
+        "Worms": 50
+      },
+      "semantic_warning_components": {
+        "duration_discrepancy": 776275,
+        "iat_any_order_or_std": 286,
+        "minimum_packet_discrepancy": 32594
+      },
+      "strict_training_population": 1655479,
+      "structural_eligible": 1655479,
+      "unique_feature_unready_records": 0,
+      "unique_records_with_any_semantic_warning": 808004,
+      "unique_records_with_f0_relevant_semantic_warning": 807860
+    },
+    "structural": {
+      "destination_ipv4": {
+        "valid": 1655479
+      },
+      "destination_port": {
+        "domain_invalid": 0,
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0,
+        "nonintegral": 0,
+        "out_of_range": 0,
+        "parse_invalid": 0,
+        "valid": 1655479,
+        "valid_zero": 2231
+      },
+      "l7": {
+        "codebook_names_inferred": false,
+        "exact_raw_string_cardinality": 134,
+        "fractional": 15374,
+        "identities_or_frequency_table_published": false,
+        "numeric_equivalent_cardinality": 134,
+        "numeric_zero": 97350,
+        "valid": 1655479
+      },
+      "other_protocols": {
+        "applicability_note": "Port meaning outside TCP/UDP remains ambiguous; no graph-node policy is inferred.",
+        "port_zero_nonzero_states": {
+          "src_nonzero|dst_nonzero": 39,
+          "src_zero|dst_zero": 2228
+        },
+        "records": 2267
+      },
+      "protocol": {
+        "domain_invalid": 0,
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0,
+        "nonintegral": 0,
+        "out_of_range": 0,
+        "parse_invalid": 0,
+        "valid": 1655479,
+        "valid_zero": 4
+      },
+      "source_ipv4": {
+        "valid": 1655479
+      },
+      "source_port": {
+        "domain_invalid": 0,
+        "missing": 0,
+        "negative": 0,
+        "nonfinite": 0,
+        "nonintegral": 0,
+        "out_of_range": 0,
+        "parse_invalid": 0,
+        "valid": 1655479,
+        "valid_zero": 2231
+      },
+      "tcp_udp": {
+        "invalid_any_port": 0,
+        "invalid_destination_port": 0,
+        "invalid_source_port": 0,
+        "records": 1653212
+      }
+    },
+    "tcp_applicability": {
+      "aggregate_or": {
+        "eligible": 1655479,
+        "match": 1655479
+      },
+      "fields": {
+        "CLIENT_TCP_FLAGS": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1270197,
+          "applicable_valid": 1270205,
+          "applicable_zero": 8,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "RETRANSMITTED_IN_BYTES": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1236581,
+          "applicable_valid": 1270205,
+          "applicable_zero": 33624,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "RETRANSMITTED_IN_PKTS": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1236581,
+          "applicable_valid": 1270205,
+          "applicable_zero": 33624,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "RETRANSMITTED_OUT_BYTES": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1183698,
+          "applicable_valid": 1270205,
+          "applicable_zero": 86507,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "RETRANSMITTED_OUT_PKTS": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1183698,
+          "applicable_valid": 1270205,
+          "applicable_zero": 86507,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "SERVER_TCP_FLAGS": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1267659,
+          "applicable_valid": 1270205,
+          "applicable_zero": 2546,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "TCP_WIN_MAX_IN": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1237961,
+          "applicable_valid": 1270205,
+          "applicable_zero": 32244,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        },
+        "TCP_WIN_MAX_OUT": {
+          "applicable_denominator": 1270205,
+          "applicable_invalid": 0,
+          "applicable_nonzero": 1269166,
+          "applicable_valid": 1270205,
+          "applicable_zero": 1039,
+          "gt_65535_applicable": 0,
+          "gt_65535_nonapplicable": 0,
+          "nonapplicable_denominator": 385274,
+          "nonapplicable_invalid": 0,
+          "nonapplicable_nonzero": 0,
+          "nonapplicable_valid": 385274,
+          "nonapplicable_zero": 385274
+        }
+      },
+      "non_tcp_records": 385274,
+      "nonapplicable_policy": "neutral zero representation; retain raw values and applicability metadata",
+      "retransmission_relationships": {
+        "in_bytes_eligible": 1655479,
+        "in_packets_eligible": 1655479,
+        "in_zero_status_eligible": 1655479,
+        "in_zero_status_match": 1655479,
+        "out_bytes_eligible": 1655479,
+        "out_packets_eligible": 1655479,
+        "out_zero_status_eligible": 1655479,
+        "out_zero_status_match": 1655479
+      },
+      "tcp_records": 1270205,
+      "unique_non_tcp_records_with_any_unexpected_nonzero": 0
+    }
+  },
+  "freeze": {
+    "frozen_items": [
+      "train/features.npy",
+      "train/metadata.npy",
+      "train/supervision.npy",
+      "train/quality.npy",
+      "train/l7_codes.bin",
+      "train/manifest.json",
+      "temporal_exclusions.json"
+    ],
+    "hash_semantics": "Hashes establish reproducibility and consistency, not cryptographic authentication.",
+    "root_distinction": "The current root index is the Phase 2 closure snapshot, not permanently frozen: later explicitly authorized validation/test preparation may update only the root index and must not modify frozen train artifacts or exclusions.",
+    "root_manifest_snapshot_sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
+    "train_partition": "immutable after researcher approval"
+  },
+  "historical_information_exposure": {
+    "assessment": "No established learner-level leakage or test-driven model selection in available audited repository evidence; researcher-level exposure is confirmed and retained as a limitation.",
+    "findings": [
+      "Qualify existing UNSW and ToN-IoT evaluation populations as historically researcher-exposed development evidence: historical work included all-split descriptive inspection/screening; UNSW screening cutoffs overlap canonical graph validation/test membership; ToN-IoT had historical preprocessing exposure followed by corrections. Available audited repository evidence did not establish learner-level leakage or test-driven model selection, but external/unavailable work cannot be excluded. Corrected preprocessing does not erase exposure. Future learner access/model selection must be strictly isolated; existing held-out results are retrospective/qualified rather than pristine.",
+      "UNSW historical screening train included 227 canonical graph-validation rows; screening validation included 480 canonical graph-test rows.",
+      "Canonical boundary-crossing evidence is 23 flows at t70 and 13 at t85.",
+      "Historical repository paths included all-population L7 diagnostics and full-population timestamp/category/window support summaries.",
+      "ToN-IoT historical split/preprocessing policy must be established from its own manifests; no new ToN feature inspection was performed in Phase 2."
+    ],
+    "source_note": "No standalone Step 2.1 program/result was created; this is the approved narrative finding, not a reconstructed rerun.",
+    "standalone_machine_evidence_available": false
+  },
+  "implementation": {
+    "known_limit": "Root-state compatibility is checked before the operation lock is acquired; single-process/no-concurrent-preparation is therefore an enforced workflow restriction, not OS-level isolation.",
+    "regressions": {
+      "corrections": [
+        "missing-L7 fixture behavior",
+        "bit-13 byte and packet comparisons",
+        "IR01 independent IAT comparisons",
+        "IR02 scientific partition verifier",
+        "IR03 root-manifest consistency",
+        "IR04 source identity recheck",
+        "IR05 canonical supervision labels",
+        "IR06 test adequacy"
+      ],
+      "result": "PASS",
+      "tests": 67
+    },
+    "single_process_required": true,
+    "source": {
+      "path": "src/preprocess.py",
+      "sha256": "8b129321d02679bebf71443ee3e4aa0aec7fa754832d6fee0d36fac0341e37f6",
+      "size_bytes": 72253
+    },
+    "specification_fingerprint": "13d7e0590957ce4b5586f5ad514d645c16172e4ee26cbe3f465092b2366260f4",
+    "tests": {
+      "path": "tests/test_preprocess.py",
+      "sha256": "172b3bbdb10a69107229a559d0e605bcb59ea89cbb8a2d76103a9d3240c3707a",
+      "size_bytes": 47664
+    }
+  },
+  "phase": "Phase 2 � Data validation and preprocessing",
+  "phase3_handoff": [
+    "Consume only verified train features and aligned metadata.",
+    "Establish final attack-task eligibility and temporal-window support.",
+    "Define deterministic task populations, benign ownership, stable references, task order and manifests.",
+    "Obtain explicit validation-preparation authorization where needed.",
+    "Enforce learner-facing access restrictions; do not build all-task graphs then rely on label masking.",
+    "Do not assume archived graph/task counts survive strict completed-flow isolation.",
+    "Do not silently change historically motivated attack contrasts if permitted training-only evidence differs."
+  ],
+  "policy_register": {
+    "count": 70,
+    "groups": {
+      "DP": [
+        {
+          "decision": "Restrict content fingerprinting and duplicate statistics to strict training rows; do not inspect held-out feature content.",
+          "id": "DP01",
+          "rationale": "Maintains the information-access boundary."
+        },
+        {
+          "decision": "Define H55 over all 55 parsed raw strings and H53 over the 53 nonsupervisory strings using unambiguous compact UTF-8 JSON arrays and SHA-256.",
+          "id": "DP02",
+          "rationale": "Separates exact records from observation/supervision comparisons."
+        },
+        {
+          "decision": "Verify candidate hash groups by exact parsed-field equality in a bounded second pass; do not equate hash equality with proof.",
+          "id": "DP03",
+          "rationale": "Eliminates collision-based assumptions."
+        },
+        {
+          "decision": "Retain all exact duplicates and stable IDs; do not deduplicate production records.",
+          "id": "DP04",
+          "rationale": "Duplicate removal could alter support and temporal evidence."
+        },
+        {
+          "decision": "Retain supervision conflicts without repair if found and distinguish binary from malicious-category conflicts.",
+          "id": "DP05",
+          "rationale": "Prevents silent label correction."
+        },
+        {
+          "decision": "Treat hypothetical lowest-ID deduplication counts as audit evidence only; repeated five-tuples or F0 vectors are not proof of duplicate traffic.",
+          "id": "DP06",
+          "rationale": "Avoids overclaiming semantic identity."
+        },
+        {
+          "decision": "Recognize that exact duplicates including identical timestamps cannot cross deterministic global chronological UNSW partitions, while duplicate policy remains separate from split policy.",
+          "id": "DP07",
+          "rationale": "Clarifies partition isolation without authorizing deletion."
+        }
+      ],
+      "FE": [
+        {
+          "decision": "Encode the fixed 24 raw core fields into exactly 38 dimensions.",
+          "id": "FE01",
+          "rationale": "Freezes base representation dimensionality."
+        },
+        {
+          "decision": "Use the approved order: four traffic volumes, eight client bits, eight server bits, three durations, three packet lengths, four retransmission values, two TCP windows and six retained IAT values.",
+          "id": "FE02",
+          "rationale": "Prevents feature-order drift."
+        },
+        {
+          "decision": "Transform each validated numerical integer with Float64 math.log1p followed by explicit Float32 storage.",
+          "id": "FE03",
+          "rationale": "Provides fixed parameter-free scaling."
+        },
+        {
+          "decision": "Decode masks in FIN,SYN,RST,PSH,ACK,URG,ECE,CWR bit order using (mask >> bit_index) & 1.",
+          "id": "FE04",
+          "rationale": "Provides exact directional TCP semantics."
+        },
+        {
+          "decision": "For non-TCP flows set all 16 flag dimensions, four retransmission dimensions and two TCP-window dimensions to zero.",
+          "id": "FE05",
+          "rationale": "Provides the approved neutral representation."
+        },
+        {
+          "decision": "Use no fitted scaler, normalization, imputation, clipping, service vocabulary or predictive masks.",
+          "id": "FE06",
+          "rationale": "Prevents global/future-fitted preprocessing state."
+        },
+        {
+          "decision": "Exclude endpoint identities, timestamps, record IDs, labels and attack codes from F0; keep structural, temporal, quality and supervision metadata separate.",
+          "id": "FE07",
+          "rationale": "Prevents identity and supervision leakage."
+        },
+        {
+          "decision": "Preserve valid L7 raw UTF-8 identities outside F0 with explicit availability/status; do not fabricate a shared unknown value.",
+          "id": "FE08",
+          "rationale": "Keeps future graph-service policy open."
+        },
+        {
+          "decision": "Require invariance to record ID, order, endpoints, timestamps, consistent supervision and excluded/conditional fields; allow future valid values beyond observed maxima.",
+          "id": "FE09",
+          "rationale": "Ensures F0 depends only on approved predictive content."
+        },
+        {
+          "decision": "Require exactly 38 finite little-endian Float32 values and the four approved reference-vector hashes.",
+          "id": "FE10",
+          "rationale": "Provides cross-implementation fixtures."
+        }
+      ],
+      "FV": [
+        {
+          "decision": "The approved F0 raw core is the fixed 24-column set at positions 9,10,11,12,14,15,16,17,18,22,23,24,27,28,29,30,38,39,47,48,49,51,52,53.",
+          "id": "FV01",
+          "rationale": "Freezes the validated predictive source fields."
+        },
+        {
+          "decision": "Require the 22 numerical core measurements to be finite, nonnegative and mathematically integral; accept integral decimal/exponent spellings without truncation.",
+          "id": "FV02",
+          "rationale": "Preserves exact domain semantics."
+        },
+        {
+          "decision": "Require applicable client/server TCP masks to be integral in 0..255.",
+          "id": "FV03",
+          "rationale": "Supports exact eight-bit expansion."
+        },
+        {
+          "decision": "Treat the two masks, four retransmission measures and two TCP windows as TCP-specific; non-TCP representation is neutral zero while raw status/applicability remains metadata.",
+          "id": "FV04",
+          "rationale": "Avoids treating nonapplicability as missingness."
+        },
+        {
+          "decision": "Set retransmission accounting warning bit 13 when any independently evaluable retransmitted byte or packet count exceeds its corresponding directional total; keep zero-status bit 15 separate.",
+          "id": "FV05",
+          "rationale": "Preserves measurements while exposing accounting anomalies."
+        },
+        {
+          "decision": "Accept the absent-outbound minimum-length convention only when MIN_IP_PKT_LEN=0, OUT_PKTS=0, OUT_BYTES=0 and SHORTEST_FLOW_PKT>0; flag other mismatches.",
+          "id": "FV06",
+          "rationale": "Distinguishes an exporter convention from unexpected inconsistency."
+        },
+        {
+          "decision": "Keep finite nonnegative IAT values provisionally usable; evaluate MIN>AVG, AVG>MAX and MIN>MAX independently in each direction and do not let invalid excluded MIN suppress retained AVG>MAX warnings.",
+          "id": "FV07",
+          "rationale": "Warnings do not repair data or change F0 readiness."
+        },
+        {
+          "decision": "Allow valid fractional/zero L7 identities and allow missing or invalid L7 without automatic structural ineligibility; preserve status and exact valid raw text.",
+          "id": "FV08",
+          "rationale": "Corrects the original Step 2.7 fixture defect."
+        },
+        {
+          "decision": "Evaluate all sixteen approved semantic conditions only when their own required operands are valid; bits 0-1 are accepted observations and bits 2-15 are unresolved warnings, not automatic exclusions.",
+          "id": "FV09",
+          "rationale": "Separates domain validity from semantic evidence."
+        },
+        {
+          "decision": "A record is F0-ready only when all applicable core domains and mandatory structure are valid; valid semantic warnings remain usable and no predictive validity/applicability masks are added.",
+          "id": "FV10",
+          "rationale": "Implements the approved readiness boundary."
+        }
+      ],
+      "ID": [
+        {
+          "decision": "Use (dataset SHA-256, one-based logical CSV record number excluding the header) as the globally qualified flow identity.",
+          "id": "ID01",
+          "rationale": "Dataset qualification prevents cross-version ambiguity."
+        },
+        {
+          "decision": "Preserve logical IDs through sorting, filtering, splitting and later task construction; do not renumber outputs.",
+          "id": "ID02",
+          "rationale": "Maintains reversible provenance."
+        },
+        {
+          "decision": "Require IDs to span 1..2,365,424 uniquely in the raw UNSW CSV; retain known fixture IDs 2337 and 2392.",
+          "id": "ID03",
+          "rationale": "Empirically verifies stable enumeration."
+        },
+        {
+          "decision": "Use (start timestamp, record number) as the deterministic chronological sort key.",
+          "id": "ID04",
+          "rationale": "Record number provides stable tie-breaking."
+        },
+        {
+          "decision": "Treat record IDs and content fingerprints as metadata only, never predictive inputs.",
+          "id": "ID05",
+          "rationale": "Avoids identity shortcuts."
+        }
+      ],
+      "PD": [
+        {
+          "decision": "Embed the exact 55-column schema, dataset identity, source count, frozen cutoffs and expected population/category counts in an immutable DatasetSpec.",
+          "id": "PD01",
+          "rationale": "Makes production assumptions explicit."
+        },
+        {
+          "decision": "Checksum- and schema-gate production input; provide no production bypass flag.",
+          "id": "PD02",
+          "rationale": "Prevents accidental processing of another dataset."
+        },
+        {
+          "decision": "Require an explicit single partition for preparation and never prepare all partitions automatically.",
+          "id": "PD03",
+          "rationale": "Enforces authorization boundaries."
+        },
+        {
+          "decision": "During a requested partition run parse nonrequested rows only for approved structure/timestamp/supervision routing; do not validate or encode their feature content.",
+          "id": "PD04",
+          "rationale": "Prevents unauthorized held-out feature access."
+        },
+        {
+          "decision": "Store features, packed metadata, supervision and quality in explicit little-endian NumPy schemas without object dtype or pickle.",
+          "id": "PD05",
+          "rationale": "Supports portable bounded-memory verification."
+        },
+        {
+          "decision": "Store valid raw L7 UTF-8 bytes in l7_codes.bin with checked UInt64 offsets/UInt32 lengths; unavailable values have zero length and no identity.",
+          "id": "PD06",
+          "rationale": "Avoids a fitted service dictionary."
+        },
+        {
+          "decision": "Stream CSV input into capacity-gated memory maps and prevent publication on unexpected count or applicable-feature failure.",
+          "id": "PD07",
+          "rationale": "Avoids silent shrinkage and large Python record stores."
+        },
+        {
+          "decision": "Retain exact duplicates and deterministically sort all aligned fixed arrays with np.lexsort((record_number,start_ms)) using bounded copying.",
+          "id": "PD08",
+          "rationale": "Preserves population and alignment."
+        },
+        {
+          "decision": "Record canonical scientific configuration, population counts, schemas, quality definitions, hashes and completion state in partition manifests; keep runtime/environment noncanonical.",
+          "id": "PD09",
+          "rationale": "Separates scientific identity from execution metadata."
+        },
+        {
+          "decision": "Publish only inside the ignored processed-data root; reject raw/archive overlap and existing completed destinations.",
+          "id": "PD10",
+          "rationale": "Protects source and user data."
+        },
+        {
+          "decision": "Use unique same-filesystem staging, exclusive operation locking and owned-temporary cleanup; do not overwrite completed outputs.",
+          "id": "PD11",
+          "rationale": "Provides non-overwriting publication safety."
+        },
+        {
+          "decision": "Flush/close maps, verify staged counts, layouts, hashes, order and scientific invariants, then atomically rename the partition where supported.",
+          "id": "PD12",
+          "rationale": "Prevents apparently complete invalid output."
+        },
+        {
+          "decision": "Register only the partition published by the current operation, preserve previously registered compatible entries and make interrupted root-index updates detectable.",
+          "id": "PD13",
+          "rationale": "Prevents silent adoption of unrelated partitions."
+        },
+        {
+          "decision": "Recheck source size, SHA-256 and modification timestamp immediately before publication and abort if changed.",
+          "id": "PD14",
+          "rationale": "Detects observed source mutation during a run."
+        },
+        {
+          "decision": "Expose explicit inspect, prepare and verify CLI commands; production verify uses PRODUCTION_SPEC and independently checks stored scientific invariants in bounded chunks.",
+          "id": "PD15",
+          "rationale": "Supports controlled reproducibility."
+        },
+        {
+          "decision": "Require the 67-test suite, single-process preparation, no concurrent preparation and explicit validation/test deferral; hashes provide consistency, not authentication.",
+          "id": "PD16",
+          "rationale": "Matches the approved machine and workflow limits."
+        }
+      ],
+      "RV": [
+        {
+          "decision": "Gate production input by exact dataset SHA-256, size, ordered 55-column schema, strict UTF-8 CSV parsing and exact row width.",
+          "id": "RV01",
+          "rationale": "Prevents silent dataset/version or structural drift."
+        },
+        {
+          "decision": "Assign the one-based logical CSV record number before filtering, routing or sorting.",
+          "id": "RV02",
+          "rationale": "Preserves immutable raw-to-output traceability."
+        },
+        {
+          "decision": "Parse timestamps exactly as nonnegative mathematical integers and require start <= end.",
+          "id": "RV03",
+          "rationale": "Avoids floating-point boundary errors and invalid chronology."
+        },
+        {
+          "decision": "Require both endpoints to be valid IPv4 identities and protocol to be integral in 0..255.",
+          "id": "RV04",
+          "rationale": "Mandatory structural identities must be representable without repair."
+        },
+        {
+          "decision": "Validate ports as integral 0..65535; require both for TCP/UDP and retain status metadata without automatic rejection for other protocols.",
+          "id": "RV05",
+          "rationale": "Separates identity validity from protocol applicability."
+        },
+        {
+          "decision": "Missing, parse-invalid, nonfinite or negative L7 classification does not automatically invalidate an otherwise eligible flow; record availability/status separately and do not fabricate an unknown-service identity.",
+          "id": "RV06",
+          "rationale": "Service classification is optional structural metadata and its graph representation is deferred."
+        },
+        {
+          "decision": "Accept raw supervision labels only as exact strings '0' or '1' and require the exact approved Label/Attack pairing.",
+          "id": "RV07",
+          "rationale": "Prevents permissive numerical spellings and supervision ambiguity."
+        },
+        {
+          "decision": "Preserve genuine zeros separately from missing, parse-invalid, nonfinite, negative, nonintegral and out-of-domain states.",
+          "id": "RV08",
+          "rationale": "Zero is a measured value, not an imputation marker."
+        },
+        {
+          "decision": "Separate temporal eligibility, structural eligibility, content readiness and supervised readiness; label-free content preparation must not read supervision.",
+          "id": "RV09",
+          "rationale": "Prevents labels from controlling predictive feature generation."
+        },
+        {
+          "decision": "Fail closed on mandatory identity, applicable-feature, schema, count or publication failures; do not silently repair, impute, wrap, clip or drop records.",
+          "id": "RV10",
+          "rationale": "Makes coverage failures explicit and reproducible."
+        }
+      ],
+      "SP": [
+        {
+          "decision": "Preserve frozen UNSW cutoffs t70=1424238120000 and t85=1424250480000 from the authoritative graph manifest; do not recompute them.",
+          "id": "SP01",
+          "rationale": "Maintains comparability with the approved protocol."
+        },
+        {
+          "decision": "Retain historical start-time membership only as metadata: train start<t70, validation t70<=start<t85, test start>=t85.",
+          "id": "SP02",
+          "rationale": "Supports audit reconciliation."
+        },
+        {
+          "decision": "Require 0<=start<=end before strict routing and assign stable IDs before validation.",
+          "id": "SP03",
+          "rationale": "Provides deterministic timestamp eligibility."
+        },
+        {
+          "decision": "Strict train requires 0<=start<=end<t70; validation requires t70<=start<=end<t85; test requires t85<=start<=end.",
+          "id": "SP04",
+          "rationale": "Prevents completed flows from crossing held-out boundaries."
+        },
+        {
+          "decision": "Exclude the union of cutoff-crossing flows without truncation, repair or reassignment.",
+          "id": "SP05",
+          "rationale": "Avoids double counting and temporal contamination."
+        },
+        {
+          "decision": "Preserve all 36 exclusions with permitted timestamp/supervision metadata and exact reasons.",
+          "id": "SP06",
+          "rationale": "Provides reviewable boundary evidence."
+        },
+        {
+          "decision": "Retain flows that cross ordinary internal graph-window boundaries when they remain inside one strict partition.",
+          "id": "SP07",
+          "rationale": "Partition isolation is distinct from graph-window duration."
+        },
+        {
+          "decision": "Use epoch-aligned start windows; divisibility of both cutoffs by 5s, 10s, 30s and 60s prevents a start-time window from straddling a cutoff.",
+          "id": "SP08",
+          "rationale": "Preserves window-level split isolation."
+        },
+        {
+          "decision": "Sort eligible records by (start_ms, record_number) and preserve IDs.",
+          "id": "SP09",
+          "rationale": "Ensures deterministic output."
+        },
+        {
+          "decision": "Preserve all raw attack categories and reconcile exact per-partition label/category support.",
+          "id": "SP10",
+          "rationale": "Avoids premature task selection."
+        },
+        {
+          "decision": "Use the >=1,000 malicious-flow rule only as historical support evidence; it does not authorize task or graph allocation.",
+          "id": "SP11",
+          "rationale": "Separates flow support from Phase 3 decisions."
+        },
+        {
+          "decision": "Interpret completed-flow features retrospectively; use separate future ToN-IoT physical-window isolation rules rather than copying UNSW policy.",
+          "id": "SP12",
+          "rationale": "Prevents real-time and cross-dataset overclaims."
+        }
+      ]
+    },
+    "wording_note": "The exact verbatim conversational wording and original item-to-ID register were not persisted locally. These entries are a substantive, non-verbatim closure synopsis recovered from approved operation specifications, verified programs/results and the executable contract; uncertainty is not represented as verbatim approval."
+  },
+  "production": {
+    "artifacts": {
+      "manifest.json": {
+        "sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
+        "size_bytes": 643
+      },
+      "temporal_exclusions.json": {
+        "sha256": "21d0a49ce40c9ef75d95c97f7e1c92ed8e54ac297d540cd517345b1522c22046",
+        "size_bytes": 11648
+      },
+      "train/features.npy": {
+        "sha256": "6644b5bbbe618a30387168079c30f5fe1df66ebafafe165c940702fc5c69839f",
+        "size_bytes": 251632936
+      },
+      "train/l7_codes.bin": {
+        "sha256": "58f60ce2d3291392c51503f04cf84397e0b57cf59e170becd548dc0ba4cf9fa1",
+        "size_bytes": 6044020
+      },
+      "train/manifest.json": {
+        "sha256": "16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80",
+        "size_bytes": 12924
+      },
+      "train/metadata.npy": {
+        "sha256": "e08ac3f04616ea419319ba910de9dcbb1e992ae77f24103c606a2ee0ce366524",
+        "size_bytes": 86085292
+      },
+      "train/quality.npy": {
+        "sha256": "746c4eafe288c24f67accda42c18bb0ce8bc7430738a250b4223377616c65f42",
+        "size_bytes": 46353604
+      },
+      "train/supervision.npy": {
+        "sha256": "43b1f7e13d7be206b47fd5bf8d68e4ca1a49afc89ab550b493a66f89677ca7cc",
+        "size_bytes": 3311086
+      }
+    },
+    "canonical_manifest_sha256": "8e1cc4cb0b4098d3ffb53932b42cff794530675d831d7ccd5c0da6e4ef6ecd75",
+    "complete_output_size_bytes": 393452153,
+    "deferred": [
+      "validation",
+      "test"
+    ],
+    "features": {
+      "binary_directional_flags": true,
+      "client_all_zero_mask_records": 385282,
+      "encoded_zero_counts": {
+        "CLIENT_TCP_ACK": 386163,
+        "CLIENT_TCP_CWR": 1655479,
+        "CLIENT_TCP_ECE": 1655479,
+        "CLIENT_TCP_FIN": 707165,
+        "CLIENT_TCP_PSH": 478568,
+        "CLIENT_TCP_RST": 1655193,
+        "CLIENT_TCP_SYN": 732414,
+        "CLIENT_TCP_URG": 1655479,
+        "DST_TO_SRC_IAT_AVG": 890175,
+        "DST_TO_SRC_IAT_MAX": 327503,
+        "DST_TO_SRC_IAT_STDDEV": 750341,
+        "DURATION_IN": 305954,
+        "DURATION_OUT": 336759,
+        "FLOW_DURATION_MILLISECONDS": 69677,
+        "IN_BYTES": 0,
+        "IN_PKTS": 0,
+        "MAX_IP_PKT_LEN": 0,
+        "MIN_IP_PKT_LEN": 32594,
+        "OUT_BYTES": 32594,
+        "OUT_PKTS": 32594,
+        "RETRANSMITTED_IN_BYTES": 418898,
+        "RETRANSMITTED_IN_PKTS": 418898,
+        "RETRANSMITTED_OUT_BYTES": 471781,
+        "RETRANSMITTED_OUT_PKTS": 471781,
+        "SERVER_TCP_ACK": 387824,
+        "SERVER_TCP_CWR": 1655479,
+        "SERVER_TCP_ECE": 1655479,
+        "SERVER_TCP_FIN": 707007,
+        "SERVER_TCP_PSH": 494404,
+        "SERVER_TCP_RST": 1655475,
+        "SERVER_TCP_SYN": 734348,
+        "SERVER_TCP_URG": 1655479,
+        "SHORTEST_FLOW_PKT": 0,
+        "SRC_TO_DST_IAT_AVG": 865176,
+        "SRC_TO_DST_IAT_MAX": 293946,
+        "SRC_TO_DST_IAT_STDDEV": 750756,
+        "TCP_WIN_MAX_IN": 417518,
+        "TCP_WIN_MAX_OUT": 386313
+      },
+      "feature_unready_records": 0,
+      "finite_nonnegative": true,
+      "non_tcp_tcp_dimensions_neutral": true,
+      "numerical_zero_reconciliation": {
+        "DST_TO_SRC_IAT_AVG": {
+          "actual": 890175,
+          "expected_step25": 890175,
+          "match": true
+        },
+        "DST_TO_SRC_IAT_MAX": {
+          "actual": 327503,
+          "expected_step25": 327503,
+          "match": true
+        },
+        "DST_TO_SRC_IAT_STDDEV": {
+          "actual": 750341,
+          "expected_step25": 750341,
+          "match": true
+        },
+        "DURATION_IN": {
+          "actual": 305954,
+          "expected_step25": 305954,
+          "match": true
+        },
+        "DURATION_OUT": {
+          "actual": 336759,
+          "expected_step25": 336759,
+          "match": true
+        },
+        "FLOW_DURATION_MILLISECONDS": {
+          "actual": 69677,
+          "expected_step25": 69677,
+          "match": true
+        },
+        "IN_BYTES": {
+          "actual": 0,
+          "expected_step25": 0,
+          "match": true
+        },
+        "IN_PKTS": {
+          "actual": 0,
+          "expected_step25": 0,
+          "match": true
+        },
+        "MAX_IP_PKT_LEN": {
+          "actual": 0,
+          "expected_step25": 0,
+          "match": true
+        },
+        "MIN_IP_PKT_LEN": {
+          "actual": 32594,
+          "expected_step25": 32594,
+          "match": true
+        },
+        "OUT_BYTES": {
+          "actual": 32594,
+          "expected_step25": 32594,
+          "match": true
+        },
+        "OUT_PKTS": {
+          "actual": 32594,
+          "expected_step25": 32594,
+          "match": true
+        },
+        "RETRANSMITTED_IN_BYTES": {
+          "actual": 418898,
+          "expected_step25": 418898,
+          "match": true
+        },
+        "RETRANSMITTED_IN_PKTS": {
+          "actual": 418898,
+          "expected_step25": 418898,
+          "match": true
+        },
+        "RETRANSMITTED_OUT_BYTES": {
+          "actual": 471781,
+          "expected_step25": 471781,
+          "match": true
+        },
+        "RETRANSMITTED_OUT_PKTS": {
+          "actual": 471781,
+          "expected_step25": 471781,
+          "match": true
+        },
+        "SHORTEST_FLOW_PKT": {
+          "actual": 0,
+          "expected_step25": 0,
+          "match": true
+        },
+        "SRC_TO_DST_IAT_AVG": {
+          "actual": 865176,
+          "expected_step25": 865176,
+          "match": true
+        },
+        "SRC_TO_DST_IAT_MAX": {
+          "actual": 293946,
+          "expected_step25": 293946,
+          "match": true
+        },
+        "SRC_TO_DST_IAT_STDDEV": {
+          "actual": 750756,
+          "expected_step25": 750756,
+          "match": true
+        },
+        "TCP_WIN_MAX_IN": {
+          "actual": 417518,
+          "expected_step25": 417518,
+          "match": true
+        },
+        "TCP_WIN_MAX_OUT": {
+          "actual": 386313,
+          "expected_step25": 386313,
+          "match": true
+        }
+      },
+      "protocol_counts": {
+        "TCP": 1270205,
+        "non-TCP": 385274
+      },
+      "raw_core_invalid_records": 0,
+      "reserved_semantic_bits_set": 0,
+      "server_all_zero_mask_records": 387820,
+      "unavailable_l7_records": 0,
+      "valid_l7_records": 1655479
+    },
+    "independent_samples": {
+      "record_ids": [
+        1230073,
+        1283475,
+        1336878,
+        1390280,
+        1443683,
+        1497085,
+        1550488,
+        1603890,
+        1657293,
+        1710695,
+        1764098,
+        1817500,
+        1870903,
+        1924305,
+        1977708,
+        2031110,
+        2084513,
+        2137915,
+        2191318,
+        2244720,
+        2298123,
+        2351525,
+        44222,
+        267445,
+        236900,
+        294796,
+        326285,
+        106021,
+        880551,
+        423625,
+        516185,
+        457895
+      ],
+      "selection": "32 evenly spaced positions including first and last",
+      "structural_or_supervision_mismatches": [],
+      "vector_mismatches": []
+    },
+    "independent_scope": "Exhaustive source-to-output reconciliation covered IDs, timestamps and supervision. Independent source-to-vector reconstruction covered 36 distinct training examples (four fixtures plus 32 deterministic samples), not every F0 value.",
+    "membership": {
+      "boundary_exclusions": 36,
+      "duplicated_ids": 0,
+      "excluded_metadata_mismatches": 0,
+      "historical": {
+        "test": 355327,
+        "train": 1655502,
+        "validation": 354595
+      },
+      "invalid_timestamps": 0,
+      "missing_ids": 0,
+      "retained_temporal": 2365388,
+      "strict": {
+        "test": 355327,
+        "train": 1655479,
+        "validation": 354582
+      },
+      "supervision_mismatches": 0,
+      "timestamp_mismatches": 0,
+      "train_unique_ids": 1655479,
+      "unexpected_ids": 0
+    },
+    "output_root": "data/processed/NF-UNSW-NB15-v3/F0-v1",
+    "physical_train_manifest_sha256": "16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80",
+    "prepared": [
+      "train"
+    ],
+    "references": {
+      "2337": {
+        "actual_sha256": "0bc336a174bdba8fccff5341a97a6e2b5b1acf93fcf41d1b90c99c568a505b2f",
+        "attack": "Benign",
+        "dst_port": 21,
+        "end_ms": 1424229661002,
+        "expected_sha256": "0bc336a174bdba8fccff5341a97a6e2b5b1acf93fcf41d1b90c99c568a505b2f",
+        "l7": "37.0",
+        "label": 0,
+        "metadata_match": true,
+        "protocol": 6,
+        "src_port": 59511,
+        "start_ms": 1424229660889
+      },
+      "2366": {
+        "actual_sha256": "d6aed032d947dcfd8e359500ab0e2874d9cd2993442c7c4bdd9af8f57a9531aa",
+        "attack": "Benign",
+        "dst_port": 53,
+        "end_ms": 1424229599180,
+        "expected_sha256": "d6aed032d947dcfd8e359500ab0e2874d9cd2993442c7c4bdd9af8f57a9531aa",
+        "l7": "5.0",
+        "label": 0,
+        "metadata_match": true,
+        "protocol": 17,
+        "src_port": 31076,
+        "start_ms": 1424229599179
+      },
+      "2392": {
+        "actual_sha256": "5e13933edf3b1f906328567459bcc71826f3977a765e54652e23f49f3996f4bd",
+        "attack": "Exploits",
+        "dst_port": 25,
+        "end_ms": 1424229600543,
+        "expected_sha256": "5e13933edf3b1f906328567459bcc71826f3977a765e54652e23f49f3996f4bd",
+        "l7": "3.0",
+        "label": 1,
+        "metadata_match": true,
+        "protocol": 6,
+        "src_port": 41674,
+        "start_ms": 1424229599509
+      },
+      "2407": {
+        "actual_sha256": "b706380379045b35b9cc5db33743f2e1874fbffe94a47e705d6c8020f67195a1",
+        "attack": "Reconnaissance",
+        "dst_port": 111,
+        "end_ms": 1424229601538,
+        "expected_sha256": "b706380379045b35b9cc5db33743f2e1874fbffe94a47e705d6c8020f67195a1",
+        "l7": "11.0",
+        "label": 1,
+        "metadata_match": true,
+        "protocol": 17,
+        "src_port": 2523,
+        "start_ms": 1424229601538
+      }
+    },
+    "resources": {
+      "disk_free_after_bytes": 48693993472,
+      "disk_free_before_bytes": 49098498048,
+      "independent_peak_working_set_bytes": 439226368,
+      "independent_verification_seconds": 52.85007030001725,
+      "independent_verification_wall_seconds": 53.788439,
+      "preparation_peak_observed_output_bytes": 780809922,
+      "preparation_peak_working_set_bytes": 824299520,
+      "preparation_wall_seconds": 569.443255,
+      "production_verify_wall_seconds": 2.649001,
+      "regression_wall_seconds": 22.968494
+    },
+    "root_manifest_sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
+    "semantic": {
+      "accepted_bits_0_1_union": 807860,
+      "all_conditions_union": 808004,
+      "bit_counts": {
+        "0": 776275,
+        "1": 32594,
+        "10": 181,
+        "11": 0,
+        "12": 0,
+        "13": 0,
+        "14": 0,
+        "15": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0,
+        "8": 0,
+        "9": 116
+      },
+      "bits_9_10_intersection": 11,
+      "bits_9_10_union": 286,
+      "unresolved_bits_2_15_union": 286
+    },
+    "storage": {
+      "features": {
+        "c_contiguous": true,
+        "dtype": "<f4",
+        "shape": [
+          1655479,
+          38
+        ]
+      },
+      "fixed_array_payload_bytes": 387382086,
+      "l7_bytes": 6044020,
+      "metadata": {
+        "dtype": [
+          [
+            "record_number",
+            "<u8"
+          ],
+          [
+            "start_ms",
+            "<u8"
+          ],
+          [
+            "end_ms",
+            "<u8"
+          ],
+          [
+            "src_ipv4",
+            "<u4"
+          ],
+          [
+            "dst_ipv4",
+            "<u4"
+          ],
+          [
+            "src_port",
+            "<u2"
+          ],
+          [
+            "dst_port",
+            "<u2"
+          ],
+          [
+            "protocol",
+            "|u1"
+          ],
+          [
+            "src_port_status",
+            "|u1"
+          ],
+          [
+            "dst_port_status",
+            "|u1"
+          ],
+          [
+            "l7_status",
+            "|u1"
+          ],
+          [
+            "l7_offset",
+            "<u8"
+          ],
+          [
+            "l7_length",
+            "<u4"
+          ]
+        ],
+        "itemsize": 52,
+        "shape": [
+          1655479
+        ]
+      },
+      "physical_fixed_array_bytes": 387382918,
+      "quality": {
+        "dtype": [
+          [
+            "core_status",
+            "|u1",
+            [
+              24
+            ]
+          ],
+          [
+            "semantic_flags",
+            "<u4"
+          ]
+        ],
+        "itemsize": 28,
+        "shape": [
+          1655479
+        ]
+      },
+      "supervision": {
+        "dtype": [
+          [
+            "label",
+            "|u1"
+          ],
+          [
+            "attack_code",
+            "|u1"
+          ]
+        ],
+        "itemsize": 2,
+        "shape": [
+          1655479
+        ]
+      },
+      "total_generated_bytes": 393452153
+    },
+    "supervision": {
+      "binary_category_consistent": true,
+      "categories": {
+        "Analysis": 646,
+        "Backdoor": 3253,
+        "Benign": 1590327,
+        "DoS": 3231,
+        "Exploits": 21407,
+        "Fuzzers": 17591,
+        "Generic": 9234,
+        "Reconnaissance": 8300,
+        "Shellcode": 1407,
+        "Worms": 83
+      },
+      "label_0": 1590327,
+      "label_1": 65152
+    },
+    "train_records": 1655479
+  },
+  "repository": {
+    "approved_step29_commit": "7daea8f34112be6a1e06951f5161834017cd5b1d",
+    "frozen_tag_commit": "4e172e09dc182bf77fd20431a9f1fc792f8a4595",
+    "frozen_tag_object": "15b86829adf61e57f385ea908104c80034f46bdc",
+    "phase1_closure_commit": "5ee466fb57cfe154eeeb256a1e0ab3b6136de680",
+    "step29_original_commit": "620d28bb00ff6dfaa6e139219f30f4111e948f3a"
+  },
+  "schema_version": "1.0",
+  "stable_identifiers_and_duplicates": {
+    "access_policy": {
+      "equality_scope": "parsed raw field strings; quoting/line-ending byte identity is intentionally not claimed",
+      "fingerprint_predicate": "0 <= start <= end < t70",
+      "fingerprinted_records": 1655479,
+      "h53": "SHA-256 of compact UTF-8 JSON array of 53 parsed raw field strings excluding Label and Attack",
+      "h55": "SHA-256 of compact UTF-8 JSON array of all 55 parsed raw field strings",
+      "held_out_records_fingerprinted": 0,
+      "physical_csv_line_identity_tested": false,
+      "t70": 1424238120000
+    },
+    "category_breakdown": [
+      {
+        "category": "Analysis",
+        "distinct_h55_groups": 646,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 646,
+        "records": 646,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 646
+      },
+      {
+        "category": "Backdoor",
+        "distinct_h55_groups": 3252,
+        "duplicate_groups": 1,
+        "duplicate_record_percentage": 0.06148170919151552,
+        "excess_copies": 1,
+        "hypothetical_remaining_lowest_id": 3252,
+        "records": 3253,
+        "records_in_duplicate_groups": 2,
+        "singleton_records": 3251
+      },
+      {
+        "category": "Benign",
+        "distinct_h55_groups": 1582559,
+        "duplicate_groups": 7768,
+        "duplicate_record_percentage": 0.976906007380872,
+        "excess_copies": 7768,
+        "hypothetical_remaining_lowest_id": 1582559,
+        "records": 1590327,
+        "records_in_duplicate_groups": 15536,
+        "singleton_records": 1574791
+      },
+      {
+        "category": "DoS",
+        "distinct_h55_groups": 3227,
+        "duplicate_groups": 4,
+        "duplicate_record_percentage": 0.24760136180748993,
+        "excess_copies": 4,
+        "hypothetical_remaining_lowest_id": 3227,
+        "records": 3231,
+        "records_in_duplicate_groups": 8,
+        "singleton_records": 3223
+      },
+      {
+        "category": "Exploits",
+        "distinct_h55_groups": 21405,
+        "duplicate_groups": 2,
+        "duplicate_record_percentage": 0.018685476713224645,
+        "excess_copies": 2,
+        "hypothetical_remaining_lowest_id": 21405,
+        "records": 21407,
+        "records_in_duplicate_groups": 4,
+        "singleton_records": 21403
+      },
+      {
+        "category": "Fuzzers",
+        "distinct_h55_groups": 17591,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 17591,
+        "records": 17591,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 17591
+      },
+      {
+        "category": "Generic",
+        "distinct_h55_groups": 9234,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 9234,
+        "records": 9234,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 9234
+      },
+      {
+        "category": "Reconnaissance",
+        "distinct_h55_groups": 8300,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 8300,
+        "records": 8300,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 8300
+      },
+      {
+        "category": "Shellcode",
+        "distinct_h55_groups": 1407,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 1407,
+        "records": 1407,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 1407
+      },
+      {
+        "category": "Worms",
+        "distinct_h55_groups": 83,
+        "duplicate_groups": 0,
+        "duplicate_record_percentage": 0.0,
+        "excess_copies": 0,
+        "hypothetical_remaining_lowest_id": 83,
+        "records": 83,
+        "records_in_duplicate_groups": 0,
+        "singleton_records": 83
+      }
+    ],
+    "h53_conflicts": {
+      "any_supervision_conflict_groups": 0,
+      "any_supervision_conflict_unique_records": 0,
+      "attack_category_conflict_groups": 0,
+      "attack_category_conflict_unique_records": 0,
+      "attack_category_pair_counts": [],
+      "binary_label_conflict_groups": 0,
+      "binary_label_conflict_unique_records": 0,
+      "binary_label_pair_counts": [],
+      "both_conflict_types_groups": 0,
+      "both_conflict_types_unique_records": 0,
+      "candidate_records_exactly_rechecked": 15550,
+      "consistent_supervision_repeated_groups": 7775,
+      "distinct_h53_observation_groups": 1647704,
+      "hash_groups_with_multiple_exact_serializations": 0,
+      "malicious_category_only_conflict_groups": 0,
+      "malicious_category_only_conflict_unique_records": 0,
+      "population_records": 1655479,
+      "repeated_observation_groups": 7775
+    },
+    "h55": {
+      "candidate_records_exactly_rechecked": 15550,
+      "distinct_h55_content_groups": 1647704,
+      "duplicate_groups": 7775,
+      "excess_copies": 7775,
+      "group_size_distribution": [
+        {
+          "excess_copies": 0,
+          "group_size": 1,
+          "groups": 1639929,
+          "records": 1639929
+        },
+        {
+          "excess_copies": 7775,
+          "group_size": 2,
+          "groups": 7775,
+          "records": 15550
+        }
+      ],
+      "hash_groups_with_multiple_exact_serializations": 0,
+      "maximum_group_size": 2,
+      "population_records": 1655479,
+      "records_in_duplicate_groups": 15550,
+      "singleton_groups": 1639929,
+      "singleton_records": 1639929
+    },
+    "identifier": {
+      "chronological_sort_key": [
+        "FLOW_START_MILLISECONDS",
+        "record_number"
+      ],
+      "definition": "(dataset SHA-256, one-based logical CSV record number excluding header)",
+      "metadata_not_model_input": true,
+      "previously_inspected_records": {
+        "2337": {
+          "attack": "Benign",
+          "end_timestamp": 1424229661002,
+          "label": "0",
+          "record_number": 2337,
+          "start_timestamp": 1424229660889
+        },
+        "2392": {
+          "attack": "Exploits",
+          "end_timestamp": 1424229600543,
+          "label": "1",
+          "record_number": 2392,
+          "start_timestamp": 1424229599509
+        }
+      },
+      "record_number_count": 2365424,
+      "record_number_max": 2365424,
+      "record_number_min": 1,
+      "record_numbers_unique_by_construction_and_enumeration": true,
+      "synthetic_checks": {
+        "chronologically_sorted_ids": [
+          2,
+          3,
+          4,
+          1
+        ],
+        "filtered_ids": [
+          2,
+          3
+        ],
+        "original_ids": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tie_break_at_start_10": [
+          2,
+          3
+        ],
+        "unambiguous_json_example_verified": true
+      }
+    },
+    "production_note": "All duplicates retained; production membership reconciliation established no strict-training removal. Duplicate fingerprints were not recomputed in Step 2.10.",
+    "reconciliation": {
+      "categories_reconcile_excess": true,
+      "categories_reconcile_population": true,
+      "category_excess_sum": 7775,
+      "category_hypothetical_remaining_sum": 1647704,
+      "category_records_sum": 1655479,
+      "conflict_union_inclusion_exclusion_groups": true,
+      "conflict_union_inclusion_exclusion_records": true,
+      "hypothetical_after_equals_n_minus_excess": true,
+      "n_equals_distinct_groups_plus_excess": true,
+      "n_equals_singletons_plus_duplicate_records": true
+    }
+  },
+  "status": "technical work and production train execution approved; Step 2.11 closure package pending final researcher acceptance",
+  "temporal": {
+    "all_36_exclusions": [
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480002,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223392,
+        "start_timestamp": 1424250478857
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480005,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223393,
+        "start_timestamp": 1424250479969
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480223,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223397,
+        "start_timestamp": 1424250479757
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480348,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223405,
+        "start_timestamp": 1424250479557
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480369,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223407,
+        "start_timestamp": 1424250479357
+      },
+      {
+        "attack": "Exploits",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250480939,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "1",
+        "record_number": 223417,
+        "start_timestamp": 1424250478782
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250544102,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223596,
+        "start_timestamp": 1424250424090
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250544102,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223597,
+        "start_timestamp": 1424250424090
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250494284,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223598,
+        "start_timestamp": 1424250475661
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250490869,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223599,
+        "start_timestamp": 1424250477870
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250488907,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223600,
+        "start_timestamp": 1424250478079
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250492415,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223601,
+        "start_timestamp": 1424250478572
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t85"
+        ],
+        "end_timestamp": 1424250494001,
+        "exclusion_reason": "crosses_t85",
+        "historical_partition": "validation",
+        "label": "0",
+        "record_number": 223602,
+        "start_timestamp": 1424250479457
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238120281,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457902,
+        "start_timestamp": 1424238119984
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238120360,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457904,
+        "start_timestamp": 1424238119283
+      },
+      {
+        "attack": "Fuzzers",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238120567,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "1",
+        "record_number": 457908,
+        "start_timestamp": 1424238119532
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238120725,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457913,
+        "start_timestamp": 1424238118490
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238120888,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457916,
+        "start_timestamp": 1424238115888
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121029,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457921,
+        "start_timestamp": 1424238119883
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121438,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457959,
+        "start_timestamp": 1424238119683
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121574,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457964,
+        "start_timestamp": 1424238119801
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121717,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457967,
+        "start_timestamp": 1424238117883
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121826,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457969,
+        "start_timestamp": 1424238115682
+      },
+      {
+        "attack": "DoS",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238121973,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "1",
+        "record_number": 457972,
+        "start_timestamp": 1424238117593
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238122261,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 457979,
+        "start_timestamp": 1424238117589
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238123310,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458003,
+        "start_timestamp": 1424238117590
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238124810,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458035,
+        "start_timestamp": 1424238117591
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238126299,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458073,
+        "start_timestamp": 1424238117592
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238127463,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458095,
+        "start_timestamp": 1424238117587
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238128294,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458118,
+        "start_timestamp": 1424238117588
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238129511,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458145,
+        "start_timestamp": 1424238114983
+      },
+      {
+        "attack": "DoS",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238133174,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "1",
+        "record_number": 458281,
+        "start_timestamp": 1424238077483
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238197221,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458416,
+        "start_timestamp": 1424238077650
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238192999,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458551,
+        "start_timestamp": 1424238082989
+      },
+      {
+        "attack": "Benign",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238192999,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "0",
+        "record_number": 458552,
+        "start_timestamp": 1424238082989
+      },
+      {
+        "attack": "Generic",
+        "crossed_boundaries": [
+          "t70"
+        ],
+        "end_timestamp": 1424238159012,
+        "exclusion_reason": "crosses_t70",
+        "historical_partition": "train",
+        "label": "1",
+        "record_number": 458996,
+        "start_timestamp": 1424238115139
+      }
+    ],
+    "boundary_counts": {
+      "C70": 23,
+      "C70_union_C85": 36,
+      "C85": 13,
+      "train_start_crosses_only_t70": 23,
+      "validation_start_crosses_t85": 13
+    },
+    "historical_counts": {
+      "test": 355327,
+      "train": 1655502,
+      "validation": 354595
+    },
+    "strict_counts": {
+      "excluded": 36,
+      "test": 355327,
+      "train": 1655479,
+      "validation": 354582
+    },
+    "support_rule": {
+      "added": [],
+      "eligibility_changed": false,
+      "historical_eligible": [
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Reconnaissance"
+      ],
+      "removed": [],
+      "strict_eligible": [
+        "DoS",
+        "Exploits",
+        "Fuzzers",
+        "Generic",
+        "Reconnaissance"
+      ],
+      "threshold": 1000
+    },
+    "t70": 1424238120000,
+    "t85": 1424250480000,
+    "timestamp_validation": {
+      "failure_counts": {},
+      "invalid_records": [],
+      "requirement": "0 <= start <= end"
+    },
+    "window_alignment": [
+      {
+        "cutoff_checks": [
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t70",
+            "cutoff_ms": 1424238120000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424238125000,
+            "window_at_id": 284847624,
+            "window_at_start": 1424238120000,
+            "window_before_end": 1424238120000,
+            "window_before_id": 284847623,
+            "window_before_start": 1424238115000
+          },
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t85",
+            "cutoff_ms": 1424250480000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424250485000,
+            "window_at_id": 284850096,
+            "window_at_start": 1424250480000,
+            "window_before_end": 1424250480000,
+            "window_before_id": 284850095,
+            "window_before_start": 1424250475000
+          }
+        ],
+        "cutoffs_aligned": true,
+        "same_window_id_cannot_span_eligible_partitions": true,
+        "t70_remainder": 0,
+        "t85_remainder": 0,
+        "width_ms": 5000
+      },
+      {
+        "cutoff_checks": [
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t70",
+            "cutoff_ms": 1424238120000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424238130000,
+            "window_at_id": 142423812,
+            "window_at_start": 1424238120000,
+            "window_before_end": 1424238120000,
+            "window_before_id": 142423811,
+            "window_before_start": 1424238110000
+          },
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t85",
+            "cutoff_ms": 1424250480000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424250490000,
+            "window_at_id": 142425048,
+            "window_at_start": 1424250480000,
+            "window_before_end": 1424250480000,
+            "window_before_id": 142425047,
+            "window_before_start": 1424250470000
+          }
+        ],
+        "cutoffs_aligned": true,
+        "same_window_id_cannot_span_eligible_partitions": true,
+        "t70_remainder": 0,
+        "t85_remainder": 0,
+        "width_ms": 10000
+      },
+      {
+        "cutoff_checks": [
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t70",
+            "cutoff_ms": 1424238120000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424238150000,
+            "window_at_id": 47474604,
+            "window_at_start": 1424238120000,
+            "window_before_end": 1424238120000,
+            "window_before_id": 47474603,
+            "window_before_start": 1424238090000
+          },
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t85",
+            "cutoff_ms": 1424250480000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424250510000,
+            "window_at_id": 47475016,
+            "window_at_start": 1424250480000,
+            "window_before_end": 1424250480000,
+            "window_before_id": 47475015,
+            "window_before_start": 1424250450000
+          }
+        ],
+        "cutoffs_aligned": true,
+        "same_window_id_cannot_span_eligible_partitions": true,
+        "t70_remainder": 0,
+        "t85_remainder": 0,
+        "width_ms": 30000
+      },
+      {
+        "cutoff_checks": [
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t70",
+            "cutoff_ms": 1424238120000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424238180000,
+            "window_at_id": 23737302,
+            "window_at_start": 1424238120000,
+            "window_before_end": 1424238120000,
+            "window_before_id": 23737301,
+            "window_before_start": 1424238060000
+          },
+          {
+            "adjacent_ids": true,
+            "boundary_equals_next_start": true,
+            "boundary_equals_previous_end": true,
+            "cutoff": "t85",
+            "cutoff_ms": 1424250480000,
+            "no_window_straddles_cutoff": true,
+            "window_at_end": 1424250540000,
+            "window_at_id": 23737508,
+            "window_at_start": 1424250480000,
+            "window_before_end": 1424250480000,
+            "window_before_id": 23737507,
+            "window_before_start": 1424250420000
+          }
+        ],
+        "cutoffs_aligned": true,
+        "same_window_id_cannot_span_eligible_partitions": true,
+        "t70_remainder": 0,
+        "t85_remainder": 0,
+        "width_ms": 60000
+      }
+    ]
+  }
+}
+

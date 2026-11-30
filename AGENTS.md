@@ -2,21 +2,46 @@
 
 ## Scope
 
-This is the active clean-rebuild research workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) before making changes. The old research is in archive/; the original frozen Step 1 layout is available at tag step1-frozen.
+This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at tag `step1-frozen`.
+
+Phase 0 and Phase 1 are closed. Phase 2 technical work and the verified UNSW F0-v1 training execution are approved; Step 2.11 closure preparation awaits final researcher review. Professor approval is separate. Phase 3 implementation is not authorized.
 
 ## Human-guided workflow
 
-- The researcher owns methodological choices. Discuss the next operation and present a precise approach before implementation; obtain explicit approval. Do not infer approval to implement an entire phase from approval of the methodology.
-- Implement only the approved operation. Do not advance, add speculative features, run expensive experiments, or create extra scripts/reports/configuration without approval.
-- Explain purpose, inputs, assumptions, mathematics, alternatives, output, a small manual example and verification/failure conditions before coding.
-- Prefer readable, direct functions and minimal dependencies. Create files only when they serve an approved operation. Explain every changed file.
-- After implementation, show code/diff, intermediate outputs and tests. Stop for the researcher's understanding and approval before proceeding. Do not commit or push unless requested.
-- Preserve raw datasets and archived artifacts. Do not edit archive/ or frozen tags without explicit approval. Old relative paths may be invalid after archiving; use the frozen tag for original reproduction.
-- Respect the information-access policy: no future-task or test leakage, labels not model features, no tuning on final test results. Document any change to archived splits, allocation or no-replay protocol before implementation.
-- Distinguish hypotheses, engineering pilots, validation results and confirmatory evidence. Report failures and negative results; do not invent claims.
-- Keep large generated artifacts, datasets, caches and checkpoints out of Git by default. Record compact evidence, configurations and provenance only as needed.
-- Keep METHODOLOGY.md authoritative and FLOW.md the approved operation sequence. Avoid redundant reports.
+- The researcher owns methodological and operational choices. Obtain explicit approval for each new operation; approval of a phase design does not authorize later implementation.
+- Implement only the approved operation. Do not add speculative features, experiments, scripts, reports, packages or future-phase code.
+- Before implementation, explain purpose, inputs, assumptions, mathematics, alternatives, expected output, a small example, verification and failure handling.
+- After implementation, show the exact diff, outputs and tests, then stop for researcher review.
+- Do not commit, push, create or modify tags without explicit authorization.
+- Preserve raw datasets, publisher metadata, `archive/`, Phase 1 evidence, frozen tags and the approved processed training artifacts.
 
-The researcher approved Phase 0 and all of Phase 1, including Step 1.8 and methodology v1.2, on 2026-11-30. Phase 1 is formally closed. Read the approved amendments in METHODOLOGY.md. This is a solo project; target the i5/16 GB RAM/RTX 3050 4 GB/512 GB SSD machine with CUDA-enabled PyTorch/PyG when training is needed, retaining CPU compatibility. Benchmark before scaling; do not install dependencies or create code prematurely.
+## Frozen Phase 2 artifacts
 
-Current next operation: discuss and obtain explicit researcher approval for the first Phase 2 operation. No Phase 2 preprocessing, task construction, graph or model implementation is authorized yet.
+- The prepared training directory `data/processed/NF-UNSW-NB15-v3/F0-v1/train/` and `temporal_exclusions.json` are immutable after approval.
+- The current root manifest is the Phase 2 closure snapshot. A later explicitly authorized validation/test operation may update the root index but must not modify the frozen train arrays, train manifest or exclusions.
+- Validation and test preparation remain unauthorized. Do not create, inspect or transform their feature arrays.
+- Preprocessing is single-process. Do not run concurrent preparation or modification of the source dataset.
+- Do not delete, overwrite or regenerate the existing F0-v1 output to satisfy a check. Verification is read-only.
+
+## Information-access and model-input rules
+
+- Keep researcher orchestration, learner access and evaluator access logically separate.
+- No future-task features, labels, fitted statistics, representations or graph structure may reach the learner before authorization and task introduction.
+- Do not construct all-task or all-split graphs and rely merely on label masking; filter membership before graph-local statistics, vocabularies and edges are computed.
+- Fit no global preprocessing state. F0-v1 uses only fixed domain transformations; validation/test data cannot define normalization, imputation, vocabularies or masks.
+- Endpoint IDs, absolute timestamps, record IDs, Label and Attack are metadata, not predictive inputs.
+- Preserve exact valid raw L7 identities outside F0. Do not fit a service vocabulary from unauthorized populations or fabricate a shared unknown-service identity.
+- Do not publish raw IP addresses, reversible packed endpoints, deterministic endpoint hashes or endpoint frequency keys. Documentation-range synthetic examples are permitted when identified.
+- Keep raw and processed datasets, caches, checkpoints and large generated artifacts out of Git.
+
+## Engineering rules
+
+- Prefer readable direct functions, minimal dependencies and bounded-memory processing suitable for the approved 16 GB machine.
+- Do not install packages without approval.
+- Fail closed on checksum, schema, count, validity, authorization or publication errors. Never silently drop, repair, clip, wrap, impute or reassign records.
+- Preserve stable dataset-qualified record IDs and deterministic ordering.
+- Report negative results, limitations and unavailable evidence; do not invent claims or treat hashes as cryptographic authentication.
+
+## Current gate
+
+The only permitted action is researcher review and possible final acceptance of Step 2.11. No Phase 3 task construction, graph construction, benign allocation, validation preparation or model training is authorized.

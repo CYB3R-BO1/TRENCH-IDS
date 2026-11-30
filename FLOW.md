@@ -1,79 +1,128 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phase 0 and Phase 1 were formally closed by researcher approval on 2026-11-30. Step 1.8 and methodology v1.2 are accepted. This roadmap does not authorize Phase 2 implementation.
+**Status:** Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10 and the verified F0-v1 training execution are researcher-approved. Step 2.11 has prepared the closure package and is pending final researcher acceptance. Phase 3 is not authorized.
 
-The authoritative research design is [METHODOLOGY.md](METHODOLOGY.md). Historical research is [archived](archive/). Do not duplicate the methodology here; expand one phase at a time only after researcher discussion.
+The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
 | Phase | Purpose | Status |
 |---|---|---|
 | 00 | Research design and information-access protocol | Closed — researcher approved 2026-11-30 |
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
-| 02 | Data validation and preprocessing | Not started in rebuild |
-| 03 | Attack-class analysis and task construction | Archived evidence available; review pending |
-| 04 | Heterogeneous graph construction | Not started |
-| 05 | Static IDS and relation representations | Not started |
-| 06 | Knowledge transfer | Not started |
-| 07 | Relation-specific transfer analysis | Not started |
-| 08 | Transfer estimation and prototypes | Not started |
-| 09 | Continual learning baselines | Not started |
-| 10 | Relation-guided mechanism design | Conditional on evidence |
-| 11 | Prototype memory lifecycle | Conditional on chosen mechanism |
-| 12 | Final evaluation | Not started |
+| 02 | Data validation and preprocessing | Technical work approved; closure package pending acceptance |
+| 03 | Attack analysis and task construction | Not authorized |
+| 04 | Heterogeneous graph construction | Not authorized |
+| 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
-## Operation approval template
+## Human approval gate
 
-For each operation, discuss and record only what is needed:
+Every operation requires a separate researcher-approved purpose, input, algorithm, information-access boundary, output, example, verification and failure policy. Passing tests or completing a previous operation never authorizes the next one. Professor review remains separate.
 
-- ID and objective
-- Inputs and assumptions
-- Algorithm or mathematical procedure, alternatives and rationale
-- Expected output and manually worked example
-- Verification, failure handling and resource implications
-- Approval status and, after implementation, verification evidence / commit
+## Phase 0 closure
 
-## Phase 0 approval record
+Steps 0.1–0.7 fixed the research questions, domain-incremental binary setting, researcher/learner/evaluator isolation, matched experimental families, metrics, resource strategy and amendments A01–A12. Closure was researcher-approved on 2026-11-30. It did not establish empirical hypotheses, a winning method or professor approval.
 
-| Step | Decision | Status |
-|---|---|---|
-| 0.1 | Objective, scope, binary classification and permission to retain historical training traffic within method-specific budgets | Approved |
-| 0.2 | Domain-incremental learning, controlled tasks, temporal benign ownership, shared binary head, separate transfer and CL experiments | Approved |
-| 0.3 | Researcher/learner/evaluator isolation, preprocessing and graph leakage rules, validation/test separation | Approved |
-| 0.4 | Archived protocol retained as reference; static/transfer/relation/estimator/CL/natural comparisons, paired budgets/seeds and fair tuning | Approved |
-| 0.5 | AP, transfer advantage, relation contribution, held-out Spearman, final average AP, retention, resources and success criteria | Approved |
-| 0.6 | Corrected solo GPU-first execution strategy; lightweight pilot first, measured budgets, no fixed deadline | Revised version approved |
-| 0.7 | Consolidated protocol, consistency resolutions, A01–A12 amendments and distinction between fixed/provisional/experimental decisions | Approved 2026-11-30 |
+## Phase 1 closure
 
-**Closure:** Researcher approved the complete Phase 0 protocol on 2026-11-30. The approved amendments are in [METHODOLOGY.md](METHODOLOGY.md#phase-0-approved-protocol-2026-11-30). Historical archive and tag are preserved. Professor approval, hardware benchmarks, final numerical configurations and empirical hypotheses remain pending. No implementation or experimental result is implied by closure.
+| Step | Result |
+|---|---|
+| 1.1–1.5 | NetFlow collection, publisher provenance, 55-column structure, feature references and all raw categories reviewed |
+| 1.6 | Bounded training-only feature inspection completed; full-population access restricted to integrity/temporal/supervision metadata |
+| 1.7 | Preliminary 55-column roles, F0/F1 candidates and shortcut controls approved |
+| 1.8 | Reproducibility program, machine results and feature dictionary preserved; methodology v1.2 approved |
 
-## Phase 1 — Dataset acquisition and understanding
+Phase 1 was formally closed on 2026-11-30 at commit `5ee466fb57cfe154eeeb256a1e0ab3b6136de680`. Its evidence remains unchanged in [evidence/phase-1/](evidence/phase-1/).
 
-The researcher approved Steps 1.1–1.7 individually. Step 1.8 prepared the compact reproducibility evidence below without changing raw or archived data.
+## Phase 2 operation record
 
-| Step | Operation | Status |
-|---|---|---|
-| 1.1 | Understand NetFlow, flow records and dataset collection methodology | Approved — exporter and collection context reviewed |
-| 1.2 | Verify acquisition, version, provenance and local file checksum | Approved — UQ v3 CSV identity verified |
-| 1.3 | Inspect raw CSV structure and reconcile row/column counts | Approved — 2,365,424 × 55 reconciled |
-| 1.4 | Understand each feature, units, timing and semantics | Approved — publisher definitions audited; unresolved semantics retained |
-| 1.5 | Understand raw attack categories and benign traffic | Approved — benign plus nine attack categories reviewed |
-| 1.6 | Review distributions and data quality under information-access rules | Approved — conservative training-only feature inspection; temporal/full-label integrity separated |
-| 1.7 | Establish preliminary feature configuration and shortcut controls | Approved — F0/F1 roles and environmental risks recorded |
-| 1.8 | Review evidence and prepare Phase 1 closure | Approved — Phase 1 formally closed 2026-11-30 |
+### Step 2.1 — Historical information-exposure audit
 
-### Phase 1 evidence and findings
+- **Purpose:** Determine what UNSW and ToN-IoT validation/test information historical research accessed and distinguish researcher exposure from learner/evaluation leakage.
+- **Approved decision:** A17 qualifies both datasets as historically researcher-exposed development evidence. Corrected preprocessing does not erase exposure; future learner access and model selection must be isolated.
+- **Evidence/result:** Historical all-split descriptive/screening paths were confirmed. UNSW historical screening train included 227 canonical validation rows and screening validation included 480 canonical test rows. Repository evidence did not establish historical learner leakage or test-driven model selection.
+- **Limitations:** External or unavailable historical work cannot be excluded. No standalone audit program or machine-readable Step 2.1 result was created; the approved narrative is preserved in methodology and consolidated results.
+- **Reference:** [phase2_results.json](evidence/phase-2/phase2_results.json), A17.
 
-- [step16_inspect.py](evidence/phase-1/step16_inspect.py) reproduces the memory-bounded Step 1.6 inspection with checksum gates, conservative `start <= end < t70` access, deterministic seed-11 reservoirs and the narrow follow-up incorporated.
-- [step16_results.json](evidence/phase-1/step16_results.json) records the verified dataset profile, split membership, Q01–Q12 aggregates and endpoint shortcut evidence. Publication review replaced raw endpoint frequency keys and truncated IP hashes with independent within-table ranks, preserving counts, ordering and label associations but intentionally omitting cross-table identity linkage. This is a reporting-only correction; historical commits are retained.
-- [feature_dictionary.csv](evidence/phase-1/feature_dictionary.csv) preserves all 55 raw columns and the approved preliminary roles: 24 core, 10 conditional, 11 excluded, 6 structural, 2 temporal and 2 supervisory. F0 has 38 candidate dimensions (22 numerical plus two eight-bit flag encodings).
-- Important findings include 23 graph-training and 13 graph-validation boundary-crossing flows; 227 historical-screening train records in graph validation and 480 screening-validation records in graph test; 342,250 packet-histogram mismatches; exact maximum-packet and TCP-flag-OR agreement; empirical throughput-formula agreement; and four source-host groups associated with all conservative malicious flows.
-- Step 1.8 independently reconciled the original and reproduced machine evidence. One auxiliary original Q03 counter was fourfold overcounted; per-candidate Q03 results were unaffected. The original consolidated script also omitted the narrow follow-up, now incorporated in the preserved program.
+### Step 2.2 — Record-validation policy
 
-### Outstanding Phase 2 issues
+- **Purpose:** Freeze record, identity, information-access and validation semantics before implementation.
+- **Approved decision:** RV01–RV10 define checksum/schema gates, exact timestamps, mandatory structure, canonical supervision, optional L7 availability, separated content/supervised readiness and fail-closed behavior.
+- **Evidence/result:** Policies were exercised by Steps 2.5, 2.7, the implementation and 67 tests.
+- **Limitations:** The exact verbatim conversational item-to-ID register was not persisted locally; the closure evidence contains a substantive non-verbatim synopsis tied to executable behavior.
+- **Reference:** Policy register in [phase2_results.json](evidence/phase-2/phase2_results.json).
 
-- Complete the unresolved A10 historical information-exposure audit and define clean confirmatory handling if required.
-- Decide retention/masking rules for boundary-crossing flows, invalid or undefined values and protocol-conditional fields.
-- Validate final applicability, transformations, encoded order, TCP-window scaling, codebooks and stable row identifiers using permitted data only.
-- Control endpoint, TTL, port, protocol and L7 capture-environment shortcuts; keep labels and raw attack categories out of learner inputs.
-- Verify physical-window isolation and graph-local computation before constructing any task or graph.
+### Step 2.3 — Duplicate records and stable identifiers
 
-**Closure:** The researcher accepted Step 1.8 and methodology v1.2 on 2026-11-30, formally closing Phase 1. No preprocessing, graph construction or model-training operation follows automatically; Phase 2 requires separate discussion and approval.
+- **Purpose:** Verify stable IDs, exact duplicates and supervision conflicts without deleting records.
+- **Approved decision:** ID01–ID05 and DP01–DP07 use `(dataset SHA-256, logical CSV record number)`, preserve IDs and retain every exact duplicate.
+- **Evidence/result:** Strict train contains 1,647,704 distinct H55 groups, 7,775 two-record duplicate groups, 15,550 records in those groups and 7,775 excess copies. No H53 supervision conflict was found. All candidates were exactly rechecked.
+- **Limitations:** Equality is over parsed raw strings, not physical CSV line bytes. Near-duplicates and repeated five-tuples/F0 vectors were not treated as duplicates.
+- **Reference:** Step 2.3 script/results in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip).
+
+### Step 2.4 — Chronological splitting and boundary isolation
+
+- **Purpose:** Verify strict completed-flow partitions against frozen cutoffs.
+- **Approved decision:** SP01–SP12 retain `t70=1424238120000` and `t85=1424250480000`, exclude crossing flows without truncation/reassignment and retain ordinary internal-window crossings.
+- **Evidence/result:** Historical counts 1,655,502/354,595/355,327 became strict counts 1,655,479/354,582/355,327. C70=23, C85=13, intersection=0 and union=36. Epoch windows of 5/10/30/60 seconds align exactly. The five historically eligible primary categories remain unchanged by flow support.
+- **Limitations:** This establishes temporal flow eligibility, not task or graph eligibility; completed-flow data are retrospective.
+- **Reference:** Step 2.4 script/results and all 36 exclusions in the Phase 2 evidence.
+
+### Step 2.5 — Feature validity and applicability
+
+- **Purpose:** Validate the proposed F0 domains and semantic warnings on strict train only.
+- **Approved decision:** FV01–FV10 require valid applicable core domains, neutral non-TCP TCP fields, optional L7 metadata and non-repairing semantic warnings.
+- **Evidence/result:** All 1,655,479 records are structurally and F0 ready; all 24 raw core fields are domain-valid. TCP/non-TCP counts are 1,270,205/385,274. No feature-unready record exists. The minimum-length exporter convention affects 32,594 rows; directional IAT ordering warnings affect 116/181 rows.
+- **Limitations:** Exporter meanings remain empirical where publisher documentation is incomplete. Semantic warnings do not prove corruption.
+- **Reference:** Step 2.5 script/results in the verification bundle.
+
+### Step 2.6 — Exact feature encoding specification
+
+- **Purpose:** Freeze the parameter-free F0 representation before implementation.
+- **Approved decision:** FE01–FE10 map 24 raw core fields to 38 dimensions: 22 Float64-`log1p`→Float32 numerical values plus eight directional bits per TCP mask. No fitted scaler, clipping, imputation, vocabulary or predictive masks.
+- **Evidence/result:** Exact ordering, non-TCP neutral positions, invariances and four reference-vector hashes were approved.
+- **Limitations:** Structural graph representations and service-node handling remain later-phase decisions.
+- **Reference:** Encoding contract in [METHODOLOGY.md](METHODOLOGY.md) and [phase2_results.json](evidence/phase-2/phase2_results.json).
+
+### Step 2.7 — Manual preprocessing examples
+
+- **Purpose:** Verify real strict-training records and bounded synthetic failure cases.
+- **Approved decision:** Four stable fixtures plus deterministic condition examples validate identity, routing, domains, F0 encoding and invariances.
+- **Evidence/result:** Records 2337, 2392, 2366 and 2407 match their exact 38-Float32 SHA-256 fixtures.
+- **Correction history:** The original fixture program incorrectly marked missing L7 as structurally ineligible, contradicting RV06/FV08. The preserved correction makes L7 availability independent of structural/F0 readiness and leaves all four vectors unchanged.
+- **Limitations:** Examples are bounded fixtures, not an exhaustive production pass.
+- **Reference:** Original and corrected Step 2.7 artifacts in the verification bundle.
+
+### Step 2.8 — Production design
+
+- **Purpose:** Freeze storage, streaming, publication, verification and CLI behavior.
+- **Approved decision:** PD01–PD16 define checksum-gated explicit-partition preparation, bounded memory maps, packed little-endian schemas, exact L7 storage, deterministic sorting, fail-closed manifests, non-overwriting atomic publication and single-process execution.
+- **Evidence/result:** Design was implemented and tested in Step 2.9.
+- **Limitations:** Root-state compatibility is checked before the operation lock is acquired. The researcher therefore accepted a strict single-process/no-concurrent-preparation workflow; this is not OS-level isolation.
+- **Reference:** Policy register and approved implementation.
+
+### Step 2.9 — Pipeline implementation
+
+- **Purpose:** Implement the approved UNSW F0-v1 contract without running production preprocessing.
+- **History:** Original implementation commit `620d28bb00ff6dfaa6e139219f30f4111e948f3a`; independently reviewed/corrected commit `7daea8f34112be6a1e06951f5161834017cd5b1d`.
+- **Corrections:** Semantic bit 13 originally omitted retransmitted-byte comparisons and was corrected to independently test four byte/packet totals. IR01 independently evaluates IAT comparisons when excluded MIN is invalid. IR02–IR06 strengthened scientific output verification, root-index consistency, prepublication source rechecking, canonical labels and test adequacy.
+- **Evidence/result:** 67 tests pass. Source SHA-256 is `8b129321…1e37f6`; test SHA-256 is `172b3bbd…e4107a`; specification fingerprint is `13d7e059…260f4`.
+- **Limitations:** Logical workflow isolation is not a security sandbox. Single-process execution remains mandatory.
+- **Reference:** [src/preprocess.py](src/preprocess.py), [tests/test_preprocess.py](tests/test_preprocess.py).
+
+### Step 2.10 — Production execution and verification
+
+- **Purpose:** Prepare only the actual strict UNSW training partition and independently verify it.
+- **Approved decision:** Retain all 38 dimensions and freeze the verified train partition; keep validation/test deferred.
+- **Evidence/result:** One preparation process produced 1,655,479 rows and passed built-in and separate production verification. Exhaustive independent reconciliation found zero missing, unexpected or duplicate IDs and zero timestamp/supervision mismatches. Four fixtures and 32 additional deterministic samples independently reconstructed exactly. All sixteen semantic counts matched. Complete output is 393,452,153 bytes.
+- **Resources:** Preparation wall time 569.443 s; peak working set 824,299,520 bytes; peak observed logical staging/output 780,809,922 bytes.
+- **Limitations:** Independent numerical reconstruction covers 36 distinct examples, not every F0 value. Duplicate content fingerprints were not recomputed. Hashes establish consistency, not authentication.
+- **Reference:** Step 2.10 verifier/results in the verification bundle and local ignored F0-v1 output.
+
+### Step 2.11 — Phase review and closure preparation
+
+- **Purpose:** Consolidate approved decisions, preserve publication-safe evidence, update methodology v1.3 and define the freeze/handoff.
+- **Current result:** Closure package prepared and verified. The train directory and exclusion evidence are proposed immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
+- **Status:** Pending final researcher acceptance. Do not mark Phase 2 formally closed, commit, push or create `phase2-frozen` without authorization.
+
+## Phase 3 handoff — not authorized
+
+Phase 3 may consume only the verified training features and aligned metadata. It must separately establish final attack eligibility, window support, deterministic task membership, benign allocation, task ordering/manifests, stable references, validation authorization and learner-facing restrictions. It must not assume archived graph/task counts remain identical under strict completed-flow isolation or silently change historically motivated contrasts when new permitted evidence differs.

@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.2
+**Version:** 1.3 (proposed; pending Phase 2 closure acceptance)
 **Date:** 2026-11-30  
-**Status:** Phase 0 and Phase 1, including Step 1.8, approved by the researcher on 2026-11-30. Phase 1 is formally closed. Phase 2 implementation has not started. Professor review remains separate and pending; engineering and empirical feasibility have not yet been demonstrated.
+**Status:** Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10, the executable UNSW F0-v1 contract and the verified production training execution are researcher-approved. Step 2.11 has prepared this version for final Phase 2 closure review. Validation/test preprocessing, Phase 3 and later implementation remain unauthorized. Professor review is separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -84,12 +84,14 @@ The researcher approved Steps 0.1–0.7. The approvals fix the research design a
 | A14 | Treat endpoint, TTL, port, protocol and L7 associations as possible capture-environment shortcuts. Use anonymized diagnostics, avoid causal/leakage claims from association alone, and require controlled sensitivity or masking before relying on them. |
 | A15 | For strong message-passing claims require a matched flat-plus-structural-information baseline in addition to flat, host-aware and heterogeneous models. Match accessible information and account for parameters so topology is not credited for metadata exposure alone. |
 | A16 | Preserve a checksum-gated, read-only, bounded-memory dataset-inspection program, machine-readable aggregate results and ordered feature dictionary. Reproduction must retain access boundaries, sampling seed and formulas; portability changes must be distinguished from algorithmic changes. |
+| A17 | Treat UNSW and ToN-IoT evaluation populations as historically researcher-exposed development evidence. Historical work included all-split descriptive inspection/screening; UNSW screening cutoffs overlapped canonical graph validation/test membership, and ToN-IoT had historical preprocessing exposure followed by corrections. Available audited repository evidence did not establish learner-level leakage or test-driven model selection, but external or unavailable work cannot be excluded. Existing held-out evidence is retrospective and qualified, not pristine. Corrected preprocessing does not erase exposure; future learner access and model selection must be strictly isolated. |
+| A18 | Preserve frozen canonical cutoffs while enforcing strict completed-flow chronological isolation: exclude boundary-crossing flows without truncation or reassignment, retain flows crossing ordinary internal graph windows inside one partition, and interpret completed-flow features retrospectively rather than as real-time detection. ToN-IoT requires separately verified physical-window isolation rules rather than copying UNSW policy. |
 
 ### Information isolation
 
 Researcher, learner and evaluator are logically distinct. Researcher access to the whole raw dataset is for declared preparation and integrity checks, with distribution-based decisions restricted to allowed training/validation data. Graph membership is filtered before graph-local statistics and edges are computed. No hidden historical disk access is permitted. In the initial protocol reset optimizer state at task boundaries; fine-tuning and EWC retain only their permitted model/consolidation state, ordinary replay retains bounded historical training graphs, and adaptive memory must be declared. Previous validation data are evaluation-only, not replay or prototype data or gradient sources. During development use declared current/seen validation access; freeze configurations before confirmatory tests. Test measurements may be evaluated retrospectively or sealed during training. No target-dependent fitting or calibration before zero-shot evaluation. Natural-traffic thresholds must use only permitted validation populations without future-attack graph context; disclose validation/test distribution mismatch.
 
-Offline researcher inspection may summarize all raw attack categories only within the declared permitted inspection population. Those all-class summaries are evidence for dataset understanding, not learner features, fitted preprocessing statistics, task-time representations or permission to inspect validation/test feature distributions. The unresolved A10 historical screening exposure remains an audit obligation for Phase 2; reproducing or correcting metadata does not undo prior exposure.
+Offline researcher inspection may summarize all raw attack categories only within the declared permitted inspection population. Those all-class summaries are evidence for dataset understanding, not learner features, fitted preprocessing statistics, task-time representations or permission to inspect validation/test feature distributions. The A10 audit is completed through A17: historical researcher-level exposure is confirmed and retained as a qualification, while available repository evidence did not establish learner-level leakage or test-driven model selection. Reproduction or correction does not undo prior exposure.
 
 ### Computational strategy
 
@@ -124,31 +126,94 @@ The preliminary roles are 24 core, 10 conditional, 11 excluded, 6 structural, 2 
 
 ## Phase 2 — Data validation and preprocessing
 
-**Objective:** Produce validated, traceable flow records.
+**Objective:** Produce checksum-gated, traceable, leakage-controlled flow records using a fixed parameter-free UNSW contract. Steps 2.1–2.10 are technically approved; formal Phase 2 closure awaits acceptance of Step 2.11.
 
-1. Validate schema, required columns, labels and raw category consistency.
-2. Validate timestamp units and ranges, start/end order and duration semantics.
-3. Validate hosts, ports, protocol/service codes and numerical domains. Distinguish genuine zero from invalid or unavailable values.
-4. Audit missing/invalid values and duplicates; do not blindly fill with zero or drop identical records. Define explicit retention, exclusion and missingness rules; reconcile row counts.
-5. Assign stable flow identifiers for tracing raw row → validated row → split → task → window → graph node → prediction. Never use these identifiers as predictive features.
-6. Establish chronological splits, audit boundary-crossing flows and prevent physical-window split overlap.
-7. Partition traffic by raw attack category and benign category, preserving original values, timestamps, identifiers and split membership. Separate CSVs are permitted for inspection; storage format is not a research claim.
-8. Define and verify feature transformations and exclusions. Reconcile all membership and data counts.
+The complete 70-policy register (RV01–RV10, ID01–ID05, DP01–DP07, SP01–SP12, FV01–FV10, FE01–FE10 and PD01–PD16), rationales and evidence provenance are preserved in [phase2_results.json](evidence/phase-2/phase2_results.json). The entries are substantive closure synopses; exact verbatim conversational item-to-ID wording was not persisted locally and is not represented as a quote.
 
-### Split policy
+### Dataset and identity contract
 
-UNSW initially uses the archived global chronological 70/85-percentile cuts aligned to 60 seconds (approximately 70/15/15 train/validation/test); use the authoritative graph split manifest, not the separate similarity-screening cut. Audit any prior screening overlap with held-out data under A10. ToN initially uses the archived per-class contiguous chronological cuts; verify physical-window split integrity. ToN task introductions are synthetic, not a global historical timeline. Audit long flows crossing split boundaries and require a purged or otherwise temporally isolated comparison if overlap is material. Start-time windows with completed-flow features are retrospective, not claims of real-time detection.
+- Input is exactly NF-UNSW-NB15-v3: 577,360,958 bytes, 2,365,424 logical records, 55 ordered columns and SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`.
+- Strict UTF-8 CSV parsing, exact header/width checks and checksum gating are mandatory; no production bypass exists.
+- The stable identity is `(dataset SHA-256, one-based logical CSV record number excluding header)`. IDs are assigned before filtering, remain unchanged after sorting/splitting and never enter predictive features.
+- Exact duplicates are retained. Strict-train H55 auditing found 7,775 two-record groups and 7,775 excess observations; H53 found no supervision conflicts. Content fingerprints are audit metadata, not model inputs.
 
-### Feature policy
+### Strict chronological isolation
 
-- Label and Attack are supervision/task/evaluation metadata, never inputs.
-- IPs are window-local connectivity keys, not global learned identifiers; absolute timestamps primarily organize windows.
-- Numerical transformations must be justified by semantics (e.g., fixed log1p for appropriate nonnegative magnitudes).
-- Ports, protocols and services require validated categorical/semantic representations; distinguish source and destination roles.
-- Decode TCP bitmasks where justified; exclude unsupported identifier-like features.
-- Prefer fixed domain-defined transformations. Any fitted statistics, vocabulary or normalization must use only data available at that learning stage; do not reuse offline all-class similarity normalization in the model.
+The frozen UNSW cutoffs remain `t70=1424238120000` and `t85=1424250480000`:
 
-**Output/gate:** Validated flow partitions, traceable IDs, approved split and feature policy; no silent duplication or leakage.
+| Partition | Strict completed-flow rule | Verified records |
+|---|---|---:|
+| Train | `0 <= start <= end < t70` | 1,655,479 |
+| Validation | `t70 <= start <= end < t85` | 354,582 |
+| Test | `t85 <= start <= end` | 355,327 |
+
+The 23 flows crossing `t70` and 13 crossing `t85` form 36 unique exclusions. They are not truncated, modified or reassigned. Flows crossing an ordinary graph-window boundary remain eligible when fully contained in one chronological partition. Both cutoffs align exactly to 5-, 10-, 30- and 60-second epoch start windows. This is retrospective completed-flow analysis, not real-time detection. ToN-IoT requires a separate verified physical-window policy.
+
+### Record, structural and supervision validity
+
+- Parse timestamps and all integral domains exactly; accept mathematically integral decimal/exponent notation for measurements, never truncate fractional values, wrap unsigned values or convert arbitrary strings through Float32/Float64 for validation.
+- Both endpoints must be valid IPv4 identities; protocol must be integral in `0..255`. Ports must be integral in `0..65535`; both are mandatory for TCP/UDP and retain availability/status metadata for other protocols.
+- Preserve exact valid raw L7 strings, including fractional and numerical-zero codes. Missing, parse-invalid, nonfinite or negative L7 is unavailable metadata, not automatic structural/F0 ineligibility. Do not invent a shared unknown service or fit a vocabulary.
+- Accept raw labels only as exact `"0"` or `"1"` with the exact approved Attack string. Supervision is separate from content readiness; label-free preparation must not access ground truth.
+- Preserve status codes `VALID`, `MISSING`, `PARSE_INVALID`, `NONFINITE`, `NEGATIVE`, `NONINTEGRAL` and `OUT_OF_DOMAIN`. Valid zero is never missing.
+
+### F0-v1 executable feature contract
+
+The raw core positions are `9,10,11,12,14,15,16,17,18,22,23,24,27,28,29,30,38,39,47,48,49,51,52,53`. The 22 numerical measurements must be finite, nonnegative and mathematically integral. Applicable client/server masks must be integral in `0..255`.
+
+The exact encoded order is:
+
+1. `IN_BYTES`, `IN_PKTS`, `OUT_BYTES`, `OUT_PKTS`
+2. Client `FIN,SYN,RST,PSH,ACK,URG,ECE,CWR`
+3. Server `FIN,SYN,RST,PSH,ACK,URG,ECE,CWR`
+4. `FLOW_DURATION_MILLISECONDS`, `DURATION_IN`, `DURATION_OUT`
+5. `SHORTEST_FLOW_PKT`, `MIN_IP_PKT_LEN`, `MAX_IP_PKT_LEN`
+6. `RETRANSMITTED_IN_BYTES`, `RETRANSMITTED_IN_PKTS`, `RETRANSMITTED_OUT_BYTES`, `RETRANSMITTED_OUT_PKTS`
+7. `TCP_WIN_MAX_IN`, `TCP_WIN_MAX_OUT`
+8. `SRC_TO_DST_IAT_MAX`, `SRC_TO_DST_IAT_AVG`, `SRC_TO_DST_IAT_STDDEV`, `DST_TO_SRC_IAT_MAX`, `DST_TO_SRC_IAT_AVG`, `DST_TO_SRC_IAT_STDDEV`
+
+Each numerical value is computed with Float64 `math.log1p(validated_integer)` then converted to little-endian Float32. Each flag is `(mask >> bit_index) & 1`. On non-TCP flows, the 16 flag dimensions, four retransmission dimensions and two TCP-window dimensions are neutral zero while raw validity/applicability remains metadata. No fitted scaler, normalization, imputation, clipping, predictive mask or service vocabulary is permitted. All 38 dimensions are retained, including the six training-always-zero flag dimensions: client/server URG, ECE and CWR.
+
+Endpoint identities, absolute timestamps, record IDs, Label and Attack never enter F0. Structural, temporal, quality and supervision arrays remain separate. Values beyond observed training maxima are not clipped.
+
+### Semantic conditions
+
+Semantic flags are UInt32 observations; they preserve raw values and do not repair records. Bits 0–1 are accepted exporter conventions; bits 2–15 are warnings. Each comparison runs whenever its own operands are valid, so an invalid excluded operand cannot suppress an independently evaluable warning.
+
+| Bit | Definition |
+|---:|---|
+| 0 | Reported duration minus timestamp-derived duration equals −1 ms; accepted |
+| 1 | `MIN_IP_PKT_LEN=0`, `OUT_PKTS=0`, `OUT_BYTES=0`, `SHORTEST_FLOW_PKT>0`; accepted |
+| 2 | Duration discrepancy is neither 0 nor −1 ms |
+| 3 | Either directional duration exceeds overall duration |
+| 4 | Exactly one of `IN_BYTES` and `IN_PKTS` is zero |
+| 5 | Exactly one of `OUT_BYTES` and `OUT_PKTS` is zero |
+| 6 | Both packet totals are zero |
+| 7 | Shortest/longest or minimum/maximum packet ordering violation |
+| 8 | Minimum-length mismatch not covered by bit 1 |
+| 9 | Any independently evaluable forward `MIN>AVG`, `AVG>MAX` or `MIN>MAX` |
+| 10 | Any independently evaluable reverse `MIN>AVG`, `AVG>MAX` or `MIN>MAX` |
+| 11 | Valid nonzero TCP-specific measurement on non-TCP |
+| 12 | Aggregate TCP mask differs from client/server bitwise OR |
+| 13 | Any retransmitted directional byte or packet value exceeds its corresponding total |
+| 14 | Either TCP-window value exceeds 65,535 |
+| 15 | Directional retransmitted byte/packet zero-status inconsistency |
+
+### Storage, access and publication contract
+
+Each prepared partition contains `features.npy` `(N,38)` little-endian Float32, packed 52-byte metadata, packed 2-byte supervision, packed 28-byte quality, `l7_codes.bin` and an authoritative manifest. Valid L7 raw bytes use checked offsets/lengths; unavailable L7 has no usable identity. Fixed storage is 234 bytes per record plus L7 bytes and file headers.
+
+Preparation is explicit for exactly one authorized partition. The full CSV may be read for row structure and permitted routing metadata, but feature parsing/validation/encoding runs only for the requested eligible partition. Arrays are staged in bounded memory maps, checked against expected capacity, deterministically sorted by `(start_ms, record_number)`, independently verified, closed and atomically published without overwriting. Source size, SHA-256 and modification timestamp are rechecked before publication. Root-index interruption is detectable. Preparation is single-process; concurrent preparation is prohibited.
+
+The approved implementation is [src/preprocess.py](src/preprocess.py), verified by [67 tests](tests/test_preprocess.py). Production prepared only train. Validation/test remain absent and unauthorized.
+
+### Verified production result and freeze
+
+The F0-v1 train partition contains 1,655,479 records and the complete output is 393,452,153 bytes. Specification fingerprint is `13d7e0590957ce4b5586f5ad514d645c16172e4ee26cbe3f465092b2366260f4`; canonical train-manifest fingerprint is `8e1cc4cb0b4098d3ffb53932b42cff794530675d831d7ccd5c0da6e4ef6ecd75`; physical train manifest SHA-256 is `16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80`.
+
+After acceptance, the complete train directory and exclusion evidence are immutable. The root manifest is the Phase 2 closure snapshot, not permanently frozen: a later explicitly authorized validation/test preparation may update the root index but must not modify the train arrays, train manifest or existing exclusions. Hashes establish reproducibility and integrity consistency, not authentication.
+
+**Output/gate:** Verified train-only UNSW F0-v1 artifacts, traceable IDs, approved strict split/feature/storage policy and reproducibility evidence. Formal closure remains pending researcher acceptance; no task construction, graph construction or model training is implied.
 
 ## Phase 3 — Attack-class analysis and continual learning task construction
 
@@ -376,10 +441,10 @@ References motivate the design; they do not establish the novelty or expected pe
 
 ## 7. Decision register
 
-**Stable research direction:** domain-incremental binary flow detection, UNSW primary/ToN secondary, graph-based relation transfer, matched comparisons, AP, fine-tuning/EWC/replay comparators, leakage-controlled evaluation.
+**Stable research direction:** domain-incremental binary flow detection, UNSW primary/ToN secondary, graph-based relation transfer, matched comparisons, AP, fine-tuning/EWC/replay comparators, leakage-controlled evaluation; A01–A18; exact UNSW identity/IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; fail-closed deterministic storage/publication; frozen verified training artifacts.
 
-**Provisional:** archived splits/allocation/window durations, graph node/edge schema, feature policy, update budget, exact experimental scale and resource caps. Amendments require approval and renewed validation where applicable.
+**Provisional:** validation/test preparation, ToN-IoT rebuild policy, Phase 3 attack/task eligibility, benign allocation, graph node/edge schema, service representation, update budget, exact experimental scale and resource caps. Amendments require approval and renewed validation where applicable.
 
 **Experimental:** graph benefit, relation contribution, estimator validity, prototype design, warm-up, fusion, EWC vs replay, weighting direction, memory lifecycle and final adaptive mechanism.
 
-Phase 0 and Phase 1, including Step 1.8 and methodology v1.2, were approved by the researcher on 2026-11-30. Phase 1 is formally closed. Professor review remains separate. No Phase 2 implementation operation is approved by this document alone.
+Phase 0 and Phase 1 are closed. Phase 2 Steps 2.1–2.10 and the production train result are approved; methodology v1.3 and formal Phase 2 closure remain pending Step 2.11 acceptance. Professor review remains separate. No Phase 3 or later implementation is authorized by this document.

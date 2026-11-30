@@ -2,31 +2,63 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phase 0 and Phase 1, including Step 1.8, were approved by the researcher on 2026-11-30. Phase 1 is formally closed and methodology v1.2 is approved. Phase 2 implementation has not started and is not authorized. Professor review remains separate.
+**Current status:** Phase 0 and Phase 1 are closed. Phase 2 technical work, the UNSW F0-v1 implementation and the verified production training execution are researcher-approved. Step 2.11 has prepared the Phase 2 closure package and awaits final researcher acceptance. Validation and test preprocessing remain deferred; Phase 3, graph construction and model training are not authorized. Professor approval remains separate.
 
-Solo research under professor supervision, started August 2026. Primary execution target: Intel Core i5, 16 GB RAM, RTX 3050 (4 GB VRAM), 512 GB SSD; CUDA-enabled PyTorch/PyG with CPU compatibility.
+This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. EWC and replay remain comparisons rather than assumed winners.
 
-The project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new attack categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. EWC and experience replay will be compared rather than assuming a winner.
-
-## Start here
+## Repository navigation
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative researcher-approved research methodology, hypotheses, phases and evaluation |
-| [FLOW.md](FLOW.md) | Operational roadmap and approval status |
-| [AGENTS.md](AGENTS.md) | Human-guided implementation rules |
-| [evidence/phase-1/step16_inspect.py](evidence/phase-1/step16_inspect.py) | Reproducible, read-only Step 1.6 inspection program |
-| [evidence/phase-1/step16_results.json](evidence/phase-1/step16_results.json) | Reproduced machine-readable Step 1.6 evidence |
-| [evidence/phase-1/feature_dictionary.csv](evidence/phase-1/feature_dictionary.csv) | Preliminary 55-column feature dictionary |
-| [archive/](archive/) | Previous research, code, notebooks and evidence |
-| data/ | Local raw datasets (gitignored) |
+| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative methodology v1.3 proposal and approved Phase 0–2 scientific contract |
+| [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
+| [AGENTS.md](AGENTS.md) | Human-guided execution and information-access rules |
+| [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
+| [tests/test_preprocess.py](tests/test_preprocess.py) | Sixty-seven-test preprocessing regression suite |
+| [evidence/phase-1/](evidence/phase-1/) | Phase 1 inspection program, results and 55-column dictionary |
+| [evidence/phase-2/phase2_results.json](evidence/phase-2/phase2_results.json) | Consolidated Phase 2 policies, measurements, provenance and freeze record |
+| [evidence/phase-2/verification_bundle.zip](evidence/phase-2/verification_bundle.zip) | Publication-reviewed Step 2.3/2.4/2.5/2.7/2.10 programs and results |
+| [archive/](archive/) | Preserved historical research and evidence |
+| `data/` | Local raw and processed datasets; intentionally gitignored |
 
-The previous Step 1 investigation is preserved in [archive/step-1](archive/step-1/). Its original reproducible paths are available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). Moving files into the archive may affect old relative paths; do not edit frozen artifacts to work around this. See the [closure report](archive/step-1/STEP1_FINAL_REPORT.md).
+The original Step 1 layout remains available at tag `step1-frozen`. Do not edit archived or frozen evidence to repair historical paths.
 
-## Verified primary dataset
+## Verified UNSW data and F0-v1 output
 
-NF-UNSW-NB15-v3 was obtained from the University of Queensland ([DOI 10.48610/6e0eda1](https://doi.org/10.48610/6e0eda1)). The verified local CSV has 2,365,424 records, 55 columns, size 577,360,958 bytes and SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`. It remains immutable, untracked and gitignored.
+NF-UNSW-NB15-v3 was published by the University of Queensland ([DOI 10.48610/6e0eda1](https://doi.org/10.48610/6e0eda1)). The immutable local CSV contains 2,365,424 records and 55 columns, is 577,360,958 bytes, and has SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`.
 
-## Development
+The verified local output `data/processed/NF-UNSW-NB15-v3/F0-v1/` contains only the strict training partition: 1,655,479 rows × 38 little-endian Float32 features plus aligned metadata, supervision, quality and exact raw L7 storage. Its complete output size is 393,452,153 bytes. Training uses strict completed-flow isolation at the frozen cutoffs; all 36 cutoff-crossing flows are excluded without reassignment. Exact duplicates are retained. Validation and test directories do not exist.
 
-Start with NF-UNSW-NB15-v3 only. Discuss, specify, approve, implement and verify each operation before proceeding. Create files only when required. The raw data remain local. Phase 1 evidence does not authorize preprocessing, graph construction or model training.
+Raw and processed datasets are local, ignored and untracked. Compact reproducibility evidence is committed; arrays and endpoint identities are not.
+
+## Reproducibility commands
+
+Run the regression suite:
+
+```powershell
+python -B -m unittest discover -s tests -v
+```
+
+Run the approved integrity/metadata inspection:
+
+```powershell
+python -B src/preprocess.py inspect --dataset data/UNSW/data/NF-UNSW-NB15-v3.csv
+```
+
+Verify the existing frozen training partition without regenerating it:
+
+```powershell
+python -B src/preprocess.py verify --output data/processed/NF-UNSW-NB15-v3/F0-v1 --partition train
+```
+
+The production preparation command is recorded for fresh-output reproduction only:
+
+```powershell
+python -B src/preprocess.py prepare --dataset data/UNSW/data/NF-UNSW-NB15-v3.csv --partition train --output <fresh-ignored-output-root>
+```
+
+Do **not** rerun preparation against the existing frozen F0-v1 root. Preparation is single-process, partition-explicit and non-overwriting. Validation/test preparation requires separate researcher authorization.
+
+## Next gate
+
+The only current operation is researcher review of the Step 2.11 closure package. Final Phase 2 closure, the proposed `phase2-frozen` tag and any commit/push require explicit authorization. Phase 3 must separately establish task eligibility, window support, deterministic membership, benign allocation, task order and learner-facing access controls.
