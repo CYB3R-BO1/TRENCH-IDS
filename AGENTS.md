@@ -17,6 +17,6 @@ This is the active clean-rebuild research workspace for TRENCH-IDS. Read [METHOD
 - Keep large generated artifacts, datasets, caches and checkpoints out of Git by default. Record compact evidence, configurations and provenance only as needed.
 - Keep METHODOLOGY.md authoritative and FLOW.md the approved operation sequence. Avoid redundant reports.
 
-The researcher approved Phase 0 on 2026-11-30. Read the approved amendments in METHODOLOGY.md. This is a solo project; target the i5/16 GB RAM/RTX 3050 4 GB/512 GB SSD machine with CUDA-enabled PyTorch/PyG when training is needed, retaining CPU compatibility. Benchmark before scaling; do not install dependencies or create code prematurely.
+The researcher approved Phase 0 and all of Phase 1, including Step 1.8 and methodology v1.2, on 2026-11-30. Phase 1 is formally closed. Read the approved amendments in METHODOLOGY.md. This is a solo project; target the i5/16 GB RAM/RTX 3050 4 GB/512 GB SSD machine with CUDA-enabled PyTorch/PyG when training is needed, retaining CPU compatibility. Benchmark before scaling; do not install dependencies or create code prematurely.
 
-Current next step: Phase 1, Step 1.1 — understand NetFlow and dataset collection. No code implementation operation has been approved for the rebuild.
+Current next operation: discuss and obtain explicit researcher approval for the first Phase 2 operation. No Phase 2 preprocessing, task construction, graph or model implementation is authorized yet.

@@ -1,13 +1,13 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Methodology v1.1; Phase 0 formally closed by researcher approval on 2026-11-30. Phase 1 discussion begins. This is a roadmap, not approval to implement any operation.
+**Status:** Phase 0 and Phase 1 were formally closed by researcher approval on 2026-11-30. Step 1.8 and methodology v1.2 are accepted. This roadmap does not authorize Phase 2 implementation.
 
 The authoritative research design is [METHODOLOGY.md](METHODOLOGY.md). Historical research is [archived](archive/). Do not duplicate the methodology here; expand one phase at a time only after researcher discussion.
 
 | Phase | Purpose | Status |
 |---|---|---|
 | 00 | Research design and information-access protocol | Closed — researcher approved 2026-11-30 |
-| 01 | Dataset acquisition and understanding | In discussion; Step 1.1 next |
+| 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
 | 02 | Data validation and preprocessing | Not started in rebuild |
 | 03 | Attack-class analysis and task construction | Archived evidence available; review pending |
 | 04 | Heterogeneous graph construction | Not started |
@@ -47,17 +47,33 @@ For each operation, discuss and record only what is needed:
 
 ## Phase 1 — Dataset acquisition and understanding
 
-Proposed operations for sequential discussion, not preapproved implementations:
+The researcher approved Steps 1.1–1.7 individually. Step 1.8 prepared the compact reproducibility evidence below without changing raw or archived data.
 
 | Step | Operation | Status |
 |---|---|---|
-| 1.1 | Understand NetFlow, flow records and dataset collection methodology | Next discussion |
-| 1.2 | Verify acquisition, version, provenance and local file checksum | Pending |
-| 1.3 | Inspect raw CSV structure and reconcile row/column counts | Pending |
-| 1.4 | Understand each feature, units, timing and semantics | Pending |
-| 1.5 | Understand raw attack categories and benign traffic | Pending |
-| 1.6 | Review distributions and data quality under information-access rules | Pending |
-| 1.7 | Establish preliminary feature dictionary | Pending |
-| 1.8 | Review evidence and close Phase 1 | Pending |
+| 1.1 | Understand NetFlow, flow records and dataset collection methodology | Approved — exporter and collection context reviewed |
+| 1.2 | Verify acquisition, version, provenance and local file checksum | Approved — UQ v3 CSV identity verified |
+| 1.3 | Inspect raw CSV structure and reconcile row/column counts | Approved — 2,365,424 × 55 reconciled |
+| 1.4 | Understand each feature, units, timing and semantics | Approved — publisher definitions audited; unresolved semantics retained |
+| 1.5 | Understand raw attack categories and benign traffic | Approved — benign plus nine attack categories reviewed |
+| 1.6 | Review distributions and data quality under information-access rules | Approved — conservative training-only feature inspection; temporal/full-label integrity separated |
+| 1.7 | Establish preliminary feature configuration and shortcut controls | Approved — F0/F1 roles and environmental risks recorded |
+| 1.8 | Review evidence and prepare Phase 1 closure | Approved — Phase 1 formally closed 2026-11-30 |
 
-Start with NF-UNSW-NB15-v3 only. Read-only inspection and understanding precede preprocessing, graph construction and model training. No code operation is authorized until explicitly discussed and approved.
+### Phase 1 evidence and findings
+
+- [step16_inspect.py](evidence/phase-1/step16_inspect.py) reproduces the memory-bounded Step 1.6 inspection with checksum gates, conservative `start <= end < t70` access, deterministic seed-11 reservoirs and the narrow follow-up incorporated.
+- [step16_results.json](evidence/phase-1/step16_results.json) records the verified dataset profile, split membership, Q01–Q12 aggregates and anonymized shortcut evidence.
+- [feature_dictionary.csv](evidence/phase-1/feature_dictionary.csv) preserves all 55 raw columns and the approved preliminary roles: 24 core, 10 conditional, 11 excluded, 6 structural, 2 temporal and 2 supervisory. F0 has 38 candidate dimensions (22 numerical plus two eight-bit flag encodings).
+- Important findings include 23 graph-training and 13 graph-validation boundary-crossing flows; 227 historical-screening train records in graph validation and 480 screening-validation records in graph test; 342,250 packet-histogram mismatches; exact maximum-packet and TCP-flag-OR agreement; empirical throughput-formula agreement; and four source-host groups associated with all conservative malicious flows.
+- Step 1.8 independently reconciled the original and reproduced machine evidence. One auxiliary original Q03 counter was fourfold overcounted; per-candidate Q03 results were unaffected. The original consolidated script also omitted the narrow follow-up, now incorporated in the preserved program.
+
+### Outstanding Phase 2 issues
+
+- Complete the unresolved A10 historical information-exposure audit and define clean confirmatory handling if required.
+- Decide retention/masking rules for boundary-crossing flows, invalid or undefined values and protocol-conditional fields.
+- Validate final applicability, transformations, encoded order, TCP-window scaling, codebooks and stable row identifiers using permitted data only.
+- Control endpoint, TTL, port, protocol and L7 capture-environment shortcuts; keep labels and raw attack categories out of learner inputs.
+- Verify physical-window isolation and graph-local computation before constructing any task or graph.
+
+**Closure:** The researcher accepted Step 1.8 and methodology v1.2 on 2026-11-30, formally closing Phase 1. No preprocessing, graph construction or model-training operation follows automatically; Phase 2 requires separate discussion and approval.

@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.1  
+**Version:** 1.2
 **Date:** 2026-11-30  
-**Status:** Phase 0 research protocol approved by the researcher on 2026-11-30; professor review remains separate and pending. Engineering and empirical feasibility have not yet been demonstrated.
+**Status:** Phase 0 and Phase 1, including Step 1.8, approved by the researcher on 2026-11-30. Phase 1 is formally closed. Phase 2 implementation has not started. Professor review remains separate and pending; engineering and empirical feasibility have not yet been demonstrated.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -80,10 +80,16 @@ The researcher approved Steps 0.1–0.7. The approvals fix the research design a
 | A10 | Audit archived screening versus graph split boundaries and flow-duration overlap. If prior screening saw observations in the proposed test population, disclose exposure and define a clean confirmatory evaluation or restrict claims; recomputation alone does not undo exposure. |
 | A11 | Compare source/target prototypes in compatible encoder spaces. Resolve sequential memory lifecycle before full adaptive runs. |
 | A12 | Use CUDA-enabled PyTorch/PyG on the primary GPU; benchmark batching against the archived one-graph recipe, amending update budgets and loss reduction if adopted. |
+| A13 | Preserve all 55 raw fields and use the evidence-based preliminary feature policy in the Phase 1 dictionary. F0 is 22 fixed-log1p numerical scalars plus eight bits each for client/server TCP flags (38 dimensions); conditional validity, masks, TCP-window scaling and encoded order remain Phase 2 decisions. TTL is reserved for F1 sensitivity. |
+| A14 | Treat endpoint, TTL, port, protocol and L7 associations as possible capture-environment shortcuts. Use anonymized diagnostics, avoid causal/leakage claims from association alone, and require controlled sensitivity or masking before relying on them. |
+| A15 | For strong message-passing claims require a matched flat-plus-structural-information baseline in addition to flat, host-aware and heterogeneous models. Match accessible information and account for parameters so topology is not credited for metadata exposure alone. |
+| A16 | Preserve a checksum-gated, read-only, bounded-memory dataset-inspection program, machine-readable aggregate results and ordered feature dictionary. Reproduction must retain access boundaries, sampling seed and formulas; portability changes must be distinguished from algorithmic changes. |
 
 ### Information isolation
 
 Researcher, learner and evaluator are logically distinct. Researcher access to the whole raw dataset is for declared preparation and integrity checks, with distribution-based decisions restricted to allowed training/validation data. Graph membership is filtered before graph-local statistics and edges are computed. No hidden historical disk access is permitted. In the initial protocol reset optimizer state at task boundaries; fine-tuning and EWC retain only their permitted model/consolidation state, ordinary replay retains bounded historical training graphs, and adaptive memory must be declared. Previous validation data are evaluation-only, not replay or prototype data or gradient sources. During development use declared current/seen validation access; freeze configurations before confirmatory tests. Test measurements may be evaluated retrospectively or sealed during training. No target-dependent fitting or calibration before zero-shot evaluation. Natural-traffic thresholds must use only permitted validation populations without future-attack graph context; disclose validation/test distribution mismatch.
+
+Offline researcher inspection may summarize all raw attack categories only within the declared permitted inspection population. Those all-class summaries are evidence for dataset understanding, not learner features, fitted preprocessing statistics, task-time representations or permission to inspect validation/test feature distributions. The unresolved A10 historical screening exposure remains an audit obligation for Phase 2; reproducing or correcting metadata does not undo prior exposure.
 
 ### Computational strategy
 
@@ -109,6 +115,12 @@ First complete an end-to-end UNSW pilot (Exploits → Fuzzers, seed 11) using pe
 Keep raw data immutable and gitignored. Recorded historical counts are 2,365,424 UNSW flows and 27,520,260 ToN flows, each with 55 columns; verify against the actual local files rather than assuming these counts.
 
 **Output/gate:** Verified dataset profile and complete feature dictionary understood by the researcher.
+
+### Phase 1 verified UNSW profile
+
+NF-UNSW-NB15-v3 is publisher-sourced from the University of Queensland ([DOI 10.48610/6e0eda1](https://doi.org/10.48610/6e0eda1)). The verified CSV is 577,360,958 bytes with SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`, 2,365,424 records and 55 columns: 2,237,731 benign and 127,693 malicious flows across nine raw attack categories. The authoritative graph split has 1,655,502/354,595/355,327 train/validation/test records; the conservative feature-inspection population has 1,655,479 records (`start <= end < t70`). Full evidence is in [the inspection program](evidence/phase-1/step16_inspect.py), [machine-readable results](evidence/phase-1/step16_results.json) and [ordered feature dictionary](evidence/phase-1/feature_dictionary.csv).
+
+The preliminary roles are 24 core, 10 conditional, 11 excluded, 6 structural, 2 temporal and 2 supervisory. This is not an executable preprocessing policy. Units, missingness, protocol applicability, masks, TCP-window scaling and final encoding order require Phase 2 approval. Environmental host/TTL/service associations are non-causal shortcut warnings. The archived graph cutoffs, task allocations, window sizes and final evaluation rules are unchanged. The researcher accepted Step 1.8 and this methodology version on 2026-11-30, formally closing Phase 1.
 
 ## Phase 2 — Data validation and preprocessing
 
@@ -175,7 +187,7 @@ Flow nodes use approved traffic features. Other nodes use fixed semantic feature
 
 **Objective:** Establish a functional IDS and justify the graph architecture before continual learning.
 
-1. Build a flat flow-feature MLP, a host-aware graph model and a heterogeneous relation-specific model. A flat model augmented with structural statistics is a useful additional control when feasible.
+1. Build a flat flow-feature MLP, a host-aware graph model and a heterogeneous relation-specific model. For any strong message-passing claim, also require a matched flat model with the same permissible structural information represented as non-message-passing statistics; compare accessible information, parameter count and optimization conditions.
 2. Share data, evaluation and comparable optimization conditions across models. Audit parameter counts and differences in inputs.
 3. Begin with a small model (e.g., PyTorch/PyG, 32–64 hidden dimensions, lightweight message passing); these are provisional engineering choices, not frozen hyperparameters.
 4. For each flow i, obtain base embedding h_i and separate relation embeddings z_{i,r} = f_r(G,X;theta_r)_i. Fuse these through simple mean aggregation or concatenation/projection initially; pass the result to a shared binary classification head. Attention is optional if justified, not an explanation of transfer by itself.
@@ -370,4 +382,4 @@ References motivate the design; they do not establish the novelty or expected pe
 
 **Experimental:** graph benefit, relation contribution, estimator validity, prototype design, warm-up, fusion, EWC vs replay, weighting direction, memory lifecycle and final adaptive mechanism.
 
-Phase 0 was approved by the researcher on 2026-11-30. Professor review remains separate. No code implementation operation is approved by this document alone; Phase 1 starts with understanding NetFlow and dataset provenance.
+Phase 0 and Phase 1, including Step 1.8 and methodology v1.2, were approved by the researcher on 2026-11-30. Phase 1 is formally closed. Professor review remains separate. No Phase 2 implementation operation is approved by this document alone.
