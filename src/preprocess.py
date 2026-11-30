@@ -29,7 +29,7 @@ from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from enum import IntEnum
 from pathlib import Path
-from typing import Any, Mapping, Sequence
+from typing import Any, Callable, Mapping, Sequence
 
 import numpy as np
 
@@ -93,6 +93,12 @@ TCP_NUMERICAL: frozenset[str] = frozenset({
 })
 TCP_RAW_FIELDS: frozenset[str] = TCP_NUMERICAL | {"CLIENT_TCP_FLAGS", "SERVER_TCP_FLAGS"}
 TCP_ENCODED_INDICES: tuple[int, ...] = tuple(range(4, 20)) + tuple(range(26, 32))
+TCP_CORE_INDICES: tuple[int, ...] = tuple(
+    index for index, name in enumerate(CORE_RAW_ORDER) if name in TCP_RAW_FIELDS
+)
+NON_TCP_APPLICABLE_CORE_INDICES: tuple[int, ...] = tuple(
+    index for index, name in enumerate(CORE_RAW_ORDER) if name not in TCP_RAW_FIELDS
+)
 
 T70 = 1_424_238_120_000
 T85 = 1_424_250_480_000
@@ -100,6 +106,7 @@ EXPECTED_RAW_SHA256 = "4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a
 EXPECTED_RAW_SIZE = 577_360_958
 EXPECTED_LOGICAL_RECORDS = 2_365_424
 DEFAULT_CHUNK_SIZE = 65_536
+VERIFICATION_CHUNK_SIZE = 65_536
 PARTITIONS = ("train", "validation", "test")
 SUPERVISION_CODES: Mapping[str, int] = {
     "Benign": 0, "Analysis": 1, "Backdoor": 2, "DoS": 3, "Exploits": 4,
@@ -166,8 +173,8 @@ SEMANTIC_FLAG_DEFINITIONS: Mapping[str, str] = {
     "BOTH_PACKET_COUNTERS_ZERO": "IN_PKTS == 0 and OUT_PKTS == 0",
     "PACKET_MINIMUM_MAXIMUM_ORDERING_VIOLATION": "SHORTEST_FLOW_PKT > LONGEST_FLOW_PKT or MIN_IP_PKT_LEN > MAX_IP_PKT_LEN when independently evaluable",
     "UNEXPECTED_MINIMUM_LENGTH_DISCREPANCY": "SHORTEST_FLOW_PKT != MIN_IP_PKT_LEN and the accepted absent-outbound representation does not apply",
-    "FORWARD_IAT_ORDERING_VIOLATION": "SRC_TO_DST_IAT_MIN <= SRC_TO_DST_IAT_AVG <= SRC_TO_DST_IAT_MAX is violated when evaluable",
-    "REVERSE_IAT_ORDERING_VIOLATION": "DST_TO_SRC_IAT_MIN <= DST_TO_SRC_IAT_AVG <= DST_TO_SRC_IAT_MAX is violated when evaluable",
+    "FORWARD_IAT_ORDERING_VIOLATION": "any independently evaluable forward comparison MIN > AVG, AVG > MAX, or MIN > MAX is true",
+    "REVERSE_IAT_ORDERING_VIOLATION": "any independently evaluable reverse comparison MIN > AVG, AVG > MAX, or MIN > MAX is true",
     "NONZERO_TCP_SPECIFIC_ON_NON_TCP": "a valid TCP-specific raw measurement is nonzero while PROTOCOL != 6",
     "AGGREGATE_TCP_FLAG_OR_INCONSISTENCY": "TCP_FLAGS != (CLIENT_TCP_FLAGS | SERVER_TCP_FLAGS) when all three operands are valid",
     "RETRANSMISSION_COUNT_EXCEEDS_TOTAL": "any independently evaluable directional retransmitted byte or packet measurement exceeds its corresponding byte or packet total",
@@ -223,6 +230,13 @@ class DatasetSpec:
     t85: int = T85
     name: str = "NF-UNSW-NB15-v3"
     encoding_version: str = "F0-v1"
+
+
+@dataclass(frozen=True)
+class SourceIdentity:
+    size_bytes: int
+    sha256: str
+    mtime_ns: int
 
 
 PRODUCTION_SPEC = DatasetSpec(
@@ -334,9 +348,9 @@ def crossed_boundaries(start_ms: int, end_ms: int, spec: DatasetSpec = PRODUCTIO
 
 
 def validate_supervision(label_raw: str | None, attack: str | None) -> tuple[bool, int | None, int | None]:
-    status, label = parse_integral(label_raw, minimum=0, maximum=1)
-    if status != Status.VALID or attack not in SUPERVISION_CODES:
+    if label_raw not in ("0", "1") or attack not in SUPERVISION_CODES:
         return False, None, None
+    label = int(label_raw)
     assert label is not None and attack is not None
     consistent = (label == 0 and attack == "Benign") or (label == 1 and attack != "Benign")
     if not consistent:
@@ -427,9 +441,14 @@ def _semantic_flags(
     ):
         min_status, minimum = _valid_integral(row, f"{prefix}_IAT_MIN")
         max_name, avg_name = f"{prefix}_IAT_MAX", f"{prefix}_IAT_AVG"
-        if min_status == Status.VALID and core_statuses[max_name] == core_statuses[avg_name] == Status.VALID:
-            violation = minimum > core_values[avg_name] or core_values[avg_name] > core_values[max_name] or minimum > core_values[max_name]
-            flags = _set_flag(flags, flag_name, violation)
+        violation = False
+        if min_status == Status.VALID and core_statuses[avg_name] == Status.VALID:
+            violation = violation or minimum > core_values[avg_name]
+        if core_statuses[avg_name] == core_statuses[max_name] == Status.VALID:
+            violation = violation or core_values[avg_name] > core_values[max_name]
+        if min_status == Status.VALID and core_statuses[max_name] == Status.VALID:
+            violation = violation or minimum > core_values[max_name]
+        flags = _set_flag(flags, flag_name, violation)
 
     if protocol != 6:
         nonzero = False
@@ -569,13 +588,17 @@ def prepare_label_free_content(
     )
 
 
-def verify_dataset_identity(dataset: Path, spec: DatasetSpec = PRODUCTION_SPEC) -> str:
+def capture_source_identity(dataset: Path, spec: DatasetSpec = PRODUCTION_SPEC) -> SourceIdentity:
     dataset = dataset.resolve()
     if not dataset.is_file():
         raise IdentityError(f"dataset does not exist: {dataset}")
-    if dataset.stat().st_size != spec.size_bytes:
-        raise IdentityError(f"dataset size mismatch: expected {spec.size_bytes}, found {dataset.stat().st_size}")
+    before = dataset.stat()
+    if before.st_size != spec.size_bytes:
+        raise IdentityError(f"dataset size mismatch: expected {spec.size_bytes}, found {before.st_size}")
     digest = sha256_file(dataset)
+    after = dataset.stat()
+    if (before.st_size, before.st_mtime_ns) != (after.st_size, after.st_mtime_ns):
+        raise IdentityError("dataset size or modification timestamp changed during identity verification")
     if digest != spec.sha256:
         raise IdentityError(f"dataset SHA-256 mismatch: expected {spec.sha256}, found {digest}")
     with dataset.open("r", encoding="utf-8", errors="strict", newline="") as handle:
@@ -586,7 +609,11 @@ def verify_dataset_identity(dataset: Path, spec: DatasetSpec = PRODUCTION_SPEC) 
             raise IdentityError("dataset is empty") from error
     if header != spec.schema:
         raise IdentityError("ordered CSV schema mismatch")
-    return digest
+    return SourceIdentity(size_bytes=after.st_size, sha256=digest, mtime_ns=after.st_mtime_ns)
+
+
+def verify_dataset_identity(dataset: Path, spec: DatasetSpec = PRODUCTION_SPEC) -> str:
+    return capture_source_identity(dataset, spec).sha256
 
 
 def _new_counters() -> dict[str, Any]:
@@ -785,7 +812,7 @@ def _sort_staged_arrays(staging: Path, capacity: int, chunk_size: int) -> None:
 
 def _partition_manifest(
     staging: Path, dataset: Path, partition: str, spec: DatasetSpec, counters: Mapping[str, Any],
-    elapsed_seconds: float, chunk_size: int,
+    elapsed_seconds: float, chunk_size: int, source_identity: SourceIdentity,
 ) -> dict[str, Any]:
     specification = specification_document(spec)
     files = {name: _file_evidence(staging / name) for name in (
@@ -828,24 +855,156 @@ def _partition_manifest(
         "canonical_sha256": sha256_canonical(canonical),
         "execution": {"elapsed_seconds": elapsed_seconds, "chunk_size": chunk_size,
                       "python": platform.python_version(), "numpy": np.__version__,
-                      "platform": platform.platform()},
+                      "platform": platform.platform(), "source_mtime_ns": source_identity.mtime_ns},
     }
 
 
-def _update_root_manifest(output_root: Path, spec: DatasetSpec) -> None:
-    prepared: dict[str, Any] = {}
-    for partition in PARTITIONS:
-        manifest_path = output_root / partition / "manifest.json"
-        if manifest_path.is_file():
-            prepared[partition] = {"manifest_sha256": sha256_file(manifest_path), "status": "prepared"}
+def _read_partition_manifest_metadata(
+    manifest_path: Path, partition: str, spec: DatasetSpec
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    if not manifest_path.is_file():
+        raise VerificationError(f"missing partition manifest: {manifest_path}")
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise VerificationError(f"malformed partition manifest: {manifest_path}") from error
+    canonical = manifest.get("canonical")
+    if not isinstance(canonical, dict) or canonical.get("completion_status") != "complete":
+        raise VerificationError("partition manifest is not complete")
+    if manifest.get("canonical_sha256") != sha256_canonical(canonical):
+        raise VerificationError("canonical manifest fingerprint mismatch")
+    if canonical.get("partition") != partition:
+        raise VerificationError("partition manifest names the wrong partition")
+    dataset = canonical.get("dataset", {})
+    if (
+        dataset.get("sha256") != spec.sha256
+        or dataset.get("size_bytes") != spec.size_bytes
+        or dataset.get("source_record_count") != spec.logical_records
+        or dataset.get("ordered_raw_schema") != list(spec.schema)
+    ):
+        raise VerificationError("partition manifest dataset specification mismatch")
+    configuration = canonical.get("configuration", {})
+    if (
+        configuration.get("encoding_version") != spec.encoding_version
+        or configuration.get("specification_fingerprint") != sha256_canonical(specification_document(spec))
+        or configuration.get("encoded_feature_order") != list(ENCODED_FEATURE_ORDER)
+    ):
+        raise VerificationError("partition manifest F0 specification mismatch")
+    temporal = canonical.get("temporal", {})
+    if temporal.get("t70") != spec.t70 or temporal.get("t85") != spec.t85:
+        raise VerificationError("partition manifest temporal cutoff mismatch")
+    counts = canonical.get("counts", {})
+    expected_count = spec.strict_counts[partition]
+    if (
+        counts.get("expected_partition_records") != expected_count
+        or counts.get("observed_partition_records") != expected_count
+        or counts.get("expected_source_records") != spec.logical_records
+        or counts.get("observed_source_records") != spec.logical_records
+        or counts.get("expected_all_strict") != dict(spec.strict_counts)
+        or counts.get("observed_all_strict") != dict(spec.strict_counts)
+        or counts.get("expected_historical") != dict(spec.historical_counts)
+        or counts.get("observed_historical") != dict(spec.historical_counts)
+        or counts.get("expected_categories")
+        != {key: dict(value) for key, value in spec.category_counts.items()}
+        or counts.get("observed_categories")
+        != {key: dict(value) for key, value in spec.category_counts.items()}
+        or counts.get("boundary_exclusions") != spec.boundary_exclusions
+        or counts.get("invalid_timestamps") != spec.invalid_timestamps
+        or counts.get("invalid_supervision") != 0
+    ):
+        raise VerificationError("partition manifest expected-count specification mismatch")
+    if canonical.get("supervision_mapping") != dict(SUPERVISION_CODES):
+        raise VerificationError("partition manifest supervision mapping mismatch")
+    quality = canonical.get("quality", {})
+    if (
+        quality.get("statuses") != {status.name: int(status) for status in Status}
+        or quality.get("semantic_flags") != dict(SEMANTIC_FLAGS)
+        or quality.get("semantic_flag_definitions") != dict(SEMANTIC_FLAG_DEFINITIONS)
+    ):
+        raise VerificationError("partition manifest quality specification mismatch")
+    expected_files = {"features.npy", "metadata.npy", "supervision.npy", "quality.npy", "l7_codes.bin"}
+    if set(canonical.get("files", {})) != expected_files:
+        raise VerificationError("partition manifest file inventory mismatch")
+    return manifest, canonical
+
+
+def _load_compatible_root_state(
+    output_root: Path, spec: DatasetSpec, pending_partition: str | None
+) -> dict[str, Any] | None:
+    root_path = output_root / "manifest.json"
+    existing_directories = {partition for partition in PARTITIONS if (output_root / partition).exists()}
+    if not root_path.exists():
+        if existing_directories:
+            raise PreprocessError(f"unregistered existing partition directory/directories: {sorted(existing_directories)}")
+        if (output_root / "temporal_exclusions.json").exists():
+            raise PreprocessError("unregistered temporal exclusion artifact exists without a root manifest")
+        return None
+    if not root_path.is_file():
+        raise PreprocessError("root manifest path is not a regular file")
+    try:
+        root = json.loads(root_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        raise PreprocessError("malformed existing root manifest") from error
+    expected_keys = {
+        "dataset", "encoding_version", "prepared", "deferred",
+        "temporal_exclusions", "partition_manifest_authority",
+    }
+    if set(root) != expected_keys:
+        raise PreprocessError("incompatible or unrelated root manifest structure")
+    if root.get("dataset") != {"name": spec.name, "sha256": spec.sha256}:
+        raise PreprocessError("existing root manifest dataset identity is incompatible")
+    if root.get("encoding_version") != spec.encoding_version:
+        raise PreprocessError("existing root manifest encoding version is incompatible")
+    prepared = root.get("prepared")
+    if not isinstance(prepared, dict) or any(partition not in PARTITIONS for partition in prepared):
+        raise PreprocessError("existing root manifest prepared-partition index is invalid")
+    if pending_partition is not None and (pending_partition in prepared or pending_partition in existing_directories):
+        raise PreprocessError(f"partition already registered or present: {pending_partition}")
+    if set(prepared) != existing_directories:
+        raise PreprocessError("root manifest and existing partition directories are inconsistent")
+    if root.get("deferred") != [partition for partition in PARTITIONS if partition not in prepared]:
+        raise PreprocessError("existing root manifest deferred-partition index is stale")
+    for registered_partition, entry in prepared.items():
+        if not isinstance(entry, dict) or entry.get("status") != "prepared":
+            raise PreprocessError(f"invalid root entry for {registered_partition}")
+        manifest_path = output_root / registered_partition / "manifest.json"
+        if not manifest_path.is_file() or entry.get("manifest_sha256") != sha256_file(manifest_path):
+            raise PreprocessError(f"stale root manifest entry for {registered_partition}")
+        try:
+            _read_partition_manifest_metadata(manifest_path, registered_partition, spec)
+        except VerificationError as error:
+            raise PreprocessError(f"incompatible registered partition {registered_partition}: {error}") from error
+    exclusions_path = output_root / "temporal_exclusions.json"
+    evidence = root.get("temporal_exclusions")
+    if (
+        not exclusions_path.is_file()
+        or not isinstance(evidence, dict)
+        or exclusions_path.stat().st_size != evidence.get("size_bytes")
+        or sha256_file(exclusions_path) != evidence.get("sha256")
+    ):
+        raise PreprocessError("existing temporal exclusion evidence is inconsistent")
+    return root
+
+
+def _update_root_manifest(
+    output_root: Path,
+    spec: DatasetSpec,
+    partition: str,
+    partition_manifest_sha256: str,
+    previous_root: Mapping[str, Any] | None,
+) -> None:
     exclusions_path = output_root / "temporal_exclusions.json"
     if not exclusions_path.is_file():
         raise PreprocessError("temporal exclusion evidence is missing during root-manifest update")
+    prepared = dict(previous_root.get("prepared", {})) if previous_root is not None else {}
+    if partition in prepared:
+        raise PreprocessError(f"refusing to replace registered partition: {partition}")
+    prepared[partition] = {"manifest_sha256": partition_manifest_sha256, "status": "prepared"}
     root = {
         "dataset": {"name": spec.name, "sha256": spec.sha256},
         "encoding_version": spec.encoding_version,
         "prepared": prepared,
-        "deferred": [partition for partition in PARTITIONS if partition not in prepared],
+        "deferred": [candidate for candidate in PARTITIONS if candidate not in prepared],
         "temporal_exclusions": _file_evidence(exclusions_path),
         "partition_manifest_authority": "each complete partition manifest is authoritative; this root index is verified separately",
     }
@@ -860,6 +1019,7 @@ def prepare_partition(
     spec: DatasetSpec = PRODUCTION_SPEC,
     chunk_size: int = DEFAULT_CHUNK_SIZE,
     production_output_safety: bool = False,
+    before_publication_hook: Callable[[], None] | None = None,
 ) -> dict[str, Any]:
     if partition not in PARTITIONS:
         raise PreprocessError(f"unsupported partition: {partition}")
@@ -868,8 +1028,10 @@ def prepare_partition(
     dataset = dataset.resolve()
     output_root = output_root.resolve()
     validate_output_destination(dataset, output_root, production=production_output_safety)
-    digest = verify_dataset_identity(dataset, spec)
+    initial_source_identity = capture_source_identity(dataset, spec)
+    digest = initial_source_identity.sha256
     output_root.mkdir(parents=True, exist_ok=True)
+    previous_root = _load_compatible_root_state(output_root, spec, partition)
     final_directory = output_root / partition
     if final_directory.exists():
         raise PreprocessError(f"completed or user-owned destination already exists: {final_directory}")
@@ -962,18 +1124,38 @@ def prepare_partition(
             raise IdentityError("unique temporal exclusion inventory mismatch")
         _sort_staged_arrays(staging, capacity, chunk_size)
         elapsed = time.perf_counter() - started
-        manifest = _partition_manifest(staging, dataset, partition, spec, counters, elapsed, chunk_size)
+        manifest = _partition_manifest(
+            staging, dataset, partition, spec, counters, elapsed, chunk_size,
+            initial_source_identity,
+        )
         _atomic_write_json(staging / "manifest.json", manifest)
-        _verify_partition_directory(staging, partition, require_root=False)
-        os.replace(staging, final_directory)
-        published = True
+        _verify_partition_directory(staging, partition, spec)
         exclusions_document = {
             "dataset_sha256": spec.sha256, "t70": spec.t70, "t85": spec.t85,
             "count": len(exclusions), "records": exclusions,
         }
-        _atomic_write_json(output_root / "temporal_exclusions.json", exclusions_document)
-        _update_root_manifest(output_root, spec)
-        return verify_prepared_partition(output_root, partition)
+        exclusions_path = output_root / "temporal_exclusions.json"
+        if previous_root is not None:
+            try:
+                existing_exclusions = json.loads(exclusions_path.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as error:
+                raise PreprocessError("existing temporal exclusion evidence is malformed") from error
+            if existing_exclusions != exclusions_document:
+                raise PreprocessError("new temporal exclusion evidence disagrees with the registered evidence")
+        if before_publication_hook is not None:
+            before_publication_hook()
+        final_source_identity = capture_source_identity(dataset, spec)
+        if final_source_identity != initial_source_identity:
+            raise IdentityError("dataset size, SHA-256, or modification timestamp changed before publication")
+        os.replace(staging, final_directory)
+        published = True
+        if previous_root is None:
+            _atomic_write_json(exclusions_path, exclusions_document)
+        partition_manifest_sha256 = sha256_file(final_directory / "manifest.json")
+        _update_root_manifest(
+            output_root, spec, partition, partition_manifest_sha256, previous_root,
+        )
+        return verify_prepared_partition(output_root, partition, spec=spec)
     finally:
         lock_handle.close()
         for array in open_arrays:
@@ -1005,27 +1187,18 @@ def _normalize_descr(value: Any) -> Any:
     return value
 
 
-def _verify_partition_directory(directory: Path, partition: str, *, require_root: bool) -> dict[str, Any]:
+def _verify_partition_directory(
+    directory: Path, partition: str, spec: DatasetSpec
+) -> dict[str, Any]:
     manifest_path = directory / "manifest.json"
-    if not manifest_path.is_file():
-        raise VerificationError(f"missing partition manifest: {manifest_path}")
-    try:
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as error:
-        raise VerificationError("malformed partition manifest") from error
-    canonical = manifest.get("canonical")
-    if not isinstance(canonical, dict) or canonical.get("completion_status") != "complete":
-        raise VerificationError("partition manifest is not complete")
-    if manifest.get("canonical_sha256") != sha256_canonical(canonical):
-        raise VerificationError("canonical manifest fingerprint mismatch")
-    if canonical.get("partition") != partition:
-        raise VerificationError("partition manifest names the wrong partition")
-    expected_files = {"features.npy", "metadata.npy", "supervision.npy", "quality.npy", "l7_codes.bin"}
-    if set(canonical.get("files", {})) != expected_files:
-        raise VerificationError("partition manifest file inventory mismatch")
-    for name, evidence in canonical.get("files", {}).items():
+    _, canonical = _read_partition_manifest_metadata(manifest_path, partition, spec)
+    for name, evidence in canonical["files"].items():
         path = directory / name
-        if not path.is_file() or path.stat().st_size != evidence.get("size_bytes") or sha256_file(path) != evidence.get("sha256"):
+        if (
+            not path.is_file()
+            or path.stat().st_size != evidence.get("size_bytes")
+            or sha256_file(path) != evidence.get("sha256")
+        ):
             raise VerificationError(f"file fingerprint mismatch: {name}")
     try:
         features = np.load(directory / "features.npy", mmap_mode="r", allow_pickle=False)
@@ -1034,35 +1207,134 @@ def _verify_partition_directory(directory: Path, partition: str, *, require_root
         quality = np.load(directory / "quality.npy", mmap_mode="r", allow_pickle=False)
     except Exception as error:
         raise VerificationError("unable to load fixed arrays") from error
-    count = canonical["counts"]["observed_partition_records"]
-    if features.shape != (count, 38) or features.dtype != np.dtype("<f4") or not features.flags.c_contiguous:
-        raise VerificationError("features layout mismatch")
-    if metadata.shape != (count,) or metadata.dtype != METADATA_DTYPE:
-        raise VerificationError("metadata layout mismatch")
-    if supervision.shape != (count,) or supervision.dtype != SUPERVISION_DTYPE:
-        raise VerificationError("supervision layout mismatch")
-    if quality.shape != (count,) or quality.dtype != QUALITY_DTYPE:
-        raise VerificationError("quality layout mismatch")
-    if count and not np.isfinite(features).all():
-        raise VerificationError("nonfinite feature value")
-    if count > 1:
-        order = np.lexsort((metadata["record_number"], metadata["start_ms"]))
-        if not np.array_equal(order, np.arange(count)):
-            raise VerificationError("metadata is not sorted by (start_ms, record_number)")
-    l7_size = (directory / "l7_codes.bin").stat().st_size
-    offsets = metadata["l7_offset"]
-    lengths = metadata["l7_length"].astype("<u8")
-    if np.any(offsets > l7_size) or np.any(lengths > np.uint64(l7_size) - offsets):
-        raise VerificationError("L7 offset/length exceeds byte store")
-    valid_l7 = metadata["l7_status"] == int(Status.VALID)
-    if np.any(valid_l7 & (metadata["l7_length"] == 0)):
-        raise VerificationError("valid L7 identity has zero length")
-    if np.any((~valid_l7) & (metadata["l7_length"] != 0)):
-        raise VerificationError("unavailable L7 identity has stored bytes")
-    for array in (features, metadata, supervision, quality):
-        mapping = getattr(array, "_mmap", None)
-        if mapping is not None:
-            mapping.close()
+    count = spec.strict_counts[partition]
+    try:
+        if features.shape != (count, 38) or features.dtype != np.dtype("<f4") or not features.flags.c_contiguous:
+            raise VerificationError("features layout mismatch")
+        if metadata.shape != (count,) or metadata.dtype != METADATA_DTYPE:
+            raise VerificationError("metadata layout mismatch")
+        if supervision.shape != (count,) or supervision.dtype != SUPERVISION_DTYPE:
+            raise VerificationError("supervision layout mismatch")
+        if quality.shape != (count,) or quality.dtype != QUALITY_DTYPE:
+            raise VerificationError("quality layout mismatch")
+        storage = canonical.get("storage", {})
+        if (
+            storage.get("features") != {"shape": [count, 38], "dtype": "<f4", "c_contiguous": True}
+            or storage.get("metadata", {}).get("itemsize") != METADATA_DTYPE.itemsize
+            or storage.get("metadata", {}).get("dtype") != _normalize_descr(METADATA_DTYPE.descr)
+            or storage.get("supervision", {}).get("itemsize") != SUPERVISION_DTYPE.itemsize
+            or storage.get("supervision", {}).get("dtype") != _normalize_descr(SUPERVISION_DTYPE.descr)
+            or storage.get("quality", {}).get("itemsize") != QUALITY_DTYPE.itemsize
+            or storage.get("quality", {}).get("dtype") != _normalize_descr(QUALITY_DTYPE.descr)
+        ):
+            raise VerificationError("manifest storage schema mismatch")
+
+        seen_ids = np.zeros(spec.logical_records + 1, dtype=np.bool_)
+        actual_categories = np.zeros(len(SUPERVISION_CODES), dtype=np.uint64)
+        previous_start: int | None = None
+        previous_record: int | None = None
+        l7_size = (directory / "l7_codes.bin").stat().st_size
+        status_maximum = max(int(status) for status in Status)
+        for begin in range(0, count, VERIFICATION_CHUNK_SIZE):
+            end = min(begin + VERIFICATION_CHUNK_SIZE, count)
+            feature_chunk = features[begin:end]
+            metadata_chunk = metadata[begin:end]
+            supervision_chunk = supervision[begin:end]
+            quality_chunk = quality[begin:end]
+
+            if not np.isfinite(feature_chunk).all() or np.any(feature_chunk < 0):
+                raise VerificationError("F0 values must be finite and nonnegative")
+            flag_values = feature_chunk[:, 4:20]
+            if np.any((flag_values != 0) & (flag_values != 1)):
+                raise VerificationError("directional TCP indicators must be binary")
+
+            record_ids = metadata_chunk["record_number"]
+            if np.any(record_ids == 0) or np.any(record_ids > spec.logical_records):
+                raise VerificationError("record ID outside the source-record domain")
+            integer_ids = record_ids.astype(np.int64, copy=False)
+            if np.unique(integer_ids).size != integer_ids.size or np.any(seen_ids[integer_ids]):
+                raise VerificationError("duplicate record ID in prepared partition")
+            seen_ids[integer_ids] = True
+
+            starts = metadata_chunk["start_ms"]
+            ends = metadata_chunk["end_ms"]
+            if np.any(ends < starts):
+                raise VerificationError("stored timestamp order is invalid")
+            if partition == "train":
+                temporal_valid = ends < spec.t70
+            elif partition == "validation":
+                temporal_valid = (starts >= spec.t70) & (ends < spec.t85)
+            else:
+                temporal_valid = starts >= spec.t85
+            if not np.all(temporal_valid):
+                raise VerificationError("stored record violates exact partition membership")
+            if len(starts):
+                if previous_start is not None and (
+                    int(starts[0]) < previous_start
+                    or (int(starts[0]) == previous_start and int(record_ids[0]) <= previous_record)
+                ):
+                    raise VerificationError("metadata ordering violates (start_ms, record_number)")
+                if len(starts) > 1:
+                    bad_order = (starts[1:] < starts[:-1]) | (
+                        (starts[1:] == starts[:-1]) & (record_ids[1:] <= record_ids[:-1])
+                    )
+                    if np.any(bad_order):
+                        raise VerificationError("metadata ordering violates (start_ms, record_number)")
+                previous_start, previous_record = int(starts[-1]), int(record_ids[-1])
+
+            labels = supervision_chunk["label"]
+            attack_codes = supervision_chunk["attack_code"]
+            if np.any(labels > 1) or np.any(attack_codes >= len(SUPERVISION_CODES)):
+                raise VerificationError("supervision value outside the approved domain")
+            if np.any((attack_codes == 0) != (labels == 0)):
+                raise VerificationError("binary label and attack category are inconsistent")
+            actual_categories += np.bincount(attack_codes, minlength=len(SUPERVISION_CODES)).astype(np.uint64)
+
+            port_and_l7_statuses = np.column_stack((
+                metadata_chunk["src_port_status"], metadata_chunk["dst_port_status"],
+                metadata_chunk["l7_status"],
+            ))
+            core_statuses = quality_chunk["core_status"]
+            if np.any(port_and_l7_statuses > status_maximum) or np.any(core_statuses > status_maximum):
+                raise VerificationError("stored validity status outside the approved domain")
+            protocols = metadata_chunk["protocol"]
+            tcp_rows = protocols == 6
+            non_tcp_rows = ~tcp_rows
+            if np.any(core_statuses[tcp_rows] != int(Status.VALID)):
+                raise VerificationError("TCP record has an invalid applicable core status")
+            if np.any(core_statuses[non_tcp_rows][:, NON_TCP_APPLICABLE_CORE_INDICES] != int(Status.VALID)):
+                raise VerificationError("non-TCP record has an invalid applicable core status")
+            tcp_udp_rows = (protocols == 6) | (protocols == 17)
+            if np.any(metadata_chunk["src_port_status"][tcp_udp_rows] != int(Status.VALID)) or np.any(
+                metadata_chunk["dst_port_status"][tcp_udp_rows] != int(Status.VALID)
+            ):
+                raise VerificationError("TCP/UDP record has an invalid mandatory port status")
+            if np.any(feature_chunk[non_tcp_rows][:, TCP_ENCODED_INDICES] != 0):
+                raise VerificationError("non-TCP record has a non-neutral TCP-specific F0 value")
+
+            offsets = metadata_chunk["l7_offset"]
+            lengths = metadata_chunk["l7_length"].astype("<u8")
+            if np.any(offsets > l7_size) or np.any(lengths > np.uint64(l7_size) - offsets):
+                raise VerificationError("L7 offset/length exceeds byte store")
+            valid_l7 = metadata_chunk["l7_status"] == int(Status.VALID)
+            if np.any(valid_l7 & (metadata_chunk["l7_length"] == 0)):
+                raise VerificationError("valid L7 identity has zero length")
+            if np.any((~valid_l7) & ((metadata_chunk["l7_length"] != 0) | (metadata_chunk["l7_offset"] != 0))):
+                raise VerificationError("unavailable L7 identity has usable storage coordinates")
+            if np.any(quality_chunk["semantic_flags"] & np.uint32(0xFFFF0000)):
+                raise VerificationError("reserved semantic flag bit is set")
+
+        expected_categories = np.asarray(
+            [spec.category_counts[partition][category] for category in SUPERVISION_CODES],
+            dtype=np.uint64,
+        )
+        if not np.array_equal(actual_categories, expected_categories):
+            raise VerificationError("actual supervision category counts do not match the specification")
+    finally:
+        for array in (features, metadata, supervision, quality):
+            mapping = getattr(array, "_mmap", None)
+            if mapping is not None:
+                mapping.close()
     return {
         "partition": partition,
         "records": count,
@@ -1072,7 +1344,9 @@ def _verify_partition_directory(directory: Path, partition: str, *, require_root
     }
 
 
-def verify_prepared_partition(output_root: Path, partition: str) -> dict[str, Any]:
+def verify_prepared_partition(
+    output_root: Path, partition: str, *, spec: DatasetSpec = PRODUCTION_SPEC
+) -> dict[str, Any]:
     if partition not in PARTITIONS:
         raise VerificationError(f"unsupported partition: {partition}")
     output_root = output_root.resolve()
@@ -1082,14 +1356,15 @@ def verify_prepared_partition(output_root: Path, partition: str) -> dict[str, An
         if staging:
             raise VerificationError(f"incomplete staging directory exists for {partition}")
         raise VerificationError(f"prepared partition does not exist: {final_directory}")
-    result = _verify_partition_directory(final_directory, partition, require_root=True)
+    result = _verify_partition_directory(final_directory, partition, spec)
     root_path = output_root / "manifest.json"
     if not root_path.is_file():
         raise VerificationError("root manifest missing; partition may have published before root-index update")
     try:
-        root = json.loads(root_path.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as error:
-        raise VerificationError("malformed root manifest") from error
+        root = _load_compatible_root_state(output_root, spec, None)
+    except PreprocessError as error:
+        raise VerificationError(str(error)) from error
+    assert root is not None
     entry = root.get("prepared", {}).get(partition)
     actual_manifest_sha = sha256_file(final_directory / "manifest.json")
     if not isinstance(entry, dict) or entry.get("manifest_sha256") != actual_manifest_sha:
@@ -1134,7 +1409,9 @@ def main(argv: Sequence[str] | None = None) -> int:
                 spec=PRODUCTION_SPEC, production_output_safety=True,
             )
         else:
-            result = verify_prepared_partition(arguments.output, arguments.partition)
+            result = verify_prepared_partition(
+                arguments.output, arguments.partition, spec=PRODUCTION_SPEC
+            )
     except PreprocessError as error:
         print(f"ERROR: {error}", file=sys.stderr)
         return 2

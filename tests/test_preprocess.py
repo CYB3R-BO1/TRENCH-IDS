@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 import numpy as np
@@ -112,8 +113,9 @@ def synthetic_spec(path, rows, t70=1000, t85=2000):
     )
 
 
-def prepare_one(testcase, rows, *, chunk_size=2, partition="train"):
-    root = Path(testcase.tempdir.name)
+def prepare_one(testcase, rows, *, chunk_size=2, partition="train", name=""):
+    root = Path(testcase.tempdir.name) / name
+    root.mkdir(parents=True, exist_ok=True)
     dataset = root / "input.csv"
     output = root / "output"
     write_csv(dataset, rows)
@@ -132,6 +134,45 @@ def semantic_flags_for(**changes):
         require_supervision=True,
     )
     return int(result["quality"]["semantic_flags"]), result
+
+
+def rewrite_partition_and_root_hashes(output, partition="train"):
+    partition_directory = output / partition
+    manifest_path = partition_directory / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    for filename in manifest["canonical"]["files"]:
+        manifest["canonical"]["files"][filename] = pp._file_evidence(partition_directory / filename)
+    manifest["canonical_sha256"] = pp.sha256_canonical(manifest["canonical"])
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    root_path = output / "manifest.json"
+    root = json.loads(root_path.read_text(encoding="utf-8"))
+    root["prepared"][partition]["manifest_sha256"] = pp.sha256_file(manifest_path)
+    root_path.write_text(json.dumps(root, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
+def mutate_npy(output, filename, mutation, partition="train"):
+    path = output / partition / filename
+    array = np.load(path, mmap_mode="r+", allow_pickle=False)
+    try:
+        mutation(array)
+        array.flush()
+    finally:
+        mapping = getattr(array, "_mmap", None)
+        if mapping is not None:
+            mapping.close()
+    rewrite_partition_and_root_hashes(output, partition)
+
+
+def mutate_partition_manifest(output, mutation, partition="train"):
+    manifest_path = output / partition / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    mutation(manifest["canonical"])
+    manifest["canonical_sha256"] = pp.sha256_canonical(manifest["canonical"])
+    manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    root_path = output / "manifest.json"
+    root = json.loads(root_path.read_text(encoding="utf-8"))
+    root["prepared"][partition]["manifest_sha256"] = pp.sha256_file(manifest_path)
+    root_path.write_text(json.dumps(root, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 class PreprocessTests(unittest.TestCase):
@@ -290,6 +331,11 @@ class PreprocessTests(unittest.TestCase):
             self.assertEqual(pp.validate_supervision(str(label), category), (True, label, code))
         self.assertEqual(pp.validate_supervision("1", "Benign")[0], False)
         self.assertEqual(pp.validate_supervision("0", "Exploits")[0], False)
+        for noncanonical in ("1.0", "1e0", "+1", " 1"):
+            with self.subTest(label=noncanonical):
+                self.assertEqual(pp.validate_supervision(noncanonical, "Exploits")[0], False)
+        self.assertEqual(pp.parse_integral("3.0"), (pp.Status.VALID, 3))
+        self.assertEqual(pp.parse_integral("3e0"), (pp.Status.VALID, 3))
 
     def test_21_label_free_content_preparation(self):
         class GuardedRow(list):
@@ -396,15 +442,31 @@ class PreprocessTests(unittest.TestCase):
         self.assertEqual(metadata["record_number"].tolist(), [2, 1, 3])
 
     def test_33_row_alignment_after_sorting(self):
-        rows = [row_with(FLOW_START_MILLISECONDS=200, FLOW_END_MILLISECONDS=210, IN_BYTES=10, Attack="Analysis", Label=1),
-                row_with(FLOW_START_MILLISECONDS=100, FLOW_END_MILLISECONDS=110, IN_BYTES=20, Attack="Exploits", Label=1)]
+        rows = [
+            row_with(FLOW_START_MILLISECONDS=200, FLOW_END_MILLISECONDS=211,
+                     IN_BYTES=10, L7_PROTO="7.50", Attack="Analysis", Label=1),
+            row_with(FLOW_START_MILLISECONDS=100, FLOW_END_MILLISECONDS=120,
+                     IN_BYTES=20, L7_PROTO="9.25", Attack="Exploits", Label=1),
+        ]
         _, output, _, _ = prepare_one(self, rows)
         metadata = np.load(output / "train" / "metadata.npy", allow_pickle=False)
         features = np.load(output / "train" / "features.npy", allow_pickle=False)
         supervision = np.load(output / "train" / "supervision.npy", allow_pickle=False)
+        quality = np.load(output / "train" / "quality.npy", allow_pickle=False)
+        l7_blob = (output / "train" / "l7_codes.bin").read_bytes()
         self.assertEqual(metadata["record_number"].tolist(), [2, 1])
         self.assertEqual(features[:, 0].tolist(), [np.float32(math.log1p(20)), np.float32(math.log1p(10))])
         self.assertEqual(supervision["attack_code"].tolist(), [4, 1])
+        expected_flags = [
+            1 << pp.SEMANTIC_FLAGS["UNEXPECTED_DURATION_DISCREPANCY"],
+            1 << pp.SEMANTIC_FLAGS["ACCEPTED_DURATION_MINUS_ONE_MS"],
+        ]
+        self.assertEqual(quality["semantic_flags"].tolist(), expected_flags)
+        decoded_l7 = [
+            l7_blob[int(record["l7_offset"]):int(record["l7_offset"] + record["l7_length"])].decode("utf-8")
+            for record in metadata
+        ]
+        self.assertEqual(decoded_l7, ["9.25", "7.50"])
 
     def test_34_chunk_size_invariance(self):
         root = Path(self.tempdir.name)
@@ -428,18 +490,18 @@ class PreprocessTests(unittest.TestCase):
         self.assertFalse(array.flags.writeable)
 
     def test_36_manifest_checksums_and_corruption_detection(self):
-        _, output, _, _ = prepare_one(self, [row_with()])
-        self.assertTrue(pp.verify_prepared_partition(output, "train")["verified"])
+        _, output, spec, _ = prepare_one(self, [row_with()])
+        self.assertTrue(pp.verify_prepared_partition(output, "train", spec=spec)["verified"])
         with (output / "train" / "features.npy").open("ab") as handle:
             handle.write(b"corrupt")
         with self.assertRaises(pp.VerificationError):
-            pp.verify_prepared_partition(output, "train")
+            pp.verify_prepared_partition(output, "train", spec=spec)
 
     def test_37_truncated_or_malformed_output_detection(self):
-        _, output, _, _ = prepare_one(self, [row_with()])
+        _, output, spec, _ = prepare_one(self, [row_with()])
         (output / "train" / "metadata.npy").write_bytes(b"truncated")
         with self.assertRaises(pp.VerificationError):
-            pp.verify_prepared_partition(output, "train")
+            pp.verify_prepared_partition(output, "train", spec=spec)
 
     def test_38_invalid_requested_input_blocks_publication(self):
         root = Path(self.tempdir.name)
@@ -466,12 +528,12 @@ class PreprocessTests(unittest.TestCase):
             pp.verify_prepared_partition(output, "train")
 
     def test_41_root_partition_manifest_inconsistency(self):
-        _, output, _, _ = prepare_one(self, [row_with()])
+        _, output, spec, _ = prepare_one(self, [row_with()])
         root = json.loads((output / "manifest.json").read_text())
         root["prepared"]["train"]["manifest_sha256"] = "0" * 64
         (output / "manifest.json").write_text(json.dumps(root), encoding="utf-8")
-        with self.assertRaisesRegex(pp.VerificationError, "root/partition"):
-            pp.verify_prepared_partition(output, "train")
+        with self.assertRaisesRegex(pp.VerificationError, "stale root"):
+            pp.verify_prepared_partition(output, "train", spec=spec)
 
     def test_42_no_unauthorized_partition_feature_parsing(self):
         rows = [
@@ -480,12 +542,27 @@ class PreprocessTests(unittest.TestCase):
             row_with(FLOW_START_MILLISECONDS=2100, FLOW_END_MILLISECONDS=2110, IN_BYTES="malformed"),
             row_with(FLOW_START_MILLISECONDS=990, FLOW_END_MILLISECONDS=1010, IN_BYTES="malformed"),
         ]
-        _, output, _, result = prepare_one(self, rows)
+        with mock.patch.object(pp, "prepare_content", wraps=pp.prepare_content) as guarded_prepare:
+            _, output, _, result = prepare_one(self, rows)
         self.assertTrue(result["verified"])
         self.assertEqual(np.load(output / "train" / "features.npy", allow_pickle=False).shape, (1, 38))
+        self.assertEqual(
+            [call.kwargs["record_number"] for call in guarded_prepare.call_args_list],
+            [1],
+        )
 
     def test_43_cli_help_and_side_effect_free_import(self):
         root = Path(__file__).resolve().parents[1]
+        import_cwd = Path(self.tempdir.name) / "import-cwd"
+        import_cwd.mkdir()
+        environment = os.environ.copy()
+        environment["PYTHONPATH"] = str(root)
+        imported = subprocess.run(
+            [sys.executable, "-B", "-c", "import src.preprocess"],
+            cwd=import_cwd, env=environment, capture_output=True, text=True, check=False,
+        )
+        self.assertEqual(imported.returncode, 0, imported.stderr)
+        self.assertEqual(list(import_cwd.iterdir()), [])
         command = [sys.executable, "-B", str(root / "src" / "preprocess.py"), "--help"]
         completed = subprocess.run(command, cwd=root, capture_output=True, text=True, check=False)
         self.assertEqual(completed.returncode, 0)
@@ -497,6 +574,7 @@ class PreprocessTests(unittest.TestCase):
         first = pp.sha256_canonical(pp.specification_document())
         second = pp.sha256_canonical(pp.specification_document())
         self.assertEqual(first, second)
+        self.assertEqual(first, "13d7e0590957ce4b5586f5ad514d645c16172e4ee26cbe3f465092b2366260f4")
 
     def test_45_output_safety(self):
         dataset = Path(self.tempdir.name) / "raw.csv"
@@ -541,10 +619,10 @@ class PreprocessTests(unittest.TestCase):
         self.assertEqual(len(set(pp.RAW_SCHEMA)), 55)
 
     def test_49_published_partition_missing_root_index_detected(self):
-        _, output, _, _ = prepare_one(self, [row_with()])
+        _, output, spec, _ = prepare_one(self, [row_with()])
         (output / "manifest.json").unlink()
         with self.assertRaisesRegex(pp.VerificationError, "root manifest missing"):
-            pp.verify_prepared_partition(output, "train")
+            pp.verify_prepared_partition(output, "train", spec=spec)
 
     def test_50_incoming_retransmitted_bytes_exceed_total(self):
         flags, result = semantic_flags_for(RETRANSMITTED_IN_BYTES=101, RETRANSMITTED_IN_PKTS=1)
@@ -632,6 +710,179 @@ class PreprocessTests(unittest.TestCase):
         self.assertFalse(flags & (1 << pp.SEMANTIC_FLAGS["UNEXPECTED_MINIMUM_LENGTH_DISCREPANCY"]))
         self.assertEqual(set(pp.SEMANTIC_FLAGS), set(pp.SEMANTIC_FLAG_DEFINITIONS))
         self.assertEqual(set(pp.SEMANTIC_FLAGS.values()), set(range(16)))
+
+    def test_61_forward_iat_avg_max_warning_survives_invalid_excluded_minimum(self):
+        flags, result = semantic_flags_for(
+            SRC_TO_DST_IAT_MIN="invalid", SRC_TO_DST_IAT_AVG=11, SRC_TO_DST_IAT_MAX=10,
+        )
+        self.assertTrue(flags & (1 << pp.SEMANTIC_FLAGS["FORWARD_IAT_ORDERING_VIOLATION"]))
+        self.assertTrue(result["content_ready"])
+
+    def test_62_reverse_iat_avg_max_warning_survives_invalid_excluded_minimum(self):
+        flags, result = semantic_flags_for(
+            DST_TO_SRC_IAT_MIN="invalid", DST_TO_SRC_IAT_AVG=10, DST_TO_SRC_IAT_MAX=9,
+        )
+        self.assertTrue(flags & (1 << pp.SEMANTIC_FLAGS["REVERSE_IAT_ORDERING_VIOLATION"]))
+        self.assertTrue(result["content_ready"])
+
+    def test_63_verifier_rejects_coherently_rehashed_scientific_content_corruption(self):
+        def check_case(name, rows, filename, mutation, message):
+            with self.subTest(case=name):
+                _, output, spec, _ = prepare_one(self, rows, name=name)
+                mutate_npy(output, filename, mutation)
+                with self.assertRaisesRegex(pp.VerificationError, message):
+                    pp.verify_prepared_partition(output, "train", spec=spec)
+
+        check_case(
+            "invalid-record-id", [row_with()], "metadata.npy",
+            lambda array: array["record_number"].__setitem__(0, 0), "record ID",
+        )
+        check_case(
+            "duplicate-record-id", [row_with(), row_with()], "metadata.npy",
+            lambda array: array["record_number"].__setitem__(1, 1), "duplicate record ID",
+        )
+        check_case(
+            "wrong-temporal-membership", [row_with()], "metadata.npy",
+            lambda array: array["end_ms"].__setitem__(0, 1000), "partition membership",
+        )
+        check_case(
+            "negative-feature", [row_with()], "features.npy",
+            lambda array: array.__setitem__((0, 0), -1.0), "finite and nonnegative",
+        )
+        check_case(
+            "nonbinary-flag", [row_with()], "features.npy",
+            lambda array: array.__setitem__((0, 4), 0.5), "must be binary",
+        )
+        check_case(
+            "nonneutral-udp-tcp-dimension", [row_with(PROTOCOL=17)], "features.npy",
+            lambda array: array.__setitem__((0, 4), 1.0), "non-neutral TCP-specific",
+        )
+        check_case(
+            "inconsistent-supervision", [row_with()], "supervision.npy",
+            lambda array: array["attack_code"].__setitem__(0, 4), "inconsistent",
+        )
+
+        def change_to_consistent_exploit(array):
+            array["label"][0] = 1
+            array["attack_code"][0] = 4
+
+        check_case(
+            "incorrect-category-counts", [row_with()], "supervision.npy",
+            change_to_consistent_exploit, "category counts",
+        )
+        check_case(
+            "invalid-status-domain", [row_with()], "metadata.npy",
+            lambda array: array["l7_status"].__setitem__(0, 99), "status outside",
+        )
+        check_case(
+            "invalid-applicable-core", [row_with()], "quality.npy",
+            lambda array: array["core_status"].__setitem__((0, 0), int(pp.Status.MISSING)),
+            "invalid applicable core",
+        )
+        check_case(
+            "invalid-mandatory-port", [row_with()], "metadata.npy",
+            lambda array: array["src_port_status"].__setitem__(0, int(pp.Status.MISSING)),
+            "invalid mandatory port",
+        )
+        check_case(
+            "valid-l7-without-identity", [row_with(L7_PROTO="7.5")], "metadata.npy",
+            lambda array: array["l7_length"].__setitem__(0, 0), "valid L7 identity",
+        )
+        check_case(
+            "unavailable-l7-with-identity",
+            [row_with(L7_PROTO="", FLOW_START_MILLISECONDS=100),
+             row_with(L7_PROTO="7.5", FLOW_START_MILLISECONDS=200, FLOW_END_MILLISECONDS=210)],
+            "metadata.npy", lambda array: array["l7_length"].__setitem__(0, 1),
+            "unavailable L7 identity",
+        )
+        check_case(
+            "reserved-semantic-bit", [row_with()], "quality.npy",
+            lambda array: array["semantic_flags"].__setitem__(0, np.uint32(1 << 16)),
+            "reserved semantic flag",
+        )
+
+    def test_64_verifier_rejects_coherently_rehashed_manifest_specification_changes(self):
+        cases = {
+            "dataset-identity": lambda canonical: canonical["dataset"].__setitem__("sha256", "0" * 64),
+            "source-record-count": lambda canonical: canonical["dataset"].__setitem__("source_record_count", 2),
+            "encoding-version": lambda canonical: canonical["configuration"].__setitem__("encoding_version", "other"),
+            "specification-fingerprint": lambda canonical: canonical["configuration"].__setitem__("specification_fingerprint", "0" * 64),
+            "feature-order": lambda canonical: canonical["configuration"].__setitem__("encoded_feature_order", list(reversed(pp.ENCODED_FEATURE_ORDER))),
+            "partition-count": lambda canonical: canonical["counts"].__setitem__("expected_partition_records", 2),
+        }
+        for name, mutation in cases.items():
+            with self.subTest(case=name):
+                _, output, spec, _ = prepare_one(self, [row_with()], name=f"manifest-{name}")
+                mutate_partition_manifest(output, mutation)
+                with self.assertRaises(pp.VerificationError):
+                    pp.verify_prepared_partition(output, "train", spec=spec)
+
+    def test_65_root_index_preservation_and_rejection_of_unregistered_or_stale_state(self):
+        rows = [
+            row_with(FLOW_START_MILLISECONDS=100, FLOW_END_MILLISECONDS=110),
+            row_with(FLOW_START_MILLISECONDS=1100, FLOW_END_MILLISECONDS=1110),
+        ]
+
+        dataset, output, spec, _ = prepare_one(self, rows, name="valid-root")
+        with mock.patch.object(pp.np, "load", side_effect=AssertionError("array access is unauthorized")):
+            root_state = pp._load_compatible_root_state(output, spec, "validation")
+        self.assertEqual(set(root_state["prepared"]), {"train"})
+        pp.prepare_partition(dataset, "validation", output, spec=spec)
+        completed_root = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(set(completed_root["prepared"]), {"train", "validation"})
+
+        dataset, output, spec, _ = prepare_one(self, rows, name="stale-root")
+        stale = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+        stale["prepared"]["train"]["manifest_sha256"] = "0" * 64
+        (output / "manifest.json").write_text(json.dumps(stale), encoding="utf-8")
+        with self.assertRaisesRegex(pp.PreprocessError, "stale root"):
+            pp.prepare_partition(dataset, "validation", output, spec=spec)
+
+        dataset, output, spec, _ = prepare_one(self, rows, name="malformed-partition-manifest")
+        manifest_path = output / "train" / "manifest.json"
+        manifest_path.write_text("{", encoding="utf-8")
+        root = json.loads((output / "manifest.json").read_text(encoding="utf-8"))
+        root["prepared"]["train"]["manifest_sha256"] = pp.sha256_file(manifest_path)
+        (output / "manifest.json").write_text(json.dumps(root), encoding="utf-8")
+        with self.assertRaisesRegex(pp.PreprocessError, "incompatible registered partition"):
+            pp.prepare_partition(dataset, "validation", output, spec=spec)
+
+        dataset, output, spec, _ = prepare_one(self, rows, name="unregistered-partition")
+        (output / "manifest.json").unlink()
+        with self.assertRaisesRegex(pp.PreprocessError, "unregistered existing partition"):
+            pp.prepare_partition(dataset, "validation", output, spec=spec)
+
+        dataset, output, spec, _ = prepare_one(self, rows, name="unexpected-partition")
+        shutil.copytree(output / "train", output / "validation")
+        with self.assertRaisesRegex(pp.PreprocessError, "already registered or present"):
+            pp.prepare_partition(dataset, "validation", output, spec=spec)
+
+    def test_66_source_identity_change_before_publication_aborts(self):
+        root = Path(self.tempdir.name) / "source-mutation"
+        root.mkdir()
+        dataset = root / "input.csv"
+        output = root / "output"
+        rows = [row_with()]
+        write_csv(dataset, rows)
+        spec = synthetic_spec(dataset, rows)
+
+        def mutate_source():
+            with dataset.open("ab") as handle:
+                handle.write(b"\n")
+
+        with self.assertRaises(pp.IdentityError):
+            pp.prepare_partition(
+                dataset, "train", output, spec=spec,
+                before_publication_hook=mutate_source,
+            )
+        self.assertFalse((output / "train").exists())
+        self.assertFalse((output / "manifest.json").exists())
+        self.assertEqual(list(output.glob(".staging-*")), [])
+
+    def test_67_cli_verify_uses_production_specification(self):
+        with mock.patch.object(pp, "verify_prepared_partition", return_value={"verified": True}) as verifier:
+            self.assertEqual(pp.main(["verify", "--output", "somewhere", "--partition", "train"]), 0)
+        verifier.assert_called_once_with(Path("somewhere"), "train", spec=pp.PRODUCTION_SPEC)
 
 
 if __name__ == "__main__":
