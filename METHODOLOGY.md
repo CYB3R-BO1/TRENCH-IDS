@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.3 (researcher-approved)
-**Date:** 2026-11-30  
-**Status:** Phases 0, 1 and 2 are formally closed. Step 2.11, methodology v1.3, the executable UNSW F0-v1 contract and the verified training artifacts are researcher-approved as of 2026-11-30. Phase 3 planning is authorized; validation/test preprocessing and Phase 3 or later implementation remain unauthorized. Professor review is separate and pending.
+**Version:** 1.4 — Phase 3 closure candidate (final researcher approval pending)
+**Date:** 2026-12-02
+**Status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9, its 112-policy contract, corrected implementation and primary production artifacts are researcher-approved; Step 3.9 is closed. The Step 3.10 closure package is prepared for independent review, but Phase 3 is not formally closed or frozen. Phase 4 and validation/test preparation remain unauthorized. Professor review is separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -217,21 +217,53 @@ The complete train directory and exclusion evidence are immutable after research
 
 ## Phase 3 — Attack-class analysis and continual learning task construction
 
-**Objective:** Construct reproducible task populations and sequences.
+**Objective:** Define and verify reproducible, information-isolated task populations and deterministic transfer sequences before graph construction.
 
-1. Check eligibility by per-split attack support, temporal coverage, attack-present graph count, benign support and graph density. The archived threshold was 1,000 attack flows per split; review rather than silently change it.
-2. Review training-only screening evidence: standardized mean-profile cosine, Wasserstein, Jensen–Shannon, relation profiles and TCP flag bits. These describe statistical similarity, not learned transfer.
-3. Retain 10-second primary windows, 5-second sensitivity, and 30-second exploratory windows as initial candidates. Assign epoch-aligned, half-open physical windows using floor(start_timestamp / window_duration), with consistent units.
-4. Form a designated-attack task graph from every eligible attack-present window. Keep that class's attacks, exclude other attack classes (including unlabeled context), and allocate same-window benign traffic.
-5. Preserve deterministic unique benign ownership across the entire eligible class set, independently per dataset and resolution. Traverse windows in ascending order; among eligible classes sharing a window award all benign flows to the lowest exact fraction of already-awarded benign windows over attack-present windows in that split; tie-break by smaller denominator, larger attack count, then ascending raw label. Preserve attack-only and single-flow graphs. Benign-only and excluded-attack-only windows are not allocated in this controlled protocol.
-6. Verify physical-window split integrity, row membership, unique benign ownership, reversibility of task order and both labels across each evaluated task split. Do not confuse graph count with independent sample count.
-7. Define directional pairwise transfers and full task orders. Use the archived [task specification](archive/step-1/TRENCH_TASK_SEQUENCE_DESIGN.md) and [protocol](archive/step-1/step1_protocol.json) as references. Repeated-benign allocation is a sensitivity condition, not the primary protocol.
+### Eligibility and training-isolated evidence
 
-Initial eligible UNSW categories: DoS, Exploits, Fuzzers, Generic, Reconnaissance. Archived contrasts: DoS → Fuzzers (high numerical similarity), Generic → Exploits (lower similarity), Exploits → Fuzzers (host/port contrast), including reverse directions. Additional pairs help validate estimators; the selected contrasts alone do not support general prediction claims. Use archived ToN contrasts and full orders when feasible. The archived seeds and orders are starting specifications, not an obligation to run an infeasible matrix.
+The strict UNSW training partition contains 1,655,479 records: 1,590,327 benign and 65,152 malicious. All nine malicious categories remain preserved. DoS, Exploits, Fuzzers, Generic and Reconnaissance supply 59,763 malicious records and remain the five provisional primary candidates under the archived requirement of at least 1,000 malicious flows in every split. Their primary training populations are verified; overall eligibility remains provisional until held-out and graph support are established.
 
-Controlled task graphs are label-conditioned research populations, not deployment graphs. Complement them with natural, unfiltered traffic graphs for final evaluation.
+Researcher-only strict-training similarity review uses standardized numerical F0 mean profiles, exact empirical Wasserstein distances, exact categorical identities, seven relation-associated summaries and directional TCP-flag prevalence. Numerical cosine is 0.9665 for DoS–Fuzzers (highest of ten primary pairs), 0.0989 for Generic–Exploits (lowest) and 0.8543 for Exploits–Fuzzers. These findings retain the three contrasts and both directions; they neither establish learned transfer nor authorize adaptive relation weights. Historical researcher exposure remains qualified by A17, historical/current metric definitions differ, and host rank-share concentration is not graph topology.
 
-**Output/gate:** Deterministic inventory of dataset, split, raw attack class, physical window, flow IDs, benign ownership and task sequences; reconcile with [archived feasibility evidence](archive/step-1/evidence/task_feasibility_10s.csv) or document differences.
+### Physical windows and controlled membership
+
+Apply strict completed-flow partition eligibility before assigning an epoch-aligned half-open physical window:
+
+```text
+window_id = start_ms // window_ms
+window_start = window_id * window_ms
+window_end = window_start + window_ms
+```
+
+The primary width is 10,000 ms; 5,000 ms is a sensitivity and 30,000 ms is exploratory. Internal window crossings are retained. Empty temporal gaps are not materialized; sparse, attack-only and single-flow windows remain valid. Window IDs and timestamps are nonpredictive metadata.
+
+Each controlled task contains one designated attack category and allocated same-window benign traffic. Nondesignated malicious records are excluded before any future graph-local computation. Under the primary unique policy, let `N_c` be category `c`'s fixed attack-present-window count and `M_c` its awarded-window counter. Traverse physical windows chronologically and choose among present eligible categories by the ordered tuple:
+
+```text
+(exact M_c / N_c, smaller N_c, larger current designated-attack count, ascending raw label)
+```
+
+Award all benign records in the chosen window and increment its counter once. Make no award without benign traffic or an eligible attack. Ownership is recomputed independently for each dataset, partition and resolution. Repeated benign inclusion is a distinct sensitivity, never the primary policy. Both labels are required across each complete task split, not in every task window.
+
+The verified primary population contains 6,197 nonempty physical windows, 2,327 primary attack-present windows, 2,317 ownership awards, 59,763 designated malicious records and 615,643 uniquely allocated benign records. Its 675,406 controlled records form 8,889 task-window references: 2,317 mixed-label and 6,572 attack-only. The remaining 980,073 strict-training records have no primary controlled membership. Task windows are reference-based populations, not materialized graphs.
+
+### Immutable references, storage and publication
+
+Task identity is bound to the dataset, F0-v1 train manifest, partition, resolution, allocation policy and `task-v1` schema. The approved task-specification fingerprint is `78e6edcd85dd195a90978e3ebba170109258f4804e0f4a45d78de160614da361`; the primary configuration canonical fingerprint is `e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4`.
+
+The 18-file configuration stores a packed 53-byte physical-window inventory, five category-specific packed 12-byte member-reference arrays, five packed 24-byte window-offset arrays, canonical child manifests, a deterministic sequence catalog and a canonical configuration manifest. Members retain processed row positions and stable record numbers; F0 is never duplicated. Arrays are little-endian, non-object NumPy data with pickle disabled. File inventories and canonical identities are independently reconstructible.
+
+Preparation is explicit, single-configuration, non-overwriting and fail-closed. It validates the original processed root, forbids redirected paths, verifies staging before publication, rechecks source identity and destination safety, then atomically publishes. The standalone verifier reconstructs scientific membership and production acceptance rather than trusting hashes alone. Hashes establish consistency, not authentication; logical API isolation is not an OS sandbox.
+
+### Sequences, access and deferred sensitivities
+
+Preserve P01–P06: DoS↔Fuzzers, Generic↔Exploits and Exploits↔Fuzzers. Training seeds are 11, 23, 37, 53 and 71; full-order seeds are 101, 227, 307, 401 and 503. Orders use SHA-256 of UTF-8 `seed:raw_label` with a lexical tie-break. The engineering pilot is Exploits→Fuzzers, seed 11. The provisional budget is 2,297 updates with checkpoints 0, 23, 230, 575, 1,149 and 2,297. Sequence generation does not authorize training.
+
+Researcher orchestration performs global verification. A learner receives only a task-scoped membership view after trusted verification and never receives unrestricted upstream arrays, future-task membership, global ownership, all-class researcher statistics or supervision beyond the introduced task. Production reader integration remains a Phase 4 obligation.
+
+The 5-second unique, 30-second unique and 10-second repeated-benign configurations are acceptance expectations only and remain unmaterialized. Their construction requires separate authorization and independent verification. Validation/test tasks, ToN-IoT rebuilding, graphs and models remain deferred.
+
+**Output/gate:** Reviewed constructor and tests; immutable primary task references; verified production membership and sequences; publication-reviewed Phase 3 evidence. Step 3.10 is a closure candidate pending final researcher approval. Phase 4 remains unauthorized.
 
 ## Phase 4 — Heterogeneous graph construction
 
@@ -441,10 +473,10 @@ References motivate the design; they do not establish the novelty or expected pe
 
 ## 7. Decision register
 
-**Stable research direction:** domain-incremental binary flow detection, UNSW primary/ToN secondary, graph-based relation transfer, matched comparisons, AP, fine-tuning/EWC/replay comparators, leakage-controlled evaluation; A01–A18; exact UNSW identity/IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; fail-closed deterministic storage/publication; frozen verified training artifacts.
+**Frozen/approved:** domain-incremental binary flow detection; UNSW primary/ToN secondary; graph-based relation transfer with matched comparisons; AP; fine-tuning/EWC/replay comparators; leakage-controlled evaluation; A01–A18; exact UNSW identity and stable IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; the 112-policy primary task specification; reviewed task implementation; 10-second unique-benign training membership; six directional contrasts; five order seeds; five training seeds; canonical manifests and primary sequence identities.
 
-**Provisional:** validation/test preparation, ToN-IoT rebuild policy, Phase 3 attack/task eligibility, benign allocation, graph node/edge schema, service representation, update budget, exact experimental scale and resource caps. Amendments require approval and renewed validation where applicable.
+**Provisional:** overall primary-category eligibility, held-out support, validation/test preparation, ToN-IoT rebuild policy, graph node/edge schema and applicability, service representation, the 2,297-update budget, exact experimental breadth and resource caps. Amendments require approval and renewed validation where applicable.
 
-**Experimental:** graph benefit, relation contribution, estimator validity, prototype design, warm-up, fusion, EWC vs replay, weighting direction, memory lifecycle and final adaptive mechanism.
+**Experimental:** actual graph benefit, learned transfer, relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism.
 
-Phases 0, 1 and 2 are formally closed. Step 2.11 and methodology v1.3 were researcher-approved on 2026-11-30. Professor review remains separate. Phase 3 planning is authorized; no Phase 3 or later implementation is authorized by this document.
+Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved, but methodology v1.4 and formal Phase 3 closure remain pending final review. No `phase3-frozen` tag exists. Professor review remains separate. Phase 4 is not authorized.

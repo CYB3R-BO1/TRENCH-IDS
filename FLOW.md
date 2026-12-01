@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0, 1 and 2 are formally closed. Step 2.11, methodology v1.3 and the verified F0-v1 training artifacts were researcher-approved on 2026-11-30. Phase 3 planning is authorized; implementation is not authorized.
+**Status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved and Step 3.9 is closed. Step 3.10 has prepared the closure package for independent review; formal Phase 3 closure, repository freeze and Phase 4 authorization remain pending.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -9,7 +9,7 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 00 | Research design and information-access protocol | Closed — researcher approved 2026-11-30 |
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
 | 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
-| 03 | Attack analysis and task construction | Planning authorized; implementation not authorized |
+| 03 | Attack analysis and task construction | Closure prepared; final researcher approval pending |
 | 04 | Heterogeneous graph construction | Not authorized |
 | 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
@@ -123,6 +123,97 @@ Phase 1 was formally closed on 2026-11-30 at commit `166fcf9cfa49976dcd1e7f9bb34
 - **Result:** Closure package prepared, verified and pushed at commit `30f605a67e8f8bf308abb55dcbd43e377861ef93`; policy-ID reconciliation at `9be4a52c287407708040c17ab0c70830e5ca361f` preserved measured results. The train directory and exclusion evidence are immutable Phase 2 artifacts. The current root manifest is a closure snapshot that may later be updated only by an explicitly authorized validation/test operation that leaves train artifacts unchanged.
 - **Status:** Researcher approved Step 2.11, the reconciled package and methodology v1.3 on 2026-11-30. Phase 2 is formally closed. The final status-only commit/push and annotated `phase2-frozen` tag were authorized. No later implementation is authorized.
 
-## Phase 3 handoff — planning only
+## Phase 3 operation record
 
-Phase 3 may consume only the verified training features and aligned metadata. It must separately establish final attack eligibility, window support, deterministic task membership, benign allocation, task ordering/manifests, stable references, validation authorization and learner-facing restrictions. It must not assume archived graph/task counts remain identical under strict completed-flow isolation or silently change historically motivated contrasts when new permitted evidence differs.
+Phase 3 used only the verified strict-training metadata and approved F0-v1 references. Its consolidated evidence is [phase3_results.json](evidence/phase-3/phase3_results.json); publication-reviewed temporary programs and results are in [verification_bundle.zip](evidence/phase-3/verification_bundle.zip).
+
+### Step 3.1 — Task-construction protocol review
+
+- **Purpose:** Freeze the controlled domain-incremental binary task definition and information boundaries.
+- **Approved outcome:** TC01–TC16 define one designated attack category plus allocated benign traffic, stable IDs, five provisional primary categories, retained sparse populations, matched membership and separated researcher/learner/evaluator access.
+- **Evidence:** Researcher-approved protocol and the policy register in the Phase 3 consolidated results.
+- **Limitations:** Training support did not finalize held-out or graph eligibility.
+
+### Step 3.2 — Attack-class support analysis
+
+- **Purpose:** Measure strict-training temporal and physical-window support without allocating benign traffic.
+- **Approved outcome:** DoS, Exploits, Fuzzers, Generic and Reconnaissance were retained provisionally under the archived 1,000-malicious-flows-per-split rule. Strict train has 1,655,479 records, including 59,763 primary and 5,389 nonprimary malicious flows.
+- **Evidence:** `results/step32_results.json` in the Phase 3 verification bundle.
+- **Limitations:** No new held-out scan was performed; final graph support remains unknown.
+
+### Step 3.3 — Physical-window specification
+
+- **Purpose:** Define exact start-time window semantics before task implementation.
+- **Approved outcome:** PW01–PW16 fix 10-second primary, 5-second sensitivity and 30-second exploratory epoch-aligned half-open windows; strict partitioning precedes windowing and internal flow crossings are retained.
+- **Evidence:** Policy register and Step 3.2 physical-window measurements.
+- **Limitations:** Secondary resolutions are expectations only and remain unmaterialized.
+
+### Step 3.4 — Training-isolated similarity review
+
+- **Purpose:** Recompute descriptive attack-class contrasts within strict train only.
+- **Approved outcome:** SR01–SR12 preserve numerical, categorical, relation-associated and TCP-flag evidence while retaining all three historical contrasts and both directions. Numerical cosine is 0.9665 for DoS–Fuzzers, 0.0989 for Generic–Exploits and 0.8543 for Exploits–Fuzzers.
+- **Evidence:** `scripts/step34_similarity_review.py` and `results/step34_results.json` in the verification bundle.
+- **Limitations:** Metrics differ from historical definitions; host rank shares are not topology and descriptive similarity is not learned transfer.
+
+### Step 3.5 — Benign allocation specification
+
+- **Purpose:** Define deterministic benign ownership without duplicated primary observations.
+- **Approved outcome:** BA01–BA18 use complete-set chronological allocation by exact awarded-window fraction, smaller denominator, larger current attack count and raw-label tie-break. Repeated benign is a separate sensitivity.
+- **Evidence:** Step 3.6 synthetic and real-data replay evidence.
+- **Limitations:** Both labels are required across a complete task, not every window; controlled populations remain label-conditioned.
+
+### Step 3.6 — Manual task-construction examples
+
+- **Purpose:** Verify the protocol with bounded synthetic and real strict-training fixtures.
+- **Approved outcome:** Synthetic priority, failure and repeated-benign cases passed; two allocation methods agreed. Ten actual windows cover 1,995 physical record IDs, 25 task-window memberships and 11 selection reasons. Window 142422727 preserves the exact `1/7` tie; record 2392 retains its internal crossing.
+- **Evidence:** Step 3.6 program/results in the verification bundle.
+- **Limitations:** Fixtures are reference examples, not a production membership dataset.
+
+### Step 3.7 — Sequences and transfer contrasts
+
+- **Purpose:** Freeze reproducible pairwise directions and full task orders.
+- **Approved outcome:** TS01–TS20 retain P01–P06, training seeds 11/23/37/53/71, order seeds 101/227/307/401/503, the Exploits→Fuzzers seed-11 pilot and a provisional 2,297-update schedule.
+- **Evidence:** The published `sequences.json` and Phase 3 consolidated results.
+- **Limitations:** Sequence generation does not authorize training; the budget remains subject to graph/model feasibility.
+
+### Step 3.8 — Task artifact design
+
+- **Purpose:** Specify immutable, reconstructible and learner-isolated task references.
+- **Approved outcome:** TD01–TD22 define packed NumPy references, physical/window inventories, canonical manifests, deterministic ordering, staged verification and atomic non-overwriting publication.
+- **Evidence:** Reviewed implementation and 77 task-construction tests.
+- **Limitations:** Logical API isolation is not an OS sandbox; task-scoped reader integration remains a Phase 4 obligation.
+
+### Step 3.9 — Implementation, execution and verification
+
+- **Purpose:** Implement the approved protocol, correct independent-review findings, prepare one authorized configuration and assess deferred sensitivities.
+- **Result:** Step 3.9 is formally closed. Exactly one configuration exists: strict train, 10 seconds, `unique-benign-v1`. It contains 675,406 controlled records across 8,889 task windows and passed built-in plus independent reconstruction.
+- **Evidence:** [src/task_construct.py](src/task_construct.py), [tests/test_task_construct.py](tests/test_task_construct.py), production manifests and Step 3.9b evidence.
+- **Limitations:** No held-out, 5-second, 30-second or repeated-benign task artifact exists; no graph or model was created.
+
+#### Step 3.9a — Implementation and IR01–IR09 review
+
+- The initial 58-test implementation was independently reviewed. IR01–IR09 strengthened semantic manifest validation, destination/root safety, fail-closed publication, independent acceptance reconciliation, transitive corruption testing, omission fixtures, task-reader isolation and supported production combinations.
+- The corrected 77-test task suite and unchanged 67-test preprocessing suite pass. Independent synthetic review additionally covered 48 full-pipeline configurations and 240 category-level comparisons.
+
+#### Step 3.9b — Primary production construction and verification
+
+- One 10-second unique-benign training configuration was prepared once and verified once. Configuration canonical fingerprint: `e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4`.
+- Production contains 6,197 physical windows, 59,763 malicious and 615,643 unique benign memberships, 2,317 mixed and 6,572 attack-only task windows. All conservation, identity, temporal, ordering and selected-fixture checks passed.
+- Preparation took 15.142 s with 278,315,008-byte observed peak working set; standalone verification took 12.955 s with 178,532,352 bytes. The configuration is 8,662,926 bytes across 18 files.
+- **Correction:** The written Step 3.9b narrative reported a 9,478,144-byte free-space decrease. The preserved before/after values establish 9,449,472 bytes, subsequently researcher-approved. Original evidence remains unchanged. An external fixture checker also initially treated a zero-benign attack window as having ownership candidates; only the external checker was corrected, without repeating production preparation or standalone verification.
+
+#### Step 3.9c — Sensitivity readiness
+
+- **Approved outcome:** SS01–SS08 preserve the primary configuration and defer 5-second unique, 30-second unique and 10-second repeated-benign production artifacts. Their counts are acceptance expectations, not measured artifacts. Repeated 5/30-second production remains unsupported by the current register.
+- **Limitations:** Each future configuration requires separate authorization and independent verification; outcome-driven selection is prohibited.
+
+### Step 3.10 — Phase review and closure preparation
+
+- **Purpose:** Consolidate all 112 policies, scientific results, implementation history, artifact identities and unresolved obligations.
+- **Result:** Methodology v1.4 candidate, documentation and publication-reviewed evidence package prepared with status `CLOSURE_PREPARED_REVIEW_PENDING` and verdict `PENDING_RESEARCHER_APPROVAL`.
+- **Evidence:** [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip).
+- **Status:** Independent review and explicit researcher acceptance remain required. No closure commit or `phase3-frozen` tag has been created.
+
+## Phase 4 handoff — not authorized
+
+After formal Phase 3 closure, a separately approved Phase 4 operation must specify exact heterogeneous node/edge schemas, seven semantic relation groups, port/protocol/service applicability, identity-free predictive representations, deterministic construction, task-scoped loading, synthetic graph fixtures, connectivity/size checks, oversized-graph behavior and resource measurements. Historical graph counts must not be assumed to survive the strict completed-flow and controlled-membership policies. No graph construction or model training is currently authorized.

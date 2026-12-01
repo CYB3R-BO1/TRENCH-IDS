@@ -2,63 +2,67 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phases 0, 1 and 2 are formally closed. The researcher approved Step 2.11, methodology v1.3 and the verified UNSW F0-v1 training artifacts on 2026-11-30. Phase 3 planning is authorized; implementation, validation/test preparation, graph construction and model training require separate approval. Professor approval remains separate.
+**Current status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved and Step 3.9 is closed. The Phase 3 closure package is prepared for independent review; final closure approval, repository freeze and any `phase3-frozen` tag remain pending. Phase 4 is not authorized. Professor approval remains separate.
 
-This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. EWC and replay remain comparisons rather than assumed winners.
+This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. No graph or model has yet been constructed or trained in the rebuilt pipeline.
 
 ## Repository navigation
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Authoritative researcher-approved methodology v1.3 and approved Phase 0–2 scientific contract |
+| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.4 Phase 3 closure candidate; final researcher approval pending |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
-| [AGENTS.md](AGENTS.md) | Human-guided execution and information-access rules |
+| [AGENTS.md](AGENTS.md) | Human-guided execution, artifact protection and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
-| [tests/test_preprocess.py](tests/test_preprocess.py) | Sixty-seven-test preprocessing regression suite |
-| [evidence/phase-1/](evidence/phase-1/) | Phase 1 inspection program, results and 55-column dictionary |
-| [evidence/phase-2/phase2_results.json](evidence/phase-2/phase2_results.json) | Consolidated Phase 2 policies, measurements, provenance and freeze record |
-| [evidence/phase-2/verification_bundle.zip](evidence/phase-2/verification_bundle.zip) | Publication-reviewed Step 2.3/2.4/2.5/2.7/2.10 programs and results |
+| [tests/test_preprocess.py](tests/test_preprocess.py) | 67 preprocessing regression tests |
+| [src/task_construct.py](src/task_construct.py) | Reviewed deterministic task-construction implementation |
+| [tests/test_task_construct.py](tests/test_task_construct.py) | 77 task-construction regression tests |
+| [evidence/phase-1/](evidence/phase-1/) | Phase 1 dataset-inspection evidence and feature dictionary |
+| [evidence/phase-2/](evidence/phase-2/) | Phase 2 policies, preprocessing evidence and verification bundle |
+| [phase3_results.json](evidence/phase-3/phase3_results.json) | Consolidated Phase 3 policies, measurements, identities and closure state |
+| [verification_bundle.zip](evidence/phase-3/verification_bundle.zip) | Publication-reviewed Step 3.2, 3.4, 3.6 and 3.9b evidence |
 | [archive/](archive/) | Preserved historical research and evidence |
-| `data/` | Local raw and processed datasets; intentionally gitignored |
+| `data/` | Local raw, processed and task artifacts; intentionally Git-ignored |
 
-The original Step 1 layout remains available at tag `step1-frozen`. Do not edit archived or frozen evidence to repair historical paths.
+The original Step 1 layout is preserved at tag `step1-frozen`; the approved Phase 2 state is preserved at `phase2-frozen`.
 
-## Verified UNSW data and F0-v1 output
+## Verified local data and task artifacts
 
-NF-UNSW-NB15-v3 was published by the University of Queensland ([DOI 10.48610/6e0eda1](https://doi.org/10.48610/6e0eda1)). The immutable local CSV contains 2,365,424 records and 55 columns, is 577,360,958 bytes, and has SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`.
+The University of Queensland NF-UNSW-NB15-v3 CSV ([DOI 10.48610/6e0eda1](https://doi.org/10.48610/6e0eda1)) contains 2,365,424 records and 55 columns. Its immutable local identity is 577,360,958 bytes with SHA-256 `4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5`.
 
-The verified local output `data/processed/NF-UNSW-NB15-v3/F0-v1/` contains only the strict training partition: 1,655,479 rows × 38 little-endian Float32 features plus aligned metadata, supervision, quality and exact raw L7 storage. Its complete output size is 393,452,153 bytes. Training uses strict completed-flow isolation at the frozen cutoffs; all 36 cutoff-crossing flows are excluded without reassignment. Exact duplicates are retained. Validation and test directories do not exist.
+The local F0-v1 output contains only the strict training partition: 1,655,479 rows × 38 Float32 features plus aligned metadata, supervision, quality and exact L7 storage. Validation and test remain absent and deferred.
 
-Raw and processed datasets are local, ignored and untracked. Compact reproducibility evidence is committed; arrays and endpoint identities are not.
+The approved primary task configuration is local at `data/tasks/NF-UNSW-NB15-v3/F0-v1/task-v1/train/w10000/unique-benign-v1/`. Its specification fingerprint is `78e6edcd85dd195a90978e3ebba170109258f4804e0f4a45d78de160614da361`; its canonical configuration fingerprint is `e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4`.
 
-## Reproducibility commands
+| Task | Malicious | Allocated benign | Memberships | Task windows |
+|---|---:|---:|---:|---:|
+| DoS | 3,231 | 92,474 | 95,705 | 1,317 |
+| Exploits | 21,407 | 156,569 | 177,976 | 2,297 |
+| Fuzzers | 17,591 | 96,472 | 114,063 | 1,411 |
+| Generic | 9,234 | 120,378 | 129,612 | 1,715 |
+| Reconnaissance | 8,300 | 149,750 | 158,050 | 2,149 |
+| **Total** | **59,763** | **615,643** | **675,406** | **8,889** |
 
-Run the regression suite:
+The reference-based configuration comprises 18 files: a physical-window inventory, five category-specific membership/window pairs and manifests, a deterministic sequence catalog, and a configuration manifest. These are controlled task populations, not heterogeneous graphs. Raw, processed and task data are not committed.
 
-```powershell
-python -B -m unittest discover -s tests -v
-```
+The 5-second unique, 30-second unique and 10-second repeated-benign configurations remain expectation-only sensitivities and have not been materialized. Validation/test task construction also remains unauthorized.
 
-Run the approved integrity/metadata inspection:
+## Verification commands
 
-```powershell
-python -B src/preprocess.py inspect --dataset data/UNSW/data/NF-UNSW-NB15-v3.csv
-```
-
-Verify the existing frozen training partition without regenerating it:
-
-```powershell
-python -B src/preprocess.py verify --output data/processed/NF-UNSW-NB15-v3/F0-v1 --partition train
-```
-
-The production preparation command is recorded for fresh-output reproduction only:
+Run the complete 144-test synthetic regression suite:
 
 ```powershell
-python -B src/preprocess.py prepare --dataset data/UNSW/data/NF-UNSW-NB15-v3.csv --partition train --output <fresh-ignored-output-root>
+python -B -m unittest discover -s tests
 ```
 
-Do **not** rerun preparation against the existing frozen F0-v1 root. Preparation is single-process, partition-explicit and non-overwriting. Validation/test preparation requires separate researcher authorization.
+Read-only verification of the existing primary task configuration is permitted only when explicitly authorized:
+
+```powershell
+python -B src/task_construct.py verify --processed-root data/processed/NF-UNSW-NB15-v3/F0-v1 --partition train --window-ms 10000 --allocation unique-benign-v1 --output-root data/tasks/NF-UNSW-NB15-v3/F0-v1/task-v1
+```
+
+Do not rerun task preparation or preprocessing against existing frozen local outputs. No learner process, graph construction or model training is authorized by these commands.
 
 ## Next gate
 
-Phase 2 is formally closed. The next gate is Phase 3 planning; task eligibility, window support, deterministic membership, benign allocation, task order and learner-facing access controls must be separately specified and approved before implementation. The researcher authorized the final status-only closure commit and annotated `phase2-frozen` tag. Preserve all frozen train artifacts and existing historical tags.
+Independent review and explicit researcher acceptance of Step 3.10 are required before Phase 3 may be formally closed or frozen. Phase 4 planning requires separate authorization after closure. Professor approval remains pending.

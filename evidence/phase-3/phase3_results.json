@@ -1,0 +1,1394 @@
+{
+  "schema_version": 1,
+  "phase": 3,
+  "status": "CLOSURE_PREPARED_REVIEW_PENDING",
+  "closure_verdict": "PENDING_RESEARCHER_APPROVAL",
+  "prepared_date": "2026-12-02",
+  "scope": "Researcher-approved Steps 3.1–3.9c; Step 3.10a closure package preparation only.",
+  "wording_note": "Policy identifiers follow the researcher-provided ordered mapping. Synopses are accurate non-verbatim expansions; they are not claimed as verbatim conversational quotations.",
+  "repository": {
+    "branch": "master",
+    "head": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906",
+    "origin_master": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906",
+    "phase2_frozen": {
+      "tag_object": "5cc6e7ee1454f8198ee1eb95740b9dcf1cc7516f",
+      "peeled_commit": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906"
+    },
+    "step1_frozen": {
+      "tag_object": "15b86829adf61e57f385ea908104c80034f46bdc",
+      "peeled_commit": "4e172e09dc182bf77fd20431a9f1fc792f8a4595"
+    },
+    "phase3_frozen": {
+      "exists": false,
+      "status": "not created; requires final closure authorization"
+    },
+    "staged_changes": false
+  },
+  "operations": [
+    {
+      "step": "3.1",
+      "name": "Task-construction protocol review",
+      "status": "researcher-approved",
+      "outcome": "TC01–TC16 fixed the controlled binary task protocol and information boundaries.",
+      "limitations": "No task artifacts were produced."
+    },
+    {
+      "step": "3.2",
+      "name": "Attack-class support analysis",
+      "status": "researcher-approved",
+      "outcome": "Strict-training support retained five provisional primary categories and preserved all nine malicious categories descriptively.",
+      "limitations": "Overall eligibility still requires held-out and graph support."
+    },
+    {
+      "step": "3.3",
+      "name": "Physical-window specification",
+      "status": "researcher-approved",
+      "outcome": "PW01–PW16 fixed epoch-aligned 10/5/30-second window semantics.",
+      "limitations": "Secondary resolutions remain deferred."
+    },
+    {
+      "step": "3.4",
+      "name": "Training-isolated similarity review",
+      "status": "researcher-approved",
+      "outcome": "SR01–SR12 recomputed strict-training numerical, categorical, relation-associated and TCP-flag evidence.",
+      "limitations": "Descriptive similarity is not learned transfer."
+    },
+    {
+      "step": "3.5",
+      "name": "Benign allocation protocol",
+      "status": "researcher-approved",
+      "outcome": "BA01–BA18 fixed deterministic unique whole-window ownership and repeated-benign sensitivity.",
+      "limitations": "Both-label support is a complete-task requirement, not a per-window requirement."
+    },
+    {
+      "step": "3.6",
+      "name": "Manual task-construction examples",
+      "status": "researcher-approved",
+      "outcome": "Synthetic and ten actual fixtures verified partitioning, ordering, ownership and conservation.",
+      "limitations": "Fixtures are bounded references, not production implementation."
+    },
+    {
+      "step": "3.7",
+      "name": "Task sequences and transfer contrasts",
+      "status": "researcher-approved",
+      "outcome": "TS01–TS20 fixed six directions, five order seeds, five training seeds and provisional exposure schedule.",
+      "limitations": "Reference budget remains provisional pending graph/model feasibility."
+    },
+    {
+      "step": "3.8",
+      "name": "Task artifact design",
+      "status": "researcher-approved",
+      "outcome": "TD01–TD22 fixed packed reference-based storage, manifests, isolation and fail-closed publication.",
+      "limitations": "Logical isolation is not an operating-system sandbox."
+    },
+    {
+      "step": "3.9",
+      "name": "Implementation, execution and verification",
+      "status": "formally closed",
+      "outcome": "Corrected implementation, independent review, one authorized production configuration and sensitivity readiness were approved.",
+      "limitations": "Only the 10-second unique training configuration is materialized."
+    },
+    {
+      "step": "3.10",
+      "name": "Phase review and closure preparation",
+      "status": "prepared; final researcher approval pending",
+      "outcome": "Closure evidence and methodology v1.4 candidate prepared for independent review.",
+      "limitations": "Phase 3 is not formally closed and no phase3-frozen tag exists."
+    }
+  ],
+  "operation_3_9": {
+    "status": "formally closed",
+    "substeps": {
+      "3.9a": {
+        "status": "researcher-approved",
+        "result": "Permanent constructor and test suite corrected through IR01–IR09; 77 task tests passed.",
+        "production_execution": false
+      },
+      "3.9b": {
+        "status": "researcher-approved",
+        "result": "Exactly one 10-second unique-benign training configuration prepared and independently verified.",
+        "production_execution": true
+      },
+      "3.9c": {
+        "status": "researcher-approved",
+        "result": "Sensitivity readiness reviewed; all secondary configurations deferred.",
+        "production_execution": false
+      }
+    }
+  },
+  "policy_registers": {
+    "TC": {
+      "expected_count": 16,
+      "policies": [
+        {
+          "id": "TC01",
+          "synopsis": "Domain-incremental binary detection with a shared head.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC02",
+          "synopsis": "Each controlled task contains one designated raw attack category plus allocated benign traffic.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC03",
+          "synopsis": "Use strict verified partitions and stable dataset-qualified record identifiers.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC04",
+          "synopsis": "Retain DoS, Exploits, Fuzzers, Generic and Reconnaissance as the five provisional primary candidates.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC05",
+          "synopsis": "Retain the archived threshold of at least 1,000 malicious flows per split without introducing a new eligibility filter.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC06",
+          "synopsis": "Use epoch-aligned 10-second, 5-second and 30-second start-time windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC07",
+          "synopsis": "Filter nondesignated attacks before graph construction and graph-local statistics.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC08",
+          "synopsis": "Retain attack-only and single-flow populations.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC09",
+          "synopsis": "Compute deterministic benign ownership over the complete eligible set independently for each partition and resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC10",
+          "synopsis": "Keep membership invariant across task order, seed, transfer direction and matched experimental arms.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC11",
+          "synopsis": "Treat repeated benign inclusion as a separate sensitivity condition.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC12",
+          "synopsis": "Prefer stable record references instead of duplicating F0 features.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC13",
+          "synopsis": "Separate researcher orchestration, learner access and evaluator access.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC14",
+          "synopsis": "Preserve historically motivated contrasts while qualifying changed statistical evidence.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC15",
+          "synopsis": "Distinguish label-conditioned controlled populations from label-independent natural traffic.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TC16",
+          "synopsis": "Reconcile strict and historical counts without requiring artificial equality.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "PW": {
+      "expected_count": 16,
+      "policies": [
+        {
+          "id": "PW01",
+          "synopsis": "Use 10-second physical windows as the primary resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW02",
+          "synopsis": "Use 5-second physical windows as a sensitivity resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW03",
+          "synopsis": "Use 30-second physical windows as an exploratory resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW04",
+          "synopsis": "Define epoch-aligned half-open windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW05",
+          "synopsis": "Assign windows with exact integer floor division of start time by window width.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW06",
+          "synopsis": "Assign every eligible record to exactly one physical window at each resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW07",
+          "synopsis": "Retain completed flows that cross ordinary internal window boundaries.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW08",
+          "synopsis": "Apply strict completed-flow partition eligibility before window assignment.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW09",
+          "synopsis": "Preserve stable record IDs and temporal gaps without materializing empty windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW10",
+          "synopsis": "Retain sparse and single-flow populations.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW11",
+          "synopsis": "Require the approved cross-resolution nesting relationship.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW12",
+          "synopsis": "Recompute benign ownership independently for every partition and resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW13",
+          "synopsis": "Treat window identities as qualified nonpredictive metadata.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW14",
+          "synopsis": "Keep controlled task populations distinct from natural traffic populations.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW15",
+          "synopsis": "Interpret windows retrospectively rather than as real-time detection deadlines.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "PW16",
+          "synopsis": "Prohibit test-driven window selection and defer graph-feasibility and matched-exposure verification.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "SR": {
+      "expected_count": 12,
+      "policies": [
+        {
+          "id": "SR01",
+          "synopsis": "Recompute similarity evidence using only the strict training population.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR02",
+          "synopsis": "Preserve and qualify historical screening evidence rather than erasing prior researcher exposure.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR03",
+          "synopsis": "Keep numerical, categorical and relation-associated statistics distinct.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR04",
+          "synopsis": "Use pooled standardization only as researcher-level descriptive evidence.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR05",
+          "synopsis": "Use exact empirical distributions where feasible.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR06",
+          "synopsis": "Use exact valid L7 identities and explicit applicability denominators.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR07",
+          "synopsis": "Describe host rank-share concentration separately from graph topology.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR08",
+          "synopsis": "Report undefined values, support and missingness explicitly.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR09",
+          "synopsis": "Preserve the three approved contrasts and both transfer directions.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR10",
+          "synopsis": "Document changed interpretations without replacing approved pairs.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR11",
+          "synopsis": "Do not equate descriptive statistics with learned transfer or adaptive relation weights.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SR12",
+          "synopsis": "Protect endpoint identities and exclude all-class researcher statistics from learner state.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "BA": {
+      "expected_count": 18,
+      "policies": [
+        {
+          "id": "BA01",
+          "synopsis": "Use unique whole-window benign ownership as the primary allocation.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA02",
+          "synopsis": "Run ownership over the complete eligible category set.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA03",
+          "synopsis": "Fix denominators as each category's attack-present-window count.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA04",
+          "synopsis": "Initialize counters to zero and traverse physical windows in ascending order.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA05",
+          "synopsis": "Only categories present in the current window are ownership candidates.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA06",
+          "synopsis": "Choose the candidate with the minimum exact ownership fraction.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA07",
+          "synopsis": "Break an exact fraction tie by the smaller fixed denominator.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA08",
+          "synopsis": "Then break a tie by the larger designated attack count in the window.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA09",
+          "synopsis": "Then break a complete tie by ascending case-sensitive raw label.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA10",
+          "synopsis": "Award all same-window benign records and increment the selected counter once.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA11",
+          "synopsis": "Make no award when benign traffic or an eligible attack is absent.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA12",
+          "synopsis": "Preserve attack-only and single-flow windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA13",
+          "synopsis": "Isolate allocation by dataset, partition and resolution.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA14",
+          "synopsis": "Keep task membership invariant across sequence definitions and matched experimental conditions.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA15",
+          "synopsis": "Treat repeated-benign allocation as a separate sensitivity.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA16",
+          "synopsis": "Require both labels across the complete task split, not within every individual task window.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA17",
+          "synopsis": "Preserve reconstructible ownership evidence.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "BA18",
+          "synopsis": "Fail closed without silent repair, reassignment or record removal.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "TS": {
+      "expected_count": 20,
+      "policies": [
+        {
+          "id": "TS01",
+          "synopsis": "Define directional transfer pairs separately from full task sequences.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS02",
+          "synopsis": "Preserve the three approved unordered contrasts and both directions.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS03",
+          "synopsis": "Use Exploits to Fuzzers with training seed 11 as the engineering pilot.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS04",
+          "synopsis": "Generate full orders by SHA-256 of UTF-8 seed:raw_label with lexical tie-breaking.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS05",
+          "synopsis": "Use full-order seeds 101, 227, 307, 401 and 503.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS06",
+          "synopsis": "Use training seeds 11, 23, 37, 53 and 71.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS07",
+          "synopsis": "Keep task membership immutable across orders, directions, seeds and conditions.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS08",
+          "synopsis": "Traverse task windows chronologically and cycle from the start after exhaustion.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS09",
+          "synopsis": "Use the maximum usable graph count as the provisional reference update budget.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS10",
+          "synopsis": "Create six checkpoint fractions using exact ceiling arithmetic and deduplicate equal updates.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS11",
+          "synopsis": "Match target exposure and evaluation across compared conditions.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS12",
+          "synopsis": "Reset the optimizer at task boundaries.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS13",
+          "synopsis": "Measure zero-shot performance before target-dependent fitting or calibration.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS14",
+          "synopsis": "Preserve all approved transfer controls.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS15",
+          "synopsis": "Use replay-free initial transfer; historical replay requires separate authorization.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS16",
+          "synopsis": "Use final matched AP advantage and final macro AP as principal endpoints.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS17",
+          "synopsis": "Report directionality, paired seeds and equal target/order weighting where applicable.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS18",
+          "synopsis": "Account separately for source cost, exposure, memory and computation.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS19",
+          "synopsis": "Use staged execution; approve feasibility-based reductions before confirmatory work.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TS20",
+          "synopsis": "Prevent future-task access and test-driven condition selection.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "TD": {
+      "expected_count": 22,
+      "policies": [
+        {
+          "id": "TD01",
+          "synopsis": "Limit permanent task-construction implementation to two source/test files.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD02",
+          "synopsis": "Use only the Python standard library and NumPy.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD03",
+          "synopsis": "Consume immutable F0 inputs without rescanning the raw CSV.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD04",
+          "synopsis": "Store both processed row positions and stable record references.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD05",
+          "synopsis": "Use packed little-endian NumPy arrays without pickle.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD06",
+          "synopsis": "Store a compact inventory of nonempty physical windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD07",
+          "synopsis": "Make whole-window ownership exact and independently reconstructible.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD08",
+          "synopsis": "Store contiguous memberships with offset indices.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD09",
+          "synopsis": "Use canonical ordering and preserve original record IDs.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD10",
+          "synopsis": "Give every configuration a separate identity.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD11",
+          "synopsis": "Bind task artifacts to immutable upstream dataset and preprocessing identities.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD12",
+          "synopsis": "Use canonical manifests and exact relative file inventories.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD13",
+          "synopsis": "Make deterministic sequence catalogs reference immutable task manifests.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD14",
+          "synopsis": "Maintain logical separation between researcher orchestration and learner access.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD15",
+          "synopsis": "Do not expose unrestricted processed-array handles or researcher statistics to learners.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD16",
+          "synopsis": "Require independent complete scientific reconstruction.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD17",
+          "synopsis": "Fail closed on conservation, temporal, ordering and support failures.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD18",
+          "synopsis": "Use verified, non-overwriting atomic publication.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD19",
+          "synopsis": "Prepare only one explicitly authorized configuration at a time.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD20",
+          "synopsis": "Preserve fixtures and test scientific corruption beyond checksum failures.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD21",
+          "synopsis": "Keep resource measurements outside canonical scientific identity.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "TD22",
+          "synopsis": "Separate implementation, independent review and production authorization.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    },
+    "SS": {
+      "expected_count": 8,
+      "policies": [
+        {
+          "id": "SS01",
+          "synopsis": "Preserve the primary 10-second unique-benign configuration.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS02",
+          "synopsis": "Defer every secondary production configuration.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS03",
+          "synopsis": "Distinguish measured production results from sensitivity expectations.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS04",
+          "synopsis": "Require separate authorization before constructing a deferred configuration.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS05",
+          "synopsis": "Independently verify every future configuration.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS06",
+          "synopsis": "Preserve primary artifacts when activating sensitivities.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS07",
+          "synopsis": "Prohibit outcome-driven sensitivity selection.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
+          "id": "SS08",
+          "synopsis": "Retain unresolved graph, held-out and learner-integration obligations.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        }
+      ]
+    }
+  },
+  "policy_accounting": {
+    "register_count": 7,
+    "total_expected": 112,
+    "total_recorded": 112,
+    "unique_ids": true,
+    "mapping_uncertainty": []
+  },
+  "identities": {
+    "dataset": {
+      "name": "NF-UNSW-NB15-v3",
+      "sha256": "4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5"
+    },
+    "preprocessing": {
+      "encoding": "F0-v1",
+      "specification_fingerprint": "13d7e0590957ce4b5586f5ad514d645c16172e4ee26cbe3f465092b2366260f4",
+      "train_canonical_fingerprint": "8e1cc4cb0b4098d3ffb53932b42cff794530675d831d7ccd5c0da6e4ef6ecd75"
+    },
+    "task_specification_fingerprint": "78e6edcd85dd195a90978e3ebba170109258f4804e0f4a45d78de160614da361",
+    "task_configuration_canonical_fingerprint": "e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4",
+    "implementation": {
+      "src/task_construct.py": {
+        "size_bytes": 73767,
+        "line_count": 1468,
+        "sha256": "0d9a80221703de81c2456fee02fc92af025bc54c657d4c69d3d103ecae0f4c92"
+      },
+      "tests/test_task_construct.py": {
+        "size_bytes": 55131,
+        "line_count": 1017,
+        "sha256": "61fd32578c14114b4e08a587acb39569e3d3ff8a3471c8c8eb6d925b83a720b6"
+      },
+      "src/preprocess.py": {
+        "sha256": "8b129321d02679bebf71443ee3e4aa0aec7fa754832d6fee0d36fac0341e37f6"
+      },
+      "tests/test_preprocess.py": {
+        "sha256": "172b3bbdb10a69107229a559d0e605bcb59ea89cbb8a2d76103a9d3240c3707a"
+      }
+    }
+  },
+  "attack_support": {
+    "strict_training_records": 1655479,
+    "benign": 1590327,
+    "malicious": 65152,
+    "primary_malicious": 59763,
+    "nonprimary_malicious": 5389,
+    "category_counts": {
+      "Analysis": 646,
+      "Backdoor": 3253,
+      "DoS": 3231,
+      "Exploits": 21407,
+      "Fuzzers": 17591,
+      "Generic": 9234,
+      "Reconnaissance": 8300,
+      "Shellcode": 1407,
+      "Worms": 83
+    },
+    "primary_candidates": [
+      "DoS",
+      "Exploits",
+      "Fuzzers",
+      "Generic",
+      "Reconnaissance"
+    ],
+    "reference_eligibility_rule": "at least 1,000 malicious flows in every split",
+    "qualification": "Training allocation support is verified; overall primary eligibility remains provisional until held-out and graph support are verified.",
+    "provenance": "verification_bundle.zip results/step32_results.json"
+  },
+  "similarity": {
+    "population": "strict training only",
+    "primary_numerical_f0_cosine": {
+      "DoS--Fuzzers": {
+        "value": 0.9664767879367713,
+        "rank_among_ten": 1,
+        "interpretation": "highest"
+      },
+      "Generic--Exploits": {
+        "value": 0.09893789606080901,
+        "rank_among_ten": 10,
+        "interpretation": "lowest"
+      },
+      "Exploits--Fuzzers": {
+        "value": 0.8543042257366892,
+        "rank_among_ten": 5
+      }
+    },
+    "retained_contrasts": [
+      "DoS--Fuzzers",
+      "Generic--Exploits",
+      "Exploits--Fuzzers"
+    ],
+    "directions": [
+      "DoS→Fuzzers",
+      "Fuzzers→DoS",
+      "Generic→Exploits",
+      "Exploits→Generic",
+      "Exploits→Fuzzers",
+      "Fuzzers→Exploits"
+    ],
+    "detailed_evidence": [
+      "exact empirical Wasserstein distances",
+      "four categorical Jensen–Shannon distance blocks",
+      "seven relation-associated blocks",
+      "directional TCP flag prevalence and cosine matrices"
+    ],
+    "qualifications": [
+      "Historical researcher exposure remains qualified under A17.",
+      "Historical and strict-training metric definitions differ.",
+      "Host rank-share concentration is not graph topology.",
+      "Statistical similarity does not establish learned directional transfer.",
+      "All-flow and TCP-conditional flag cosines share underlying observations and are not independent evidence."
+    ],
+    "provenance": "verification_bundle.zip results/step34_results.json"
+  },
+  "production": {
+    "configuration": {
+      "dataset": "NF-UNSW-NB15-v3",
+      "preprocessing": "F0-v1",
+      "partition": "train",
+      "window_ms": 10000,
+      "allocation": "unique-benign-v1",
+      "artifact_schema": "task-v1"
+    },
+    "categories": {
+      "DoS": {
+        "malicious": 3231,
+        "benign": 92474,
+        "memberships": 95705,
+        "task_windows": 1317,
+        "mixed": 343,
+        "attack_only": 974
+      },
+      "Exploits": {
+        "malicious": 21407,
+        "benign": 156569,
+        "memberships": 177976,
+        "task_windows": 2297,
+        "mixed": 599,
+        "attack_only": 1698
+      },
+      "Fuzzers": {
+        "malicious": 17591,
+        "benign": 96472,
+        "memberships": 114063,
+        "task_windows": 1411,
+        "mixed": 368,
+        "attack_only": 1043
+      },
+      "Generic": {
+        "malicious": 9234,
+        "benign": 120378,
+        "memberships": 129612,
+        "task_windows": 1715,
+        "mixed": 447,
+        "attack_only": 1268
+      },
+      "Reconnaissance": {
+        "malicious": 8300,
+        "benign": 149750,
+        "memberships": 158050,
+        "task_windows": 2149,
+        "mixed": 560,
+        "attack_only": 1589
+      }
+    },
+    "totals": {
+      "physical_windows": 6197,
+      "primary_attack_present_physical_windows": 2327,
+      "benign_ownership_awards": 2317,
+      "malicious_memberships": 59763,
+      "unique_benign_memberships": 615643,
+      "controlled_records": 675406,
+      "task_windows": 8889,
+      "mixed_label_task_windows": 2317,
+      "attack_only_task_windows": 6572,
+      "uncontrolled_records": 980073
+    },
+    "conservation": {
+      "controlled_plus_uncontrolled_equals_strict_train": true,
+      "record_identity": true,
+      "unique_membership": true,
+      "temporal_membership": true,
+      "canonical_ordering": true
+    },
+    "clarification": "Task windows are reference-based controlled populations, not materialized heterogeneous graphs.",
+    "canonical_fingerprints": {
+      "configuration": "e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4",
+      "DoS": "be2b0b9f986f0fa58576a01ded50faba263ffcf9230eeb383220a31b8fd90305",
+      "Exploits": "cbced907aa1ce9788fc9aad51255f6ff9363cf547e30ccc42bdd28efd3800c41",
+      "Fuzzers": "ddfac417b65fcfda74292e73c335f6b8df02a9482ff9fe62da519e47d8614773",
+      "Generic": "99d13e08b83ed1beb3efef74f85f8806fdad43f66e4d65fd1688e31d3bfd794b",
+      "Reconnaissance": "78d03369d98df2ba565f0116dcab0b8d9f8ceb857c9654cf2bb20268bdac9168"
+    },
+    "physical_files": [
+      {
+        "path": "DoS/manifest.json",
+        "size_bytes": 1428,
+        "sha256": "55a5b928387073ad466bae0e1ef8b9f37fac98c540aa5202670f64ae4363014e"
+      },
+      {
+        "path": "DoS/members.npy",
+        "size_bytes": 1148652,
+        "sha256": "365319257693a4fb744d738ea7b475d65638c37cc85d88331e166ba0b2a28c65"
+      },
+      {
+        "path": "DoS/windows.npy",
+        "size_bytes": 31800,
+        "sha256": "0e786cc4386d4ebb7166790c16b9be51ef0ceb3daa6d51cd6e164614f98ede94"
+      },
+      {
+        "path": "Exploits/manifest.json",
+        "size_bytes": 1438,
+        "sha256": "43a04537b2687f6975010b43ca1db20b010a568099d890daa80089fc127eab89"
+      },
+      {
+        "path": "Exploits/members.npy",
+        "size_bytes": 2135904,
+        "sha256": "9b549f3b11de788f7cd0200d6794ac95981c5dd4fc73e8bd45e3fe605969a528"
+      },
+      {
+        "path": "Exploits/windows.npy",
+        "size_bytes": 55320,
+        "sha256": "1e5e696ee3b7c4709d37d2d274beef860353fe5551754d479dea8478a825e36f"
+      },
+      {
+        "path": "Fuzzers/manifest.json",
+        "size_bytes": 1436,
+        "sha256": "b63b0bdb2ce9fdb649bc9711abb4b3da2e56ea404ca1db174702a2494e4c5fed"
+      },
+      {
+        "path": "Fuzzers/members.npy",
+        "size_bytes": 1368948,
+        "sha256": "9aca79954fbcd97046e302ddf0429d4b83a46b1b42e718707d43102bad9ecda1"
+      },
+      {
+        "path": "Fuzzers/windows.npy",
+        "size_bytes": 34056,
+        "sha256": "bce64c647f4d108898e87aea18eb7d66f4647e82db66584f07f5fc8f10e27d63"
+      },
+      {
+        "path": "Generic/manifest.json",
+        "size_bytes": 1436,
+        "sha256": "fa73a3fe22040395fd669a46981e9f7c1ab2d90ae98d90272596e5e99721b607"
+      },
+      {
+        "path": "Generic/members.npy",
+        "size_bytes": 1555536,
+        "sha256": "28e89b9ca50af2b73e63e57b52a3d800badae248a05610c8c4802c485eb78213"
+      },
+      {
+        "path": "Generic/windows.npy",
+        "size_bytes": 41352,
+        "sha256": "47cc235b0c256ebc8b61b7c41567825aa4ca3dfccfb292b90d0b141103f4c0f8"
+      },
+      {
+        "path": "manifest.json",
+        "size_bytes": 5059,
+        "sha256": "d20970c559c8f443cd4c098fc0559b1308e79579e6543059f3d9b8f5817a22b1"
+      },
+      {
+        "path": "physical_windows.npy",
+        "size_bytes": 328633,
+        "sha256": "84ae72b94fb2b03e72f70e7b93783d0ea11f6ebfbbafae606fc47df5560efa6a"
+      },
+      {
+        "path": "Reconnaissance/manifest.json",
+        "size_bytes": 1443,
+        "sha256": "59f857974b83e460ac838c0600f83c0c1eede4f725f093defc9ad3a266ab8bcd"
+      },
+      {
+        "path": "Reconnaissance/members.npy",
+        "size_bytes": 1896792,
+        "sha256": "46dc93c33d6f5b84ddf7ff1c68956851eeed55e5a978075768e341237ffcbdb6"
+      },
+      {
+        "path": "Reconnaissance/windows.npy",
+        "size_bytes": 51768,
+        "sha256": "1fbc323127aa30f716ab0c4198637b401dfc2698ebc11cb2c588446d359d4f7e"
+      },
+      {
+        "path": "sequences.json",
+        "size_bytes": 1925,
+        "sha256": "888f2df6fd9830eceb55922a32d225bf908865fc2d418726079301d29bae9b60"
+      }
+    ],
+    "file_count": 18,
+    "binary_array_count": 11,
+    "json_file_count": 7,
+    "binary_payload_bytes": 8646649,
+    "complete_configuration_bytes": 8662926
+  },
+  "fixtures": {
+    "synthetic": "Complete synthetic ownership, priority, both-label failure and repeated-benign fixtures preserved in Step 3.6 evidence.",
+    "actual": {
+      "physical_windows": 10,
+      "physical_record_ids": 1995,
+      "controlled_task_window_memberships": 25,
+      "selection_reasons": 11,
+      "all_passed": true
+    },
+    "exact_tie": {
+      "window_id": 142422727,
+      "Generic": "245/1715 = 1/7",
+      "Reconnaissance": "307/2149 = 1/7",
+      "owner": "Generic",
+      "resolution": "smaller fixed denominator"
+    },
+    "record_2392": {
+      "category": "Exploits",
+      "start_ms": 1424229599509,
+      "end_ms": 1424229600543,
+      "physical_window_id": 142422959,
+      "internal_crossing_retained": true,
+      "controlled_membership_count": 1,
+      "window_benign_owner": "Generic"
+    }
+  },
+  "sequences": {
+    "directional_pairs": [
+      {
+        "id": "P01",
+        "source": "DoS",
+        "target": "Fuzzers"
+      },
+      {
+        "id": "P02",
+        "source": "Fuzzers",
+        "target": "DoS"
+      },
+      {
+        "id": "P03",
+        "source": "Generic",
+        "target": "Exploits"
+      },
+      {
+        "id": "P04",
+        "source": "Exploits",
+        "target": "Generic"
+      },
+      {
+        "id": "P05",
+        "source": "Exploits",
+        "target": "Fuzzers"
+      },
+      {
+        "id": "P06",
+        "source": "Fuzzers",
+        "target": "Exploits"
+      }
+    ],
+    "training_seeds": [
+      11,
+      23,
+      37,
+      53,
+      71
+    ],
+    "order_seeds": [
+      101,
+      227,
+      307,
+      401,
+      503
+    ],
+    "full_orders": {
+      "101": [
+        "Fuzzers",
+        "DoS",
+        "Exploits",
+        "Generic",
+        "Reconnaissance"
+      ],
+      "227": [
+        "Reconnaissance",
+        "Exploits",
+        "DoS",
+        "Fuzzers",
+        "Generic"
+      ],
+      "307": [
+        "Generic",
+        "Reconnaissance",
+        "Exploits",
+        "DoS",
+        "Fuzzers"
+      ],
+      "401": [
+        "DoS",
+        "Generic",
+        "Reconnaissance",
+        "Exploits",
+        "Fuzzers"
+      ],
+      "503": [
+        "Generic",
+        "Reconnaissance",
+        "Fuzzers",
+        "DoS",
+        "Exploits"
+      ]
+    },
+    "engineering_pilot": {
+      "contrast": "P05",
+      "source": "Exploits",
+      "target": "Fuzzers",
+      "training_seed": 11
+    },
+    "provisional_reference_budget_updates": 2297,
+    "checkpoint_updates": [
+      0,
+      23,
+      230,
+      575,
+      1149,
+      2297
+    ],
+    "authorization": "Sequence generation does not authorize training."
+  },
+  "independent_review": {
+    "original_reproduced_defects": [
+      "Incomplete semantic manifest validation",
+      "Incomplete destination path validation",
+      "Incomplete frozen processed-root validation",
+      "Post-publication verification failure could leave a final directory"
+    ],
+    "findings": {
+      "IR01": "Validate complete semantic manifest schemas and allocation priority declarations.",
+      "IR02": "Validate every destination component, redirects, symlinks and Windows reparse points immediately before publication and during reading.",
+      "IR03": "Validate the original processed root before resolution; require exactly train prepared, validation/test deferred and absent, and consistent exclusions.",
+      "IR04": "Verify staging directly, close maps, recheck inputs/destination, then atomically publish; preserve owned cleanup and interruption detection.",
+      "IR05": "Standalone verification independently reconciles production acceptance totals, categories and binary payload.",
+      "IR06": "Corruption fixtures refresh transitive manifest references and demonstrate scientific rather than stale-hash rejection.",
+      "IR07": "Malicious-omission fixture removes a confirmed malicious member; benign omission is tested separately.",
+      "IR08": "Researcher-level global verification is separated from task-scoped reader access through a verified-configuration binding.",
+      "IR09": "Production accepts only 5-second unique, 10-second unique, 30-second unique and 10-second repeated combinations with references; only 10-second unique was authorized and built."
+    },
+    "regression": {
+      "initial_task_tests": 58,
+      "corrected_task_tests": 77,
+      "preprocessing_tests": 67,
+      "combined_tests": 144
+    },
+    "coverage": {
+      "step_3_2": "Aggregate, matrix and synthetic verification.",
+      "step_3_4": "18 synthetic checks and 200 numerical oracle comparisons.",
+      "step_3_6": "Synthetic checks, 1,000 randomized allocation comparisons and ten actual-fixture consistency checks.",
+      "step_3_9a": "77 corrected tests and 48 additional synthetic full-pipeline configurations covering 240 category-level membership comparisons.",
+      "step_3_9b": "Local canonical manifest reconstruction, aggregate/storage reconciliation and ten fixture-summary comparisons."
+    },
+    "external_scope_limitation": "External review did not directly open local production arrays or rerun the full real-data production reconstruction.",
+    "step_3_9b_audit_correction": "The external closure verifier initially treated an attack-present zero-benign window as having ownership-decision candidates. Only the external audit logic was corrected; production preparation and standalone verification were not repeated."
+  },
+  "resources": {
+    "preparation_seconds": 15.142,
+    "standalone_verification_seconds": 12.955,
+    "complete_operation_seconds": 35.833,
+    "preparation_peak_working_set_bytes": 278315008,
+    "verification_peak_working_set_bytes": 178532352,
+    "binary_payload_bytes": 8646649,
+    "complete_configuration_bytes": 8662926,
+    "filesystem_free_space_decrease_bytes": 9449472,
+    "correction_note": "The written Step 3.9b narrative stated 9,478,144 bytes. The preserved before/after measurements establish 9,449,472 bytes; the researcher approved this correction without altering the original evidence."
+  },
+  "sensitivities": {
+    "status": "deferred; acceptance expectations only, not verified production artifacts",
+    "configurations": {
+      "w5000/unique-benign-v1": {
+        "physical_windows": 12275,
+        "malicious": 59763,
+        "benign": 614111,
+        "memberships": 673874,
+        "task_windows": 15072,
+        "mixed": 4596,
+        "attack_only": 10476,
+        "production_artifact_exists": false
+      },
+      "w30000/unique-benign-v1": {
+        "physical_windows": 2095,
+        "malicious": 59763,
+        "benign": 618440,
+        "memberships": 678203,
+        "task_windows": 3553,
+        "mixed": 789,
+        "attack_only": 2764,
+        "production_artifact_exists": false
+      },
+      "w10000/repeated-benign-v1": {
+        "distinct_eligible_benign": 615643,
+        "benign_appearances": 2372781,
+        "malicious_appearances": 59763,
+        "total_memberships": 2432544,
+        "task_windows": 8889,
+        "production_artifact_exists": false
+      }
+    },
+    "unsupported_production_combinations": [
+      "w5000/repeated-benign-v1",
+      "w30000/repeated-benign-v1"
+    ],
+    "selection_rule": "No outcome-driven sensitivity selection; every future construction requires separate authorization and independent verification."
+  },
+  "evidence": {
+    "verification_bundle": {
+      "path": "verification_bundle.zip",
+      "size_bytes": 151130,
+      "sha256": "ec48c8d7a648aefcb200cb55556f547913d75cb9dfb07c08ac9f71847b6aaae2",
+      "member_count": 10
+    },
+    "artifacts": [
+      {
+        "original_name": "step32_attack_support.py",
+        "bundle_member": "scripts/step32_attack_support.py",
+        "original_size_bytes": 37031,
+        "original_sha256": "a79dea4f7769cc401edd0a0bfb0a0236334a7a76bda9a20d28e836461fa271aa",
+        "bundled_size_bytes": 37031,
+        "bundled_sha256": "a79dea4f7769cc401edd0a0bfb0a0236334a7a76bda9a20d28e836461fa271aa",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step32_results_temp.json",
+        "bundle_member": "results/step32_results.json",
+        "original_size_bytes": 543043,
+        "original_sha256": "75d9efa9ab209977f90c440538b47ea699e1c717f8a1ffa9e9c331172c79aeaa",
+        "bundled_size_bytes": 543043,
+        "bundled_sha256": "75d9efa9ab209977f90c440538b47ea699e1c717f8a1ffa9e9c331172c79aeaa",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step34_similarity_review.py",
+        "bundle_member": "scripts/step34_similarity_review.py",
+        "original_size_bytes": 40772,
+        "original_sha256": "9d7853d6e1d8a3016af09acd9a081d4fe974b58d0005383ae80452e7c1ca8746",
+        "bundled_size_bytes": 40772,
+        "bundled_sha256": "9d7853d6e1d8a3016af09acd9a081d4fe974b58d0005383ae80452e7c1ca8746",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step34_results_temp.json",
+        "bundle_member": "results/step34_results.json",
+        "original_size_bytes": 190540,
+        "original_sha256": "589c6985b0551c015671e672bf8632011bf8636bbe54fe9fd420b8a2d10d5ba3",
+        "bundled_size_bytes": 190540,
+        "bundled_sha256": "589c6985b0551c015671e672bf8632011bf8636bbe54fe9fd420b8a2d10d5ba3",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step36_task_examples.py",
+        "bundle_member": "scripts/step36_task_examples.py",
+        "original_size_bytes": 40960,
+        "original_sha256": "f583338290e6c3d6bf760cc5480c837104405d775801cc5cdf7cfe70d61a3969",
+        "bundled_size_bytes": 40960,
+        "bundled_sha256": "f583338290e6c3d6bf760cc5480c837104405d775801cc5cdf7cfe70d61a3969",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step36_results_temp.json",
+        "bundle_member": "results/step36_results.json",
+        "original_size_bytes": 212824,
+        "original_sha256": "20a2a50df89162856c5e0293baa2678bb63c10b8fb80404d397ec971e3cb1b4d",
+        "bundled_size_bytes": 212824,
+        "bundled_sha256": "20a2a50df89162856c5e0293baa2678bb63c10b8fb80404d397ec971e3cb1b4d",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step39b_execution_verify.py",
+        "bundle_member": "scripts/step39b_execution_verify.py",
+        "original_size_bytes": 50466,
+        "original_sha256": "4ca8a1673a0832e14fbce9686a1552a83cffb1c0b7a75a875620727a98470fa8",
+        "bundled_size_bytes": 50466,
+        "bundled_sha256": "4ca8a1673a0832e14fbce9686a1552a83cffb1c0b7a75a875620727a98470fa8",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      },
+      {
+        "original_name": "step39b_results_temp.json",
+        "bundle_member": "results/step39b_results.json",
+        "original_size_bytes": 28559,
+        "original_sha256": "a2a07866293c5a55db92361753b7aa49e7d4769589fc7c73163c6296080f560d",
+        "bundled_size_bytes": 28559,
+        "bundled_sha256": "a2a07866293c5a55db92361753b7aa49e7d4769589fc7c73163c6296080f560d",
+        "publication_transformation": "none",
+        "byte_identical_to_executed_original": true
+      }
+    ],
+    "privacy_review": {
+      "sanitization_required": false,
+      "all_eight_byte_identical": true,
+      "absolute_personal_paths": false,
+      "endpoint_identities": false,
+      "reversible_endpoints": false,
+      "endpoint_hashes": false,
+      "raw_rows": false,
+      "credentials": false
+    }
+  },
+  "freeze_register": {
+    "phase2_train_and_exclusions": "immutable and unchanged",
+    "primary_task_configuration": "researcher-approved production artifact; overwrite or regeneration prohibited",
+    "sequence_catalog": "bound to five category canonical manifests",
+    "phase3_closure_evidence": "prepared for independent review",
+    "root_repository_freeze": "pending final researcher closure approval",
+    "phase3_frozen_tag": "does not exist"
+  },
+  "historical_qualifications": {
+    "A17": "Historical researcher-level exposure remains; corrected recomputation does not restore pristine researcher-unseen status.",
+    "A18": "Strict completed-flow partitions support retrospective completed-flow analysis, not real-time deadline detection.",
+    "controlled_population": "Label-conditioned controlled task populations are not natural deployment traffic."
+  },
+  "limitations": [
+    "Five primary categories remain provisional overall until held-out and graph support are verified.",
+    "Host concentration profiles are not graph topology and task-window counts are not independent sample counts.",
+    "Statistical similarity does not establish learned transfer.",
+    "Of 8,889 controlled task windows, 6,572 (73.93%) are attack-only even though malicious flows are 8.85% of strict training traffic.",
+    "Graph-mean loss imbalance requires Phase 5 investigation.",
+    "Final graph support, graph complexity and GPU feasibility remain unknown.",
+    "Production task-scoped reader integration remains a Phase 4 verification obligation.",
+    "ToN-IoT physical holdout and preprocessing remain deferred.",
+    "No graph or model has been constructed or trained in the rebuilt pipeline.",
+    "Logical API isolation is not an operating-system sandbox."
+  ],
+  "phase4_handoff": {
+    "status": "not authorized",
+    "requirements": [
+      "Exact heterogeneous node and edge schemas.",
+      "Seven semantic relation groups.",
+      "Port, protocol and service applicability.",
+      "Identity-free predictive representations.",
+      "Deterministic graph construction.",
+      "Task-scoped loading.",
+      "Synthetic graph reference fixtures.",
+      "Connectivity and graph-size verification.",
+      "Oversized-graph handling.",
+      "Resource measurements."
+    ]
+  },
+  "deferred": [
+    "formal Phase 3 closure approval",
+    "phase3-frozen tag",
+    "validation/test preparation",
+    "all sensitivity construction",
+    "Phase 4 implementation",
+    "graph construction",
+    "model training",
+    "ToN-IoT rebuild"
+  ],
+  "closure_verification": {
+    "combined_unittest": {
+      "command": "python -B -m unittest discover -s tests",
+      "preprocessing_tests": 67,
+      "task_construction_tests": 77,
+      "total_tests": 144,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "runtime_seconds": 42.29,
+      "result": "PASS"
+    },
+    "policy_identifier_validation": "PASS",
+    "json_validation": "PASS",
+    "zip_member_and_crc_validation": "PASS",
+    "zip_controlled_extraction_and_hash_validation": "PASS",
+    "task_physical_and_canonical_identity_validation": "PASS",
+    "documentation_relative_link_validation": "PASS",
+    "git_diff_check": "PASS after whitespace correction",
+    "production_preparation_or_verification_rerun": false
+  },
+  "verification_targets": {
+    "exact_policy_ids": 112,
+    "temporary_evidence_identities": 8,
+    "task_artifact_files": 18,
+    "combined_regression_tests": 144,
+    "closure_status_must_remain": "CLOSURE_PREPARED_REVIEW_PENDING",
+    "closure_verdict_must_remain": "PENDING_RESEARCHER_APPROVAL"
+  }
+}
