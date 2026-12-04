@@ -1,15 +1,23 @@
 {
   "schema_version": 1,
   "phase": 3,
-  "status": "CLOSURE_PREPARED_REVIEW_PENDING",
-  "closure_verdict": "PENDING_RESEARCHER_APPROVAL",
+  "status": "CLOSED_RESEARCHER_APPROVED",
+  "closure_verdict": "PASS_RESEARCHER_APPROVED",
   "prepared_date": "2026-12-02",
-  "scope": "Researcher-approved Steps 3.1–3.9c; Step 3.10a closure package preparation only.",
+  "scope": "Researcher-approved Steps 3.1–3.10; formal Phase 3 closure approved 2026-12-04. Phase 4 remains unauthorized.",
   "wording_note": "Policy identifiers follow the researcher-provided ordered mapping. Synopses are accurate non-verbatim expansions; they are not claimed as verbatim conversational quotations.",
   "repository": {
     "branch": "master",
-    "head": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906",
-    "origin_master": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906",
+    "head": "7a8003d75b3031ae07822be701ae4324e3b9d02d",
+    "origin_master": "7a8003d75b3031ae07822be701ae4324e3b9d02d",
+    "preparation_checkpoint": {
+      "commit": "7a8003d75b3031ae07822be701ae4324e3b9d02d",
+      "parent": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906",
+      "message": "research: prepare Phase 3 closure evidence",
+      "pushed_to_origin_master": true,
+      "role": "Phase 3 closure-preparation checkpoint",
+      "formal_phase3_closure": false
+    },
     "phase2_frozen": {
       "tag_object": "5cc6e7ee1454f8198ee1eb95740b9dcf1cc7516f",
       "peeled_commit": "c2cbbd93cb9846a495c1ecae13cfeb46a2d45906"
@@ -20,9 +28,34 @@
     },
     "phase3_frozen": {
       "exists": false,
-      "status": "not created; requires final closure authorization"
+      "status": "Absent at the prepublication checkpoint; annotated tag authorized for this closure commit; creation and verification are separate Git operations."
     },
-    "staged_changes": false
+    "staged_changes": false,
+    "snapshot_note": "Repository head, tag existence and staging fields record the reconciled preparation checkpoint before the final closure commit; they are historical, not live ref claims."
+  },
+  "preparation_checkpoint_identity_reconciliation": {
+    "checkpoint_commit": "7a8003d75b3031ae07822be701ae4324e3b9d02d",
+    "reviewed_remote": true,
+    "formal_closure_status": "pending researcher approval",
+    "files": {
+      "FLOW.md": {
+        "checkpoint_git_blob_sha256": "c0d5bbf2854c0e8e843d12ae60b496ad60d57055d86de46f8b2c54e78d82b382",
+        "local_worktree_sha256_before_reconciliation": "844b7576997eeab076a7ee7924738003d65c44d802fe44ae2f1e1b317576d4c3",
+        "explanation": "The Git blob uses LF. The Windows working tree uses CRLF on all 219 line endings; replacing CRLF with LF reproduces the checkpoint blob byte-for-byte. No formatting or scientific-content difference was found."
+      },
+      "METHODOLOGY.md": {
+        "checkpoint_git_blob_sha256": "3459a432f0c3c1652b1fa2dc5d517ecb27b9f427c0991d1fe487ed7a9ff0c460",
+        "local_worktree_sha256_before_reconciliation": "9a9585ad48dfc074bbc0ce3514dc3e64d211283db0907f6f5e730b671aecc0de",
+        "explanation": "The Git blob uses LF. The Windows working tree uses CRLF on all 482 line endings; replacing CRLF with LF reproduces the checkpoint blob byte-for-byte. No formatting or scientific-content difference was found."
+      },
+      "evidence/phase-3/phase3_results.json": {
+        "checkpoint_git_blob_sha256": "f9377bcf97fdcc1e48613b2778e2cf8168572b21c832ab14ef32e66f939c73a6",
+        "checkpoint_size_bytes": 55584,
+        "original_closure_report_sha256": "3465ae38b8093cdb82795486a1f2e3e1e27948e02c4b08873dcb944842c06753",
+        "original_closure_report_size_bytes": 55585,
+        "explanation": "The preparation checkpoint removed one final newline during the pre-push whitespace amendment. Independent review confirmed that this was the sole byte difference from the originally reported JSON; scientific content was unchanged."
+      }
+    }
   },
   "operations": [
     {
@@ -90,10 +123,10 @@
     },
     {
       "step": "3.10",
-      "name": "Phase review and closure preparation",
-      "status": "prepared; final researcher approval pending",
-      "outcome": "Closure evidence and methodology v1.4 candidate prepared for independent review.",
-      "limitations": "Phase 3 is not formally closed and no phase3-frozen tag exists."
+      "name": "Phase review and closure",
+      "status": "researcher-approved; formal scientific and operational closure",
+      "outcome": "Steps 3.10a–3.10c completed; CR01–CR03 independently reconciled; methodology v1.4 and the complete closure package approved on 2026-12-04. Final closure commit and annotated phase3-frozen tag authorized under Step 3.10d.",
+      "limitations": "Phase 4 remains unauthorized; annotated tag publication and verification are separate Git operations."
     }
   ],
   "operation_3_9": {
@@ -212,77 +245,77 @@
         },
         {
           "id": "PW02",
-          "synopsis": "Use 5-second physical windows as a sensitivity resolution.",
+          "synopsis": "Use 5-second sensitivity and 30-second exploratory resolutions.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW03",
-          "synopsis": "Use 30-second physical windows as an exploratory resolution.",
+          "synopsis": "Use fixed epoch-aligned half-open windows.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW04",
-          "synopsis": "Define epoch-aligned half-open windows.",
-          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
-        },
-        {
-          "id": "PW05",
           "synopsis": "Assign windows with exact integer floor division of start time by window width.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
-          "id": "PW06",
+          "id": "PW05",
           "synopsis": "Assign every eligible record to exactly one physical window at each resolution.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
-          "id": "PW07",
-          "synopsis": "Retain completed flows that cross ordinary internal window boundaries.",
+          "id": "PW06",
+          "synopsis": "Retain complete internal-boundary-crossing flows without duplication, truncation or reassignment.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
-          "id": "PW08",
+          "id": "PW07",
           "synopsis": "Apply strict completed-flow partition eligibility before window assignment.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
+          "id": "PW08",
+          "synopsis": "Preserve original identities and temporal gaps without materializing empty windows.",
+          "wording": "researcher-provided ordered synopsis expanded non-verbatim"
+        },
+        {
           "id": "PW09",
-          "synopsis": "Preserve stable record IDs and temporal gaps without materializing empty windows.",
+          "synopsis": "Retain attack-only, sparse and single-flow populations.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW10",
-          "synopsis": "Retain sparse and single-flow populations.",
+          "synopsis": "Preserve cross-resolution nesting.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW11",
-          "synopsis": "Require the approved cross-resolution nesting relationship.",
+          "synopsis": "Independently recompute benign ownership per partition and resolution.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW12",
-          "synopsis": "Recompute benign ownership independently for every partition and resolution.",
+          "synopsis": "Keep dataset-qualified window identities as nonpredictive metadata.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW13",
-          "synopsis": "Treat window identities as qualified nonpredictive metadata.",
+          "synopsis": "Separate controlled task populations from natural traffic.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW14",
-          "synopsis": "Keep controlled task populations distinct from natural traffic populations.",
+          "synopsis": "Interpret windows retrospectively, not as real-time detection deadlines.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW15",
-          "synopsis": "Interpret windows retrospectively rather than as real-time detection deadlines.",
+          "synopsis": "Prohibit held-out test-driven window selection.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         },
         {
           "id": "PW16",
-          "synopsis": "Prohibit test-driven window selection and defer graph-feasibility and matched-exposure verification.",
+          "synopsis": "Separately verify graph feasibility and matched exposure.",
           "wording": "researcher-provided ordered synopsis expanded non-verbatim"
         }
       ]
@@ -775,6 +808,26 @@
       "Generic",
       "Reconnaissance"
     ],
+    "population_prevalence": {
+      "complete_strict_training": {
+        "malicious": 65152,
+        "records": 1655479,
+        "fraction": 0.03935537690299907,
+        "approximate_percent": 3.94
+      },
+      "primary_controlled_population": {
+        "malicious": 59763,
+        "records": 675406,
+        "fraction": 0.08848455595597315,
+        "approximate_percent": 8.85
+      },
+      "attack_only_task_windows": {
+        "attack_only": 6572,
+        "task_windows": 8889,
+        "fraction": 0.739340758240522,
+        "approximate_percent": 73.93
+      }
+    },
     "reference_eligibility_rule": "at least 1,000 malicious flows in every split",
     "qualification": "Training allocation support is verified; overall primary eligibility remains provisional until held-out and graph support are verified.",
     "provenance": "verification_bundle.zip results/step32_results.json"
@@ -1316,9 +1369,9 @@
     "phase2_train_and_exclusions": "immutable and unchanged",
     "primary_task_configuration": "researcher-approved production artifact; overwrite or regeneration prohibited",
     "sequence_catalog": "bound to five category canonical manifests",
-    "phase3_closure_evidence": "prepared for independent review",
-    "root_repository_freeze": "pending final researcher closure approval",
-    "phase3_frozen_tag": "does not exist"
+    "phase3_closure_evidence": "independently reviewed and researcher-approved; preserve unchanged scientific evidence",
+    "root_repository_freeze": "Researcher-approved closure; publish this closure commit and verify the annotated tag separately.",
+    "phase3_frozen_tag": "Authorized annotated tag phase3-frozen; target the final closure commit containing this record; verify actual remote tag object and peeled commit separately."
   },
   "historical_qualifications": {
     "A17": "Historical researcher-level exposure remains; corrected recomputation does not restore pristine researcher-unseen status.",
@@ -1329,7 +1382,7 @@
     "Five primary categories remain provisional overall until held-out and graph support are verified.",
     "Host concentration profiles are not graph topology and task-window counts are not independent sample counts.",
     "Statistical similarity does not establish learned transfer.",
-    "Of 8,889 controlled task windows, 6,572 (73.93%) are attack-only even though malicious flows are 8.85% of strict training traffic.",
+    "Of 8,889 controlled task windows, 6,572 (73.93%) are attack-only. Complete strict training contains 65,152 malicious records among 1,655,479 records (approximately 3.94%), while the primary controlled population contains 59,763 malicious records among 675,406 controlled records (approximately 8.85%).",
     "Graph-mean loss imbalance requires Phase 5 investigation.",
     "Final graph support, graph complexity and GPU feasibility remain unknown.",
     "Production task-scoped reader integration remains a Phase 4 verification obligation.",
@@ -1388,7 +1441,19 @@
     "temporary_evidence_identities": 8,
     "task_artifact_files": 18,
     "combined_regression_tests": 144,
-    "closure_status_must_remain": "CLOSURE_PREPARED_REVIEW_PENDING",
-    "closure_verdict_must_remain": "PENDING_RESEARCHER_APPROVAL"
+    "closure_status_must_remain": "CLOSED_RESEARCHER_APPROVED",
+    "closure_verdict_must_remain": "PASS_RESEARCHER_APPROVED"
+  },
+  "closure_approval": {
+    "date": "2026-12-04",
+    "step": "3.10c",
+    "researcher_approved": true,
+    "methodology_version": "1.4",
+    "independent_review": "PASS; CR01–CR03 resolved",
+    "reviewed_reconciled_json_sha256": "78cc5a5baec9a0f5f53536d2063d9d06e0d44333152394531d8c4e7c8019d570",
+    "reviewed_preparation_checkpoint": "7a8003d75b3031ae07822be701ae4324e3b9d02d",
+    "authorized_operation": "3.10d: closure-status updates, commit, push and annotated phase3-frozen tag",
+    "phase4_authorized": false,
+    "professor_approval": "separate and pending"
   }
 }

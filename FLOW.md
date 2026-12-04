@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved and Step 3.9 is closed. Step 3.10 has prepared the closure package for independent review; formal Phase 3 closure, repository freeze and Phase 4 authorization remain pending.
+**Status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closure and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. Step 3.10d authorizes the final closure commit and annotated `phase3-frozen` tag; verify the actual tag separately. Phase 4 remains unauthorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -9,7 +9,7 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 00 | Research design and information-access protocol | Closed — researcher approved 2026-11-30 |
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
 | 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
-| 03 | Attack analysis and task construction | Closure prepared; final researcher approval pending |
+| 03 | Attack analysis and task construction | Closed — researcher approved 2026-12-04 |
 | 04 | Heterogeneous graph construction | Not authorized |
 | 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
@@ -207,12 +207,12 @@ Phase 3 used only the verified strict-training metadata and approved F0-v1 refer
 - **Approved outcome:** SS01–SS08 preserve the primary configuration and defer 5-second unique, 30-second unique and 10-second repeated-benign production artifacts. Their counts are acceptance expectations, not measured artifacts. Repeated 5/30-second production remains unsupported by the current register.
 - **Limitations:** Each future configuration requires separate authorization and independent verification; outcome-driven selection is prohibited.
 
-### Step 3.10 — Phase review and closure preparation
+### Step 3.10 — Phase review and closure
 
 - **Purpose:** Consolidate all 112 policies, scientific results, implementation history, artifact identities and unresolved obligations.
-- **Result:** Methodology v1.4 candidate, documentation and publication-reviewed evidence package prepared with status `CLOSURE_PREPARED_REVIEW_PENDING` and verdict `PENDING_RESEARCHER_APPROVAL`.
+- **Result:** Preparation checkpoint `7a8003d75b3031ae07822be701ae4324e3b9d02d` preserved the closure candidate. Independent review passed after CR01–CR03 reconciliation. Methodology v1.4 and Phase 3 were formally researcher-approved on 2026-12-04; closure verdict `PASS_RESEARCHER_APPROVED`.
 - **Evidence:** [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip).
-- **Status:** Independent review and explicit researcher acceptance remain required. No closure commit or `phase3-frozen` tag has been created.
+- **Status:** Steps 3.10a–3.10c complete. Step 3.10d authorizes final closure-status updates, commit, push and the annotated `phase3-frozen` tag. The actual remote tag object and peeled commit must be verified separately; Phase 4 is not authorized.
 
 ## Phase 4 handoff — not authorized
 

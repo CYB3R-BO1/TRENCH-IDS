@@ -2,7 +2,7 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved and Step 3.9 is closed. The Phase 3 closure package is prepared for independent review; final closure approval, repository freeze and any `phase3-frozen` tag remain pending. Phase 4 is not authorized. Professor approval remains separate.
+**Current status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. The final closure commit and annotated `phase3-frozen` tag are authorized under Step 3.10d; verify the actual tag separately. Phase 4 is not authorized. Professor approval remains separate.
 
 This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. No graph or model has yet been constructed or trained in the rebuilt pipeline.
 
@@ -10,7 +10,7 @@ This solo research project investigates whether representations learned from pre
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.4 Phase 3 closure candidate; final researcher approval pending |
+| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.4 — researcher-approved Phase 3 closure |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
 | [AGENTS.md](AGENTS.md) | Human-guided execution, artifact protection and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
@@ -65,4 +65,4 @@ Do not rerun task preparation or preprocessing against existing frozen local out
 
 ## Next gate
 
-Independent review and explicit researcher acceptance of Step 3.10 are required before Phase 3 may be formally closed or frozen. Phase 4 planning requires separate authorization after closure. Professor approval remains pending.
+Step 3.10 independent review passed and the researcher approved Phase 3 closure on 2026-12-04. Preserve the approved artifacts and verify the annotated `phase3-frozen` tag against the final closure commit. Phase 4 planning requires separate authorization. Professor approval remains pending.

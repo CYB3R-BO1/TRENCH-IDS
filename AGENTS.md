@@ -4,7 +4,7 @@
 
 This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at `step1-frozen` and Phase 2 at `phase2-frozen`.
 
-Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 and the primary production task artifacts are researcher-approved; Step 3.9 is closed. Step 3.10 has prepared a closure package for independent review, but Phase 3 is not formally closed or frozen. Professor approval is separate. Phase 4 is not authorized.
+Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closure and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. Professor approval is separate. Phase 4 is not authorized.
 
 ## Human-guided workflow
 
@@ -29,7 +29,7 @@ Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 and the prim
 - The task-specification fingerprint is `78e6edcd85dd195a90978e3ebba170109258f4804e0f4a45d78de160614da361`; the configuration canonical fingerprint is `e09d2f8d7063b1787b4484c008d24beac4ba2c492e6f8a840fe0c2a2f126e8a4`.
 - Do not materialize the 5-second unique, 30-second unique or 10-second repeated-benign sensitivities without separate approval. Repeated-benign 5/30-second production is unsupported by the current acceptance register.
 - Do not prepare validation/test tasks. The strict train-only constructor currently rejects processed roots containing held-out partition directories; any future compatibility change requires explicit independent review.
-- Preserve [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip). They are closure-preparation evidence, not proof of final Phase 3 approval.
+- Preserve [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip). The closure record includes formal researcher approval; the bundle preserves original execution evidence.
 - Task construction and preprocessing are single-controlled-process operations. Do not run concurrent preparation or mutation.
 
 ## Information-access and learner rules
@@ -56,4 +56,4 @@ Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 and the prim
 
 ## Current gate
 
-The current permitted action is independent review and final researcher consideration of Step 3.10. Phase 3 is not yet formally closed; no `phase3-frozen` tag exists. Phase 4 requires separate approval after closure. No commit, push or tag action is authorized.
+The researcher authorized only the final Phase 3 closure commit, push and annotated `phase3-frozen` tag under Step 3.10d. Verify the actual tag against the closure commit. Preserve all frozen artifacts. No further commit, push, tag action or Phase 4 operation is authorized without separate researcher approval.

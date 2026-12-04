@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.4 — Phase 3 closure candidate (final researcher approval pending)
-**Date:** 2026-12-02
-**Status:** Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9, its 112-policy contract, corrected implementation and primary production artifacts are researcher-approved; Step 3.9 is closed. The Step 3.10 closure package is prepared for independent review, but Phase 3 is not formally closed or frozen. Phase 4 and validation/test preparation remain unauthorized. Professor review is separate and pending.
+**Version:** 1.4 — Phase 3 closure (researcher-approved 2026-12-04)
+**Date:** 2026-12-04
+**Status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3's 112-policy contract, corrected implementation, primary production artifacts and reconciled closure package were approved on 2026-12-04. Step 3.10d authorizes the final closure commit and annotated `phase3-frozen` tag; verify the actual tag separately. Phase 4 and validation/test preparation remain unauthorized. Professor review is separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -263,7 +263,7 @@ Researcher orchestration performs global verification. A learner receives only a
 
 The 5-second unique, 30-second unique and 10-second repeated-benign configurations are acceptance expectations only and remain unmaterialized. Their construction requires separate authorization and independent verification. Validation/test tasks, ToN-IoT rebuilding, graphs and models remain deferred.
 
-**Output/gate:** Reviewed constructor and tests; immutable primary task references; verified production membership and sequences; publication-reviewed Phase 3 evidence. Step 3.10 is a closure candidate pending final researcher approval. Phase 4 remains unauthorized.
+**Output/gate:** Reviewed constructor and tests; immutable primary task references; verified production membership and sequences; publication-reviewed Phase 3 evidence. Step 3.10 passed independent review and was formally researcher-approved on 2026-12-04. Phase 4 remains unauthorized.
 
 ## Phase 4 — Heterogeneous graph construction
 
@@ -479,4 +479,4 @@ References motivate the design; they do not establish the novelty or expected pe
 
 **Experimental:** actual graph benefit, learned transfer, relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism.
 
-Phases 0, 1 and 2 are formally closed. Phase 3 operations 3.1–3.9 are researcher-approved, but methodology v1.4 and formal Phase 3 closure remain pending final review. No `phase3-frozen` tag exists. Professor review remains separate. Phase 4 is not authorized.
+Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Methodology v1.4 and the Phase 3 closure package were approved on 2026-12-04. The annotated `phase3-frozen` tag is authorized for the final closure commit and must be verified separately. Professor review remains separate. Phase 4 is not authorized.
