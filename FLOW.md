@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved. Step 4.5 has prepared methodology v1.5 and the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`; Phase 4 is not yet formally closed or frozen. Phase 5 remains unauthorized.
+**Status:** Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -10,7 +10,7 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
 | 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
 | 03 | Attack analysis and task construction | Closed — researcher approved 2026-12-04 |
-| 04 | Heterogeneous graph construction | Closure package ready — final researcher approval pending |
+| 04 | Heterogeneous graph construction | Closed — researcher approved 2026-12-08 |
 | 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
 ## Human approval gate
@@ -237,8 +237,8 @@ Phase 3 used only the verified strict-training metadata and approved F0-v1 refer
 - **Evidence:** Original audit program and exact results are preserved in the Phase 4 [verification bundle](evidence/phase-4/verification_bundle.zip); consolidated results are in [phase4_results.json](evidence/phase-4/phase4_results.json).
 - **Limitations:** Peak process RAM was unavailable and is researcher-approved for deferral to Phase 5. Calculated array payload is not measured process, framework or GPU memory. Structural sharing does not establish learned transfer.
 
-### Step 4.5 — Phase review and closure preparation
+### Step 4.5 — Phase review and closure
 
 - **Purpose:** Preserve the approved implementation and evidence, advance the methodology to v1.5 and record remaining model-stage obligations without adding experiments.
 - **Result:** Exactly two graph files, two Phase 4 evidence files and four root documents form the closure candidate. Frozen preprocessing and task artifacts remain unchanged.
-- **Status:** `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not formally closed or frozen; no closure commit, push or tag is authorized by this preparation step. Phase 5 remains unauthorized.
+- **Status:** `PASS_RESEARCHER_APPROVED`. Preparation checkpoint `af5b2fa8d9b275def72572291c426b4f641b0b92` passed final review; methodology v1.5 and Phase 4 were formally approved on 2026-12-08. Final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized.

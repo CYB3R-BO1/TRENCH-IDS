@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.5 — Phase 4 closure candidate (pending final researcher approval)
-**Date:** 2026-12-04
-**Status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 and the corrected graph implementation are researcher-approved. Step 4.5 has prepared the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`; Phase 4 is not yet formally closed or frozen. Phase 5, validation/test preparation and professor approval remain separate and pending.
+**Version:** 1.5 — Phase 4 closure (researcher-approved 2026-12-08)
+**Date:** 2026-12-08
+**Status:** Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized. Validation/test preparation and professor approval remain separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -281,7 +281,7 @@ The complete primary training audit constructed every one of 8,889 graphs exactl
 
 Measured lazy loading and construction took 22.580 seconds; the full independent audit took 119.246 seconds. Maximum learner array payload was calculated as 404,341 bytes, and the hypothetical sum across all graphs was 258,969,586 bytes. These calculated payloads are not measured process, framework or GPU memory. Peak process RAM was unavailable in Step 4.4 and its measurement is explicitly deferred to Phase 5 with researcher acceptance.
 
-**Output/gate:** Steps 4.1–4.4 are researcher-approved. Step 4.5 preserves the implementation and evidence and prepares methodology v1.5 with status `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not formally closed or frozen until final researcher acceptance; Phase 5 remains unauthorized.
+**Output/gate:** Steps 4.1–4.5 are researcher-approved. Step 4.5 preserves the implementation and evidence; methodology v1.5 and Phase 4 were formally approved on 2026-12-08. Verdict `PASS_RESEARCHER_APPROVED`; verify the authorized annotated freeze tag separately. Phase 5 remains unauthorized.
 
 ## Phase 5 — Static intrusion detection and representation learning
 
@@ -482,4 +482,4 @@ References motivate the design; they do not establish the novelty or expected pe
 
 **Experimental:** actual graph benefit, learned transfer, relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism.
 
-Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved; methodology v1.5 and the Step 4.5 closure package are pending final researcher approval. Phase 4 is not yet formally closed or frozen. Phase 5 and professor review remain separate and pending.
+Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized. Professor review remains separate and pending.

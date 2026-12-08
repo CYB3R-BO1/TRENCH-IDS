@@ -2,7 +2,7 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved; Step 4.5 has prepared methodology v1.5 and the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not yet formally closed or frozen, Phase 5 is not authorized, and professor approval remains separate.
+**Current status:** Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized. Professor approval remains separate and pending.
 
 This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. The rebuilt pipeline now constructs verified task-scoped heterogeneous graphs lazily; no graph dataset has been persisted and no model has been trained.
 
@@ -10,7 +10,7 @@ This solo research project investigates whether representations learned from pre
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.5 — Phase 4 closure candidate pending researcher approval |
+| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.5 — researcher-approved Phase 4 closure |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
 | [AGENTS.md](AGENTS.md) | Human-guided execution, artifact protection and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
@@ -71,4 +71,4 @@ Do not rerun task preparation, preprocessing or the production graph audit again
 
 ## Next gate
 
-Step 4.5 is ready for final researcher review. Formal Phase 4 closure, a closure commit or tag, and all Phase 5 model work require separate authorization. Professor approval remains pending.
+Step 4.5 passed final review and was researcher-approved on 2026-12-08. Preserve the approved artifacts and verify the annotated `phase4-frozen` tag against the final closure commit. All Phase 5 model work requires separate authorization. Professor approval remains pending.
