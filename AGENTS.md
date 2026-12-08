@@ -4,7 +4,7 @@
 
 This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at `step1-frozen` and Phase 2 at `phase2-frozen`.
 
-Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closure and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. Professor approval is separate. Phase 4 is not authorized.
+Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved. Step 4.5 has prepared methodology v1.5 and the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`; Phase 4 is not yet formally closed or frozen. Professor approval is separate. Phase 5 is not authorized.
 
 ## Human-guided workflow
 
@@ -32,6 +32,14 @@ Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closur
 - Preserve [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip). The closure record includes formal researcher approval; the bundle preserves original execution evidence.
 - Task construction and preprocessing are single-controlled-process operations. Do not run concurrent preparation or mutation.
 
+## Phase 4 closure-candidate artifacts
+
+- The reviewed [graph constructor](src/graph_construct.py) and [12-test graph suite](tests/test_graph_construct.py) are approved identities and must not be changed without a new authorized implementation operation.
+- One graph is constructed lazily per authorized task window. Do not persist or cache a graph dataset, truncate graphs, drop records or introduce new relations without approval.
+- Preserve the six-node, seven-relation and fourteen-edge representation; frozen F0-v1 Flow features; constant auxiliary features; directed HostPair identities; protocol-qualified ports; and exact valid L7 byte identities.
+- Trusted loading must remain bound to the verified task configuration, authoritative preprocessing manifest and consumed file identities. Learner-facing graph objects must not expose unrestricted arrays or raw structural identities.
+- Preserve [phase4_results.json](evidence/phase-4/phase4_results.json) and [verification_bundle.zip](evidence/phase-4/verification_bundle.zip). They are closure-preparation evidence until final researcher approval.
+
 ## Information-access and learner rules
 
 - Keep researcher orchestration, learner access and evaluator access logically separate.
@@ -52,8 +60,8 @@ Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closur
 - Fail closed on checksum, schema, count, validity, authorization, temporal, conservation or publication errors. Never silently repair, clip, wrap, impute or reassign records.
 - Preserve stable dataset-qualified record IDs, exact physical-window membership and deterministic ordering.
 - Distinguish measured results from expectations. Report negative results, unavailable evidence and limitations; hashes establish consistency, not authentication.
-- No graph construction, model training, validation/test preparation or ToN-IoT processing is authorized by the Phase 3 closure package.
+- No model training, validation/test preparation, sensitivity construction or ToN-IoT processing is authorized by the Phase 4 closure candidate.
 
 ## Current gate
 
-The researcher authorized only the final Phase 3 closure commit, push and annotated `phase3-frozen` tag under Step 3.10d. Verify the actual tag against the closure commit. Preserve all frozen artifacts. No further commit, push, tag action or Phase 4 operation is authorized without separate researcher approval.
+The current permitted action is final researcher review of Step 4.5. Preserve all frozen and closure-candidate artifacts. Do not commit, push, create a `phase4-frozen` tag or begin Phase 5 without separate researcher approval.

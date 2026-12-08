@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.4 — Phase 3 closure (researcher-approved 2026-12-04)
+**Version:** 1.5 — Phase 4 closure candidate (pending final researcher approval)
 **Date:** 2026-12-04
-**Status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3's 112-policy contract, corrected implementation, primary production artifacts and reconciled closure package were approved on 2026-12-04. Step 3.10d authorizes the final closure commit and annotated `phase3-frozen` tag; verify the actual tag separately. Phase 4 and validation/test preparation remain unauthorized. Professor review is separate and pending.
+**Status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 and the corrected graph implementation are researcher-approved. Step 4.5 has prepared the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`; Phase 4 is not yet formally closed or frozen. Phase 5, validation/test preparation and professor approval remain separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -259,26 +259,29 @@ Preparation is explicit, single-configuration, non-overwriting and fail-closed. 
 
 Preserve P01–P06: DoS↔Fuzzers, Generic↔Exploits and Exploits↔Fuzzers. Training seeds are 11, 23, 37, 53 and 71; full-order seeds are 101, 227, 307, 401 and 503. Orders use SHA-256 of UTF-8 `seed:raw_label` with a lexical tie-break. The engineering pilot is Exploits→Fuzzers, seed 11. The provisional budget is 2,297 updates with checkpoints 0, 23, 230, 575, 1,149 and 2,297. Sequence generation does not authorize training.
 
-Researcher orchestration performs global verification. A learner receives only a task-scoped membership view after trusted verification and never receives unrestricted upstream arrays, future-task membership, global ownership, all-class researcher statistics or supervision beyond the introduced task. Production reader integration remains a Phase 4 obligation.
+Researcher orchestration performs global verification. A learner receives only a task-scoped membership view after trusted verification and never receives unrestricted upstream arrays, future-task membership, global ownership, all-class researcher statistics or supervision beyond the introduced task. Phase 4 implements this boundary through trusted task-scoped lazy graph loading; logical isolation is not an operating-system sandbox.
 
 The 5-second unique, 30-second unique and 10-second repeated-benign configurations are acceptance expectations only and remain unmaterialized. Their construction requires separate authorization and independent verification. Validation/test tasks, ToN-IoT rebuilding, graphs and models remain deferred.
 
-**Output/gate:** Reviewed constructor and tests; immutable primary task references; verified production membership and sequences; publication-reviewed Phase 3 evidence. Step 3.10 passed independent review and was formally researcher-approved on 2026-12-04. Phase 4 remains unauthorized.
+**Output/gate:** Reviewed constructor and tests; immutable primary task references; verified production membership and sequences; publication-reviewed Phase 3 evidence. Step 3.10 passed independent review and was formally researcher-approved on 2026-12-04. Phase 4 execution was separately authorized and is summarized below.
 
 ## Phase 4 — Heterogeneous graph construction
 
 **Objective:** Expose meaningful network relationships to flow-level prediction.
 
-1. Specify the graph schema, node attributes, edge directions and semantic relation groups.
-2. Manually construct a small synthetic window and compute expected node/edge counts and feature values.
-3. Implement deterministic graph conversion, flow labels and metadata; verify against the example before scaling.
-4. Audit graph size, degrees, connectivity, isolated flows, relation density, RAM and storage. Define oversized-graph behavior explicitly; no silent truncation or dropping.
+One independent graph is constructed lazily for each authorized controlled task window. The approved schema has six node types: Flow, Host, directed HostPair, protocol-qualified Port, Protocol and Service. Seven semantic relations—source host, destination host, host pair, source port, destination port, protocol and service—each have a separately named reverse edge, yielding fourteen directed computational edge types. No additional edges are introduced.
 
-Conceptual node types: Flow, Host, Port, Protocol and Service. Additional structural entities are allowed only if needed for a justified relation. Seven candidate semantic groups: source host, destination host, host pair, source port, destination port, protocol and service. Source/destination roles must remain distinguishable even if node types are shared. Define forward/reverse computational edges so that messages reach supervised flow nodes; a host-to-host edge alone does not establish a usable host-pair branch.
+Flow nodes preserve the frozen 38-dimensional F0-v1 Float32 vectors exactly. Every auxiliary node has the constant Float32 feature `[1.0]`. Binary flow labels and stable record IDs remain nonpredictive supervision or verification metadata. Host and directed HostPair identities are graph-local equality keys; Port identity is `(protocol, port)` and is present only for TCP/UDP; Service identity is the exact valid raw L7 UTF-8 byte string. Missing service information omits the relation and never creates a shared unknown identity. No global vocabulary, endpoint embedding or fitted graph state is allowed.
 
-Flow nodes use approved traffic features. Other nodes use fixed semantic features, constants or identity-free aggregates where justified. Do not expose ground truth in aggregates or use global host embeddings. Require one flow node per included record, valid endpoints and labels, no cross-window or cross-split edges, deterministic construction and no future-task information.
+Local indices are assigned deterministically on first occurrence in canonical flow order, processing source before destination. Duplicate records remain distinct Flow nodes. Task membership is filtered before graph-local grouping, and trusted orchestration verifies the task binding, authoritative preprocessing manifest and consumed file identities once per loading session. Learner-facing graph objects expose neither unrestricted arrays nor raw structural identities. Graphs are constructed on demand and are not persisted or cached as a dataset.
 
-**Output/gate:** Verified graph representation and measured resource needs; the researcher can manually reproduce a small graph.
+The approved synthetic fixture contains six flows, 26 total nodes, 38 forward and 38 reverse edges, and exact expected features, labels and edge indices. The corrected implementation passed 12 focused graph tests and the complete 156-test regression suite.
+
+The complete primary training audit constructed every one of 8,889 graphs exactly once: 675,406 Flow nodes, 1,787,491 total graph-local nodes and 9,449,008 directed edges. There were 1,214 singleton-flow graphs and no missing, duplicated, isolated or truncated flow nodes. Flow count was strongly skewed (median 7, P95 311, maximum 1,061); the largest graph had 2,147 nodes and 14,854 directed edges. Source-port sharing was 22.66% of applicable flows, substantially below destination-port sharing (72.26%) and the other relation groups. Protocol, Service and destination-Port nodes exhibited high local degrees. These structural measurements are descriptive and do not establish detection benefit or learned knowledge transfer.
+
+Measured lazy loading and construction took 22.580 seconds; the full independent audit took 119.246 seconds. Maximum learner array payload was calculated as 404,341 bytes, and the hypothetical sum across all graphs was 258,969,586 bytes. These calculated payloads are not measured process, framework or GPU memory. Peak process RAM was unavailable in Step 4.4 and its measurement is explicitly deferred to Phase 5 with researcher acceptance.
+
+**Output/gate:** Steps 4.1–4.4 are researcher-approved. Step 4.5 preserves the implementation and evidence and prepares methodology v1.5 with status `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not formally closed or frozen until final researcher acceptance; Phase 5 remains unauthorized.
 
 ## Phase 5 — Static intrusion detection and representation learning
 
@@ -473,10 +476,10 @@ References motivate the design; they do not establish the novelty or expected pe
 
 ## 7. Decision register
 
-**Frozen/approved:** domain-incremental binary flow detection; UNSW primary/ToN secondary; graph-based relation transfer with matched comparisons; AP; fine-tuning/EWC/replay comparators; leakage-controlled evaluation; A01–A18; exact UNSW identity and stable IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; the 112-policy primary task specification; reviewed task implementation; 10-second unique-benign training membership; six directional contrasts; five order seeds; five training seeds; canonical manifests and primary sequence identities.
+**Frozen/approved:** domain-incremental binary flow detection; UNSW primary/ToN secondary; graph-based relation transfer with matched comparisons; AP; fine-tuning/EWC/replay comparators; leakage-controlled evaluation; A01–A18; exact UNSW identity and stable IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; the 112-policy primary task specification; reviewed task implementation; 10-second unique-benign training membership; six directional contrasts; five order seeds; five training seeds; canonical manifests and primary sequence identities; the six-node, seven-relation, fourteen-edge task-scoped graph representation; exact graph-local structural identities; constant auxiliary features; lazy verified construction; and the complete primary training graph audit.
 
-**Provisional:** overall primary-category eligibility, held-out support, validation/test preparation, ToN-IoT rebuild policy, graph node/edge schema and applicability, service representation, the 2,297-update budget, exact experimental breadth and resource caps. Amendments require approval and renewed validation where applicable.
+**Provisional:** overall primary-category eligibility, held-out support, validation/test preparation, ToN-IoT rebuild policy, the 2,297-update budget, model architecture, training recipe, exact experimental breadth and resource caps. Amendments require approval and renewed validation where applicable.
 
 **Experimental:** actual graph benefit, learned transfer, relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism.
 
-Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Methodology v1.4 and the Phase 3 closure package were approved on 2026-12-04. The annotated `phase3-frozen` tag is authorized for the final closure commit and must be verified separately. Professor review remains separate. Phase 4 is not authorized.
+Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved; methodology v1.5 and the Step 4.5 closure package are pending final researcher approval. Phase 4 is not yet formally closed or frozen. Phase 5 and professor review remain separate and pending.

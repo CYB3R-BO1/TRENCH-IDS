@@ -2,25 +2,29 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. The final closure commit and annotated `phase3-frozen` tag are authorized under Step 3.10d; verify the actual tag separately. Phase 4 is not authorized. Professor approval remains separate.
+**Current status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved; Step 4.5 has prepared methodology v1.5 and the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not yet formally closed or frozen, Phase 5 is not authorized, and professor approval remains separate.
 
-This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. No graph or model has yet been constructed or trained in the rebuilt pipeline.
+This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. The rebuilt pipeline now constructs verified task-scoped heterogeneous graphs lazily; no graph dataset has been persisted and no model has been trained.
 
 ## Repository navigation
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.4 — researcher-approved Phase 3 closure |
+| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.5 — Phase 4 closure candidate pending researcher approval |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
 | [AGENTS.md](AGENTS.md) | Human-guided execution, artifact protection and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
 | [tests/test_preprocess.py](tests/test_preprocess.py) | 67 preprocessing regression tests |
 | [src/task_construct.py](src/task_construct.py) | Reviewed deterministic task-construction implementation |
 | [tests/test_task_construct.py](tests/test_task_construct.py) | 77 task-construction regression tests |
+| [src/graph_construct.py](src/graph_construct.py) | Approved lazy task-scoped heterogeneous graph construction |
+| [tests/test_graph_construct.py](tests/test_graph_construct.py) | 12 focused graph-construction and loader-integrity tests |
 | [evidence/phase-1/](evidence/phase-1/) | Phase 1 dataset-inspection evidence and feature dictionary |
 | [evidence/phase-2/](evidence/phase-2/) | Phase 2 policies, preprocessing evidence and verification bundle |
 | [phase3_results.json](evidence/phase-3/phase3_results.json) | Consolidated Phase 3 policies, measurements, identities and closure state |
 | [verification_bundle.zip](evidence/phase-3/verification_bundle.zip) | Publication-reviewed Step 3.2, 3.4, 3.6 and 3.9b evidence |
+| [phase4_results.json](evidence/phase-4/phase4_results.json) | Consolidated Phase 4 schema, verification and production audit evidence |
+| [verification_bundle.zip](evidence/phase-4/verification_bundle.zip) | Original Step 4.4 audit program, results and reproduction inventory |
 | [archive/](archive/) | Preserved historical research and evidence |
 | `data/` | Local raw, processed and task artifacts; intentionally Git-ignored |
 
@@ -45,11 +49,13 @@ The approved primary task configuration is local at `data/tasks/NF-UNSW-NB15-v3/
 
 The reference-based configuration comprises 18 files: a physical-window inventory, five category-specific membership/window pairs and manifests, a deterministic sequence catalog, and a configuration manifest. These are controlled task populations, not heterogeneous graphs. Raw, processed and task data are not committed.
 
+Each authorized task window is converted lazily into an independent heterogeneous graph with Flow, Host, directed HostPair, protocol-qualified Port, Protocol and exact valid Service nodes. Seven semantic relations produce fourteen directed computational edge types. Flow nodes retain the frozen 38-dimensional F0 vectors; auxiliary nodes use constant `[1.0]` features. The complete production audit verified 8,889 graphs, 675,406 Flow nodes and 9,449,008 directed edges without missing, duplicated, isolated or truncated flows. Graph sizes are skewed and source-port sharing is substantially lower than other relations; neither observation establishes learned transfer.
+
 The 5-second unique, 30-second unique and 10-second repeated-benign configurations remain expectation-only sensitivities and have not been materialized. Validation/test task construction also remains unauthorized.
 
 ## Verification commands
 
-Run the complete 144-test synthetic regression suite:
+Run the complete 156-test synthetic regression suite:
 
 ```powershell
 python -B -m unittest discover -s tests
@@ -61,8 +67,8 @@ Read-only verification of the existing primary task configuration is permitted o
 python -B src/task_construct.py verify --processed-root data/processed/NF-UNSW-NB15-v3/F0-v1 --partition train --window-ms 10000 --allocation unique-benign-v1 --output-root data/tasks/NF-UNSW-NB15-v3/F0-v1/task-v1
 ```
 
-Do not rerun task preparation or preprocessing against existing frozen local outputs. No learner process, graph construction or model training is authorized by these commands.
+Do not rerun task preparation, preprocessing or the production graph audit against existing frozen local outputs. No learner process or model training is authorized by these commands.
 
 ## Next gate
 
-Step 3.10 independent review passed and the researcher approved Phase 3 closure on 2026-12-04. Preserve the approved artifacts and verify the annotated `phase3-frozen` tag against the final closure commit. Phase 4 planning requires separate authorization. Professor approval remains pending.
+Step 4.5 is ready for final researcher review. Formal Phase 4 closure, a closure commit or tag, and all Phase 5 model work require separate authorization. Professor approval remains pending.

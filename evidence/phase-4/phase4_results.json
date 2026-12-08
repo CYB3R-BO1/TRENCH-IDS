@@ -1,0 +1,2065 @@
+{
+  "closure_status": "READY_FOR_RESEARCHER_APPROVAL",
+  "evidence": {
+    "original_private_locations_not_published": true,
+    "originals": {
+      "step44_graph_audit.py": {
+        "sha256": "89b77c8680e7c7a1041769ba8c50fd4dd31e1a820364b34610dcc1cfed55ca96",
+        "size_bytes": 34455
+      },
+      "step44_results_temp.json": {
+        "sha256": "389791be3edc15454deef3bfb9427175f8ec137972674419dd72b8682d9e37ed",
+        "size_bytes": 53784
+      }
+    },
+    "privacy_review": "no personal absolute paths, IPv4 literals or credential markers detected",
+    "verification_bundle": {
+      "crc_check": "passed",
+      "members": {
+        "EVIDENCE_INVENTORY.md": {
+          "sha256": "c7a4c3824e27d309c4aa564b678ba31d656f507b80bff72fcfd3676167e8cb8b",
+          "size_bytes": 1161
+        },
+        "step44_graph_audit.py": {
+          "sha256": "89b77c8680e7c7a1041769ba8c50fd4dd31e1a820364b34610dcc1cfed55ca96",
+          "size_bytes": 34455
+        },
+        "step44_results_temp.json": {
+          "sha256": "389791be3edc15454deef3bfb9427175f8ec137972674419dd72b8682d9e37ed",
+          "size_bytes": 53784
+        }
+      },
+      "path": "evidence/phase-4/verification_bundle.zip",
+      "sha256": "de560d611b31cc194bd67f9a7f17453baf5f478b2010338c26843e0f447e9348",
+      "size_bytes": 18347
+    }
+  },
+  "frozen_inputs": {
+    "pre_post_hashes_match": {
+      "processed": true,
+      "tasks": true
+    },
+    "processed_artifacts": {
+      "manifest.json": {
+        "sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
+        "size_bytes": 643
+      },
+      "temporal_exclusions.json": {
+        "sha256": "21d0a49ce40c9ef75d95c97f7e1c92ed8e54ac297d540cd517345b1522c22046",
+        "size_bytes": 11648
+      },
+      "train/features.npy": {
+        "sha256": "6644b5bbbe618a30387168079c30f5fe1df66ebafafe165c940702fc5c69839f",
+        "size_bytes": 251632936
+      },
+      "train/l7_codes.bin": {
+        "sha256": "58f60ce2d3291392c51503f04cf84397e0b57cf59e170becd548dc0ba4cf9fa1",
+        "size_bytes": 6044020
+      },
+      "train/manifest.json": {
+        "sha256": "16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80",
+        "size_bytes": 12924
+      },
+      "train/metadata.npy": {
+        "sha256": "e08ac3f04616ea419319ba910de9dcbb1e992ae77f24103c606a2ee0ce366524",
+        "size_bytes": 86085292
+      },
+      "train/quality.npy": {
+        "sha256": "746c4eafe288c24f67accda42c18bb0ce8bc7430738a250b4223377616c65f42",
+        "size_bytes": 46353604
+      },
+      "train/supervision.npy": {
+        "sha256": "43b1f7e13d7be206b47fd5bf8d68e4ca1a49afc89ab550b493a66f89677ca7cc",
+        "size_bytes": 3311086
+      }
+    },
+    "task_artifacts": {
+      "DoS/manifest.json": {
+        "sha256": "55a5b928387073ad466bae0e1ef8b9f37fac98c540aa5202670f64ae4363014e",
+        "size_bytes": 1428
+      },
+      "DoS/members.npy": {
+        "sha256": "365319257693a4fb744d738ea7b475d65638c37cc85d88331e166ba0b2a28c65",
+        "size_bytes": 1148652
+      },
+      "DoS/windows.npy": {
+        "sha256": "0e786cc4386d4ebb7166790c16b9be51ef0ceb3daa6d51cd6e164614f98ede94",
+        "size_bytes": 31800
+      },
+      "Exploits/manifest.json": {
+        "sha256": "43a04537b2687f6975010b43ca1db20b010a568099d890daa80089fc127eab89",
+        "size_bytes": 1438
+      },
+      "Exploits/members.npy": {
+        "sha256": "9b549f3b11de788f7cd0200d6794ac95981c5dd4fc73e8bd45e3fe605969a528",
+        "size_bytes": 2135904
+      },
+      "Exploits/windows.npy": {
+        "sha256": "1e5e696ee3b7c4709d37d2d274beef860353fe5551754d479dea8478a825e36f",
+        "size_bytes": 55320
+      },
+      "Fuzzers/manifest.json": {
+        "sha256": "b63b0bdb2ce9fdb649bc9711abb4b3da2e56ea404ca1db174702a2494e4c5fed",
+        "size_bytes": 1436
+      },
+      "Fuzzers/members.npy": {
+        "sha256": "9aca79954fbcd97046e302ddf0429d4b83a46b1b42e718707d43102bad9ecda1",
+        "size_bytes": 1368948
+      },
+      "Fuzzers/windows.npy": {
+        "sha256": "bce64c647f4d108898e87aea18eb7d66f4647e82db66584f07f5fc8f10e27d63",
+        "size_bytes": 34056
+      },
+      "Generic/manifest.json": {
+        "sha256": "fa73a3fe22040395fd669a46981e9f7c1ab2d90ae98d90272596e5e99721b607",
+        "size_bytes": 1436
+      },
+      "Generic/members.npy": {
+        "sha256": "28e89b9ca50af2b73e63e57b52a3d800badae248a05610c8c4802c485eb78213",
+        "size_bytes": 1555536
+      },
+      "Generic/windows.npy": {
+        "sha256": "47cc235b0c256ebc8b61b7c41567825aa4ca3dfccfb292b90d0b141103f4c0f8",
+        "size_bytes": 41352
+      },
+      "Reconnaissance/manifest.json": {
+        "sha256": "59f857974b83e460ac838c0600f83c0c1eede4f725f093defc9ad3a266ab8bcd",
+        "size_bytes": 1443
+      },
+      "Reconnaissance/members.npy": {
+        "sha256": "46dc93c33d6f5b84ddf7ff1c68956851eeed55e5a978075768e341237ffcbdb6",
+        "size_bytes": 1896792
+      },
+      "Reconnaissance/windows.npy": {
+        "sha256": "1fbc323127aa30f716ab0c4198637b401dfc2698ebc11cb2c588446d359d4f7e",
+        "size_bytes": 51768
+      },
+      "manifest.json": {
+        "sha256": "d20970c559c8f443cd4c098fc0559b1308e79579e6543059f3d9b8f5817a22b1",
+        "size_bytes": 5059
+      },
+      "physical_windows.npy": {
+        "sha256": "84ae72b94fb2b03e72f70e7b93783d0ea11f6ebfbbafae606fc47df5560efa6a",
+        "size_bytes": 328633
+      },
+      "sequences.json": {
+        "sha256": "888f2df6fd9830eceb55922a32d225bf908865fc2d418726079301d29bae9b60",
+        "size_bytes": 1925
+      }
+    }
+  },
+  "graph_contract": {
+    "auxiliary_features": [
+      1.0
+    ],
+    "computational_edge_types": 14,
+    "construction": "lazy, task-scoped and nonpersistent",
+    "construction_unit": "one independent graph per authorized controlled task window",
+    "duplicate_records": "retained as distinct Flow nodes",
+    "flow_features": "unchanged frozen 38-dimensional F0-v1 Float32 vectors",
+    "host_pair_semantics": "directed ordered source/destination endpoint pair",
+    "labels": "binary flow labels stored separately from predictive inputs",
+    "learner_boundary": "graph object excludes endpoint identities, timestamps, attack categories and stable record IDs from predictive features",
+    "local_indexing": "deterministic first occurrence in canonical flow order; source before destination",
+    "node_types": [
+      "Flow",
+      "Host",
+      "HostPair",
+      "Port",
+      "Protocol",
+      "Service"
+    ],
+    "reverse_edges": "separately named row-swapped reverse for every semantic relation",
+    "semantic_relations": [
+      "source_host",
+      "destination_host",
+      "host_pair",
+      "source_port",
+      "destination_port",
+      "protocol",
+      "service"
+    ],
+    "structural_identity": {
+      "host": "graph-local exact IPv4 equality key; never a predictive magnitude",
+      "host_pair": "graph-local ordered endpoint pair",
+      "persistent_vocabulary_or_embedding": false,
+      "port": "graph-local (protocol, port) identity; TCP/UDP only",
+      "protocol": "graph-local exact protocol code",
+      "service": "graph-local exact valid raw UTF-8 L7 bytes; unavailable values omit the relation"
+    }
+  },
+  "implementation": {
+    "dependencies": [
+      "Python standard library",
+      "NumPy",
+      "unittest"
+    ],
+    "loader_integrity": "verified configuration -> authoritative preprocessing manifest -> consumed file identities, checked once per trusted session",
+    "source": {
+      "path": "src/graph_construct.py",
+      "sha256": "04bd6781c23a1d44f9f67247c9089ce31e622c04db1dc76b1cec366a902553da"
+    },
+    "tests": {
+      "path": "tests/test_graph_construct.py",
+      "sha256": "05bd8f7ebb4b0d8f82df508dd8eb726d9e4f7e6feac2000618a90f64792530e0"
+    }
+  },
+  "limitations": [
+    "Actual process RAM measurement is deferred to Phase 5.",
+    "GPU training feasibility remains unmeasured.",
+    "Model architecture and training recipe remain undecided.",
+    "Graph-based detection and knowledge-transfer benefits remain unverified.",
+    "A matched flat-plus-structural baseline remains required for strong message-passing claims.",
+    "Validation/test preparation, ToN-IoT and sensitivity configurations remain deferred.",
+    "Professor approval remains separate and pending.",
+    "Hashes establish integrity consistency, not cryptographic authentication."
+  ],
+  "methodology": {
+    "status": "pending final Phase 4 closure approval",
+    "version": "1.5"
+  },
+  "operation": "Step 4.5 \u2014 Phase Review and Closure",
+  "phase_5_obligations": [
+    "Measure actual process and GPU memory during model feasibility work.",
+    "Select and verify model architecture and training recipe without future-task access.",
+    "Compare flat, matched flat-plus-structural and heterogeneous graph models fairly.",
+    "Establish whether message passing improves detection or transfer before making strong claims.",
+    "Keep validation/test preparation and model selection separately authorized and leakage controlled."
+  ],
+  "production_audit": {
+    "environment": {
+      "numpy": "1.26.4",
+      "platform": "Windows-10-10.0.26300-SP0",
+      "python": "3.10.11"
+    },
+    "integrity": {
+      "graph_implementation_sha256": "04bd6781c23a1d44f9f67247c9089ce31e622c04db1dc76b1cec366a902553da",
+      "graph_tests_sha256": "05bd8f7ebb4b0d8f82df508dd8eb726d9e4f7e6feac2000618a90f64792530e0",
+      "processed_artifacts": {
+        "manifest.json": {
+          "sha256": "35d0851912919d44e572fd11343775dd2ad22cdd32e78e75c7cd125cd7510440",
+          "size_bytes": 643
+        },
+        "temporal_exclusions.json": {
+          "sha256": "21d0a49ce40c9ef75d95c97f7e1c92ed8e54ac297d540cd517345b1522c22046",
+          "size_bytes": 11648
+        },
+        "train/features.npy": {
+          "sha256": "6644b5bbbe618a30387168079c30f5fe1df66ebafafe165c940702fc5c69839f",
+          "size_bytes": 251632936
+        },
+        "train/l7_codes.bin": {
+          "sha256": "58f60ce2d3291392c51503f04cf84397e0b57cf59e170becd548dc0ba4cf9fa1",
+          "size_bytes": 6044020
+        },
+        "train/manifest.json": {
+          "sha256": "16f583cfb5915f0dc55dfb82ba036029684f7c335abe148c99b8c17b0dfd1c80",
+          "size_bytes": 12924
+        },
+        "train/metadata.npy": {
+          "sha256": "e08ac3f04616ea419319ba910de9dcbb1e992ae77f24103c606a2ee0ce366524",
+          "size_bytes": 86085292
+        },
+        "train/quality.npy": {
+          "sha256": "746c4eafe288c24f67accda42c18bb0ce8bc7430738a250b4223377616c65f42",
+          "size_bytes": 46353604
+        },
+        "train/supervision.npy": {
+          "sha256": "43b1f7e13d7be206b47fd5bf8d68e4ca1a49afc89ab550b493a66f89677ca7cc",
+          "size_bytes": 3311086
+        }
+      },
+      "processed_artifacts_before_after_match": true,
+      "task_artifacts": {
+        "DoS/manifest.json": {
+          "sha256": "55a5b928387073ad466bae0e1ef8b9f37fac98c540aa5202670f64ae4363014e",
+          "size_bytes": 1428
+        },
+        "DoS/members.npy": {
+          "sha256": "365319257693a4fb744d738ea7b475d65638c37cc85d88331e166ba0b2a28c65",
+          "size_bytes": 1148652
+        },
+        "DoS/windows.npy": {
+          "sha256": "0e786cc4386d4ebb7166790c16b9be51ef0ceb3daa6d51cd6e164614f98ede94",
+          "size_bytes": 31800
+        },
+        "Exploits/manifest.json": {
+          "sha256": "43a04537b2687f6975010b43ca1db20b010a568099d890daa80089fc127eab89",
+          "size_bytes": 1438
+        },
+        "Exploits/members.npy": {
+          "sha256": "9b549f3b11de788f7cd0200d6794ac95981c5dd4fc73e8bd45e3fe605969a528",
+          "size_bytes": 2135904
+        },
+        "Exploits/windows.npy": {
+          "sha256": "1e5e696ee3b7c4709d37d2d274beef860353fe5551754d479dea8478a825e36f",
+          "size_bytes": 55320
+        },
+        "Fuzzers/manifest.json": {
+          "sha256": "b63b0bdb2ce9fdb649bc9711abb4b3da2e56ea404ca1db174702a2494e4c5fed",
+          "size_bytes": 1436
+        },
+        "Fuzzers/members.npy": {
+          "sha256": "9aca79954fbcd97046e302ddf0429d4b83a46b1b42e718707d43102bad9ecda1",
+          "size_bytes": 1368948
+        },
+        "Fuzzers/windows.npy": {
+          "sha256": "bce64c647f4d108898e87aea18eb7d66f4647e82db66584f07f5fc8f10e27d63",
+          "size_bytes": 34056
+        },
+        "Generic/manifest.json": {
+          "sha256": "fa73a3fe22040395fd669a46981e9f7c1ab2d90ae98d90272596e5e99721b607",
+          "size_bytes": 1436
+        },
+        "Generic/members.npy": {
+          "sha256": "28e89b9ca50af2b73e63e57b52a3d800badae248a05610c8c4802c485eb78213",
+          "size_bytes": 1555536
+        },
+        "Generic/windows.npy": {
+          "sha256": "47cc235b0c256ebc8b61b7c41567825aa4ca3dfccfb292b90d0b141103f4c0f8",
+          "size_bytes": 41352
+        },
+        "Reconnaissance/manifest.json": {
+          "sha256": "59f857974b83e460ac838c0600f83c0c1eede4f725f093defc9ad3a266ab8bcd",
+          "size_bytes": 1443
+        },
+        "Reconnaissance/members.npy": {
+          "sha256": "46dc93c33d6f5b84ddf7ff1c68956851eeed55e5a978075768e341237ffcbdb6",
+          "size_bytes": 1896792
+        },
+        "Reconnaissance/windows.npy": {
+          "sha256": "1fbc323127aa30f716ab0c4198637b401dfc2698ebc11cb2c588446d359d4f7e",
+          "size_bytes": 51768
+        },
+        "manifest.json": {
+          "sha256": "d20970c559c8f443cd4c098fc0559b1308e79579e6543059f3d9b8f5817a22b1",
+          "size_bytes": 5059
+        },
+        "physical_windows.npy": {
+          "sha256": "84ae72b94fb2b03e72f70e7b93783d0ea11f6ebfbbafae606fc47df5560efa6a",
+          "size_bytes": 328633
+        },
+        "sequences.json": {
+          "sha256": "888f2df6fd9830eceb55922a32d225bf908865fc2d418726079301d29bae9b60",
+          "size_bytes": 1925
+        }
+      },
+      "task_artifacts_before_after_match": true
+    },
+    "largest_graphs": [
+      {
+        "category": "Generic",
+        "connected_components": 1,
+        "directed_edges": 14854,
+        "flow_count": 1061,
+        "learner_array_payload_bytes": 404341,
+        "node_counts": {
+          "flow": 1061,
+          "host": 22,
+          "host_pair": 96,
+          "port": 954,
+          "protocol": 2,
+          "service": 12
+        },
+        "window_id": 142192744
+      },
+      {
+        "category": "DoS",
+        "connected_components": 1,
+        "directed_edges": 8456,
+        "flow_count": 604,
+        "learner_array_payload_bytes": 230704,
+        "node_counts": {
+          "flow": 604,
+          "host": 22,
+          "host_pair": 89,
+          "port": 625,
+          "protocol": 2,
+          "service": 11
+        },
+        "window_id": 142421988
+      },
+      {
+        "category": "Exploits",
+        "connected_components": 1,
+        "directed_edges": 6538,
+        "flow_count": 467,
+        "learner_array_payload_bytes": 178607,
+        "node_counts": {
+          "flow": 467,
+          "host": 27,
+          "host_pair": 95,
+          "port": 501,
+          "protocol": 2,
+          "service": 12
+        },
+        "window_id": 142192745
+      },
+      {
+        "category": "Generic",
+        "connected_components": 1,
+        "directed_edges": 6510,
+        "flow_count": 465,
+        "learner_array_payload_bytes": 177949,
+        "node_counts": {
+          "flow": 465,
+          "host": 22,
+          "host_pair": 91,
+          "port": 534,
+          "protocol": 2,
+          "service": 12
+        },
+        "window_id": 142421989
+      },
+      {
+        "category": "Reconnaissance",
+        "connected_components": 1,
+        "directed_edges": 6086,
+        "flow_count": 435,
+        "learner_array_payload_bytes": 165971,
+        "node_counts": {
+          "flow": 435,
+          "host": 27,
+          "host_pair": 79,
+          "port": 390,
+          "protocol": 3,
+          "service": 11
+        },
+        "window_id": 142422876
+      },
+      {
+        "category": "Exploits",
+        "connected_components": 1,
+        "directed_edges": 6058,
+        "flow_count": 433,
+        "learner_array_payload_bytes": 165397,
+        "node_counts": {
+          "flow": 433,
+          "host": 27,
+          "host_pair": 93,
+          "port": 418,
+          "protocol": 3,
+          "service": 14
+        },
+        "window_id": 142421995
+      },
+      {
+        "category": "Generic",
+        "connected_components": 1,
+        "directed_edges": 5852,
+        "flow_count": 418,
+        "learner_array_payload_bytes": 159694,
+        "node_counts": {
+          "flow": 418,
+          "host": 23,
+          "host_pair": 85,
+          "port": 406,
+          "protocol": 2,
+          "service": 11
+        },
+        "window_id": 142422886
+      },
+      {
+        "category": "Exploits",
+        "connected_components": 1,
+        "directed_edges": 5782,
+        "flow_count": 413,
+        "learner_array_payload_bytes": 157621,
+        "node_counts": {
+          "flow": 413,
+          "host": 30,
+          "host_pair": 91,
+          "port": 347,
+          "protocol": 2,
+          "service": 10
+        },
+        "window_id": 142422346
+      },
+      {
+        "category": "Reconnaissance",
+        "connected_components": 1,
+        "directed_edges": 5782,
+        "flow_count": 413,
+        "learner_array_payload_bytes": 157329,
+        "node_counts": {
+          "flow": 413,
+          "host": 27,
+          "host_pair": 81,
+          "port": 286,
+          "protocol": 2,
+          "service": 11
+        },
+        "window_id": 142422047
+      },
+      {
+        "category": "Exploits",
+        "connected_components": 1,
+        "directed_edges": 5726,
+        "flow_count": 409,
+        "learner_array_payload_bytes": 156485,
+        "node_counts": {
+          "flow": 409,
+          "host": 25,
+          "host_pair": 86,
+          "port": 449,
+          "protocol": 2,
+          "service": 11
+        },
+        "window_id": 142421991
+      }
+    ],
+    "limitations": [
+      "Array payload calculations exclude Python, allocator, mmap, framework, optimizer, and GPU overhead.",
+      "This audit establishes CPU construction feasibility, not GNN training feasibility.",
+      "Configuration and file hashes establish consistency, not cryptographic authentication.",
+      "Graph-local structural sharing is descriptive and does not establish learned transfer."
+    ],
+    "operation": "Step 4.4 \u2014 Production Graph Audit and Feasibility",
+    "overall": {
+      "benign_flows": 615643,
+      "directed_edge_total": 9449008,
+      "flow_count": 675406,
+      "forward_edge_totals": {
+        "destination_host": 675406,
+        "destination_port": 673737,
+        "host_pair": 675406,
+        "protocol": 675406,
+        "service": 675406,
+        "source_host": 675406,
+        "source_port": 673737
+      },
+      "graph_count": 8889,
+      "graph_size_distributions": {
+        "all_nodes": {
+          "count": 8889,
+          "maximum": 2147.0,
+          "mean": 201.0902238722016,
+          "median": 29.0,
+          "minimum": 6.0,
+          "p95": 758.0,
+          "p99": 824.1200000000008
+        },
+        "connected_components": {
+          "count": 8889,
+          "maximum": 3.0,
+          "mean": 1.1110361120485994,
+          "median": 1.0,
+          "minimum": 1.0,
+          "p95": 2.0,
+          "p99": 2.0
+        },
+        "directed_edges": {
+          "count": 8889,
+          "maximum": 14854.0,
+          "mean": 1063.0001124985938,
+          "median": 98.0,
+          "minimum": 10.0,
+          "p95": 4354.0,
+          "p99": 5018.960000000006
+        },
+        "flow_nodes": {
+          "count": 8889,
+          "maximum": 1061.0,
+          "mean": 75.98222522218472,
+          "median": 7.0,
+          "minimum": 1.0,
+          "p95": 311.0,
+          "p99": 359.1200000000008
+        },
+        "learner_array_payload_bytes": {
+          "count": 8889,
+          "maximum": 404341.0,
+          "mean": 29133.71425357183,
+          "median": 2771.0,
+          "minimum": 333.0,
+          "p95": 119095.0,
+          "p99": 137238.44000000006
+        },
+        "payload_with_verification_ids_bytes": {
+          "count": 8889,
+          "maximum": 412829.0,
+          "mean": 29741.57205534931,
+          "median": 2827.0,
+          "minimum": 341.0,
+          "p95": 121583.0,
+          "p99": 140112.36000000007
+        }
+      },
+      "hypothetical_learner_payload_bytes": 258969586,
+      "hypothetical_payload_with_verification_ids_bytes": 264372834,
+      "malicious_flows": 59763,
+      "node_count_totals": {
+        "flow": 675406,
+        "host": 88082,
+        "host_pair": 211727,
+        "port": 759990,
+        "protocol": 14569,
+        "service": 37717
+      },
+      "relations": {
+        "destination_host": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 88082,
+            "maximum": 162,
+            "mean": 7.667923071683204,
+            "median": 1.0,
+            "minimum": 0,
+            "p95": 35.0,
+            "p99": 51.0
+          },
+          "coverage_fraction": 1.0,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 675406,
+          "missing_flows": 0,
+          "shared_flows_within_relation": 660531,
+          "sharing_denominator_applicable_flows": 675406,
+          "sharing_fraction": 0.9779762098648813
+        },
+        "destination_port": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 759990,
+            "maximum": 648,
+            "mean": 0.8865077172068053,
+            "median": 0.0,
+            "minimum": 0,
+            "p95": 1.0,
+            "p99": 18.0
+          },
+          "coverage_fraction": 0.9975288937320663,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 673737,
+          "missing_flows": 1669,
+          "shared_flows_within_relation": 486875,
+          "sharing_denominator_applicable_flows": 673737,
+          "sharing_fraction": 0.7226484518439688
+        },
+        "host_pair": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 211727,
+            "maximum": 113,
+            "mean": 3.189985216812216,
+            "median": 2.0,
+            "minimum": 1,
+            "p95": 14.0,
+            "p99": 18.0
+          },
+          "coverage_fraction": 1.0,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 675406,
+          "missing_flows": 0,
+          "shared_flows_within_relation": 593072,
+          "sharing_denominator_applicable_flows": 675406,
+          "sharing_fraction": 0.878097026085051
+        },
+        "protocol": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 14569,
+            "maximum": 1002,
+            "mean": 46.35911867664218,
+            "median": 6.0,
+            "minimum": 1,
+            "p95": 222.0,
+            "p99": 275.0
+          },
+          "coverage_fraction": 1.0,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 675406,
+          "missing_flows": 0,
+          "shared_flows_within_relation": 671341,
+          "sharing_denominator_applicable_flows": 675406,
+          "sharing_fraction": 0.9939813978555121
+        },
+        "service": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 37717,
+            "maximum": 802,
+            "mean": 17.907203648222286,
+            "median": 6.0,
+            "minimum": 1,
+            "p95": 68.0,
+            "p99": 123.83999999999651
+          },
+          "coverage_fraction": 1.0,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 675406,
+          "missing_flows": 0,
+          "shared_flows_within_relation": 666355,
+          "sharing_denominator_applicable_flows": 675406,
+          "sharing_fraction": 0.9865991714613136
+        },
+        "source_host": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 88082,
+            "maximum": 142,
+            "mean": 7.667923071683204,
+            "median": 0.0,
+            "minimum": 0,
+            "p95": 36.0,
+            "p99": 53.0
+          },
+          "coverage_fraction": 1.0,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 675406,
+          "missing_flows": 0,
+          "shared_flows_within_relation": 665546,
+          "sharing_denominator_applicable_flows": 675406,
+          "sharing_fraction": 0.9854013733961499
+        },
+        "source_port": {
+          "auxiliary_degree": {
+            "auxiliary_nodes": 759990,
+            "maximum": 47,
+            "mean": 0.8865077172068053,
+            "median": 1.0,
+            "minimum": 0,
+            "p95": 1.0,
+            "p99": 11.0
+          },
+          "coverage_fraction": 0.9975288937320663,
+          "denominator_all_flows": 675406,
+          "flows_with_relation": 673737,
+          "missing_flows": 1669,
+          "shared_flows_within_relation": 152695,
+          "sharing_denominator_applicable_flows": 673737,
+          "sharing_fraction": 0.2266388813439072
+        }
+      },
+      "singleton_flow_graphs": 1214
+    },
+    "per_category": {
+      "DoS": {
+        "benign_flows": 92474,
+        "directed_edge_total": 1339494,
+        "flow_count": 95705,
+        "forward_edge_totals": {
+          "destination_host": 95705,
+          "destination_port": 95611,
+          "host_pair": 95705,
+          "protocol": 95705,
+          "service": 95705,
+          "source_host": 95705,
+          "source_port": 95611
+        },
+        "graph_count": 1317,
+        "graph_size_distributions": {
+          "all_nodes": {
+            "count": 1317,
+            "maximum": 1353.0,
+            "mean": 190.71981776765375,
+            "median": 14.0,
+            "minimum": 6.0,
+            "p95": 753.0,
+            "p99": 816.6799999999998
+          },
+          "connected_components": {
+            "count": 1317,
+            "maximum": 3.0,
+            "mean": 1.0797266514806378,
+            "median": 1.0,
+            "minimum": 1.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "directed_edges": {
+            "count": 1317,
+            "maximum": 8456.0,
+            "mean": 1017.0797266514807,
+            "median": 28.0,
+            "minimum": 10.0,
+            "p95": 4326.0,
+            "p99": 5147.519999999998
+          },
+          "flow_nodes": {
+            "count": 1317,
+            "maximum": 604.0,
+            "mean": 72.66894457099468,
+            "median": 2.0,
+            "minimum": 1.0,
+            "p95": 309.0,
+            "p99": 367.67999999999984
+          },
+          "learner_array_payload_bytes": {
+            "count": 1317,
+            "maximum": 230704.0,
+            "mean": 27863.827638572515,
+            "median": 806.0,
+            "minimum": 333.0,
+            "p95": 118329.8,
+            "p99": 140359.19999999995
+          },
+          "payload_with_verification_ids_bytes": {
+            "count": 1317,
+            "maximum": 235536.0,
+            "mean": 28445.17919514047,
+            "median": 822.0,
+            "minimum": 341.0,
+            "p95": 120801.8,
+            "p99": 143300.63999999996
+          }
+        },
+        "hypothetical_learner_payload_bytes": 36696661,
+        "hypothetical_payload_with_verification_ids_bytes": 37462301,
+        "malicious_flows": 3231,
+        "node_count_totals": {
+          "flow": 95705,
+          "host": 10854,
+          "host_pair": 29784,
+          "port": 108197,
+          "protocol": 1823,
+          "service": 4815
+        },
+        "relations": {
+          "destination_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 10854,
+              "maximum": 86,
+              "mean": 8.817486640869726,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 37.0,
+              "p99": 53.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95705,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 94084,
+            "sharing_denominator_applicable_flows": 95705,
+            "sharing_fraction": 0.9830625359176637
+          },
+          "destination_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 108197,
+              "maximum": 401,
+              "mean": 0.883675148109467,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 0.9990178151611724,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95611,
+            "missing_flows": 94,
+            "shared_flows_within_relation": 68087,
+            "sharing_denominator_applicable_flows": 95611,
+            "sharing_fraction": 0.7121251738816663
+          },
+          "host_pair": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 29784,
+              "maximum": 56,
+              "mean": 3.2133024442653775,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 14.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95705,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 84540,
+            "sharing_denominator_applicable_flows": 95705,
+            "sharing_fraction": 0.883339428452014
+          },
+          "protocol": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 1823,
+              "maximum": 538,
+              "mean": 52.498628634119584,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 228.0,
+              "p99": 288.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95705,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 95005,
+            "sharing_denominator_applicable_flows": 95705,
+            "sharing_fraction": 0.9926858575831984
+          },
+          "service": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 4815,
+              "maximum": 423,
+              "mean": 19.87642782969886,
+              "median": 6.0,
+              "minimum": 1,
+              "p95": 71.0,
+              "p99": 133.85999999999967
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95705,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 94367,
+            "sharing_denominator_applicable_flows": 95705,
+            "sharing_fraction": 0.9860195392090277
+          },
+          "source_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 10854,
+              "maximum": 105,
+              "mean": 8.817486640869726,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 39.0,
+              "p99": 56.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95705,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 94157,
+            "sharing_denominator_applicable_flows": 95705,
+            "sharing_fraction": 0.9838252964839872
+          },
+          "source_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 108197,
+              "maximum": 28,
+              "mean": 0.883675148109467,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 11.0
+            },
+            "coverage_fraction": 0.9990178151611724,
+            "denominator_all_flows": 95705,
+            "flows_with_relation": 95611,
+            "missing_flows": 94,
+            "shared_flows_within_relation": 21559,
+            "sharing_denominator_applicable_flows": 95611,
+            "sharing_fraction": 0.22548660718954933
+          }
+        },
+        "singleton_flow_graphs": 538
+      },
+      "Exploits": {
+        "benign_flows": 156569,
+        "directed_edge_total": 2490152,
+        "flow_count": 177976,
+        "forward_edge_totals": {
+          "destination_host": 177976,
+          "destination_port": 177598,
+          "host_pair": 177976,
+          "protocol": 177976,
+          "service": 177976,
+          "source_host": 177976,
+          "source_port": 177598
+        },
+        "graph_count": 2297,
+        "graph_size_distributions": {
+          "all_nodes": {
+            "count": 2297,
+            "maximum": 1104.0,
+            "mean": 210.21158032215934,
+            "median": 42.0,
+            "minimum": 6.0,
+            "p95": 766.0,
+            "p99": 839.04
+          },
+          "connected_components": {
+            "count": 2297,
+            "maximum": 3.0,
+            "mean": 1.0483239007400957,
+            "median": 1.0,
+            "minimum": 1.0,
+            "p95": 1.0,
+            "p99": 2.0
+          },
+          "directed_edges": {
+            "count": 2297,
+            "maximum": 6538.0,
+            "mean": 1084.088811493252,
+            "median": 154.0,
+            "minimum": 10.0,
+            "p95": 4368.0,
+            "p99": 4970.5599999999995
+          },
+          "flow_nodes": {
+            "count": 2297,
+            "maximum": 467.0,
+            "mean": 77.48193295602961,
+            "median": 11.0,
+            "minimum": 1.0,
+            "p95": 312.0,
+            "p99": 355.03999999999996
+          },
+          "learner_array_payload_bytes": {
+            "count": 2297,
+            "maximum": 178607.0,
+            "mean": 29731.07531562908,
+            "median": 4247.0,
+            "minimum": 333.0,
+            "p95": 119431.19999999998,
+            "p99": 135624.31999999998
+          },
+          "payload_with_verification_ids_bytes": {
+            "count": 2297,
+            "maximum": 182343.0,
+            "mean": 30350.930779277318,
+            "median": 4335.0,
+            "minimum": 341.0,
+            "p95": 121927.19999999998,
+            "p99": 138464.63999999998
+          }
+        },
+        "hypothetical_learner_payload_bytes": 68292280,
+        "hypothetical_payload_with_verification_ids_bytes": 69716088,
+        "malicious_flows": 21407,
+        "node_count_totals": {
+          "flow": 177976,
+          "host": 28810,
+          "host_pair": 59099,
+          "port": 201143,
+          "protocol": 3474,
+          "service": 12354
+        },
+        "relations": {
+          "destination_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 28810,
+              "maximum": 113,
+              "mean": 6.177577230128428,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 33.0,
+              "p99": 49.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177976,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 171408,
+            "sharing_denominator_applicable_flows": 177976,
+            "sharing_fraction": 0.9630961477952084
+          },
+          "destination_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 201143,
+              "maximum": 192,
+              "mean": 0.8829439751818358,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 17.0
+            },
+            "coverage_fraction": 0.9978761181282869,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177598,
+            "missing_flows": 378,
+            "shared_flows_within_relation": 128068,
+            "sharing_denominator_applicable_flows": 177598,
+            "sharing_fraction": 0.7211117242311287
+          },
+          "host_pair": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 59099,
+              "maximum": 113,
+              "mean": 3.0114891960946886,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 13.0,
+              "p99": 17.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177976,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 152356,
+            "sharing_denominator_applicable_flows": 177976,
+            "sharing_fraction": 0.8560480064727829
+          },
+          "protocol": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 3474,
+              "maximum": 401,
+              "mean": 51.230857800805985,
+              "median": 10.0,
+              "minimum": 1,
+              "p95": 231.0,
+              "p99": 276.27
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177976,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 177496,
+            "sharing_denominator_applicable_flows": 177976,
+            "sharing_fraction": 0.997303007147031
+          },
+          "service": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 12354,
+              "maximum": 233,
+              "mean": 14.406346122713291,
+              "median": 3.0,
+              "minimum": 1,
+              "p95": 64.0,
+              "p99": 115.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177976,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 173982,
+            "sharing_denominator_applicable_flows": 177976,
+            "sharing_fraction": 0.9775587719692543
+          },
+          "source_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 28810,
+              "maximum": 114,
+              "mean": 6.177577230128428,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 33.0,
+              "p99": 51.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177976,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 174803,
+            "sharing_denominator_applicable_flows": 177976,
+            "sharing_fraction": 0.9821717534948532
+          },
+          "source_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 201143,
+              "maximum": 40,
+              "mean": 0.8829439751818358,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 11.0
+            },
+            "coverage_fraction": 0.9978761181282869,
+            "denominator_all_flows": 177976,
+            "flows_with_relation": 177598,
+            "missing_flows": 378,
+            "shared_flows_within_relation": 40107,
+            "sharing_denominator_applicable_flows": 177598,
+            "sharing_fraction": 0.22583024583610176
+          }
+        },
+        "singleton_flow_graphs": 22
+      },
+      "Fuzzers": {
+        "benign_flows": 96472,
+        "directed_edge_total": 1594946,
+        "flow_count": 114063,
+        "forward_edge_totals": {
+          "destination_host": 114063,
+          "destination_port": 113579,
+          "host_pair": 114063,
+          "protocol": 114063,
+          "service": 114063,
+          "source_host": 114063,
+          "source_port": 113579
+        },
+        "graph_count": 1411,
+        "graph_size_distributions": {
+          "all_nodes": {
+            "count": 1411,
+            "maximum": 920.0,
+            "mean": 208.48405386250886,
+            "median": 40.0,
+            "minimum": 6.0,
+            "p95": 769.0,
+            "p99": 832.7000000000003
+          },
+          "connected_components": {
+            "count": 1411,
+            "maximum": 3.0,
+            "mean": 1.15024805102764,
+            "median": 1.0,
+            "minimum": 1.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "directed_edges": {
+            "count": 1411,
+            "maximum": 5698.0,
+            "mean": 1130.3656980864635,
+            "median": 210.0,
+            "minimum": 10.0,
+            "p95": 4466.0,
+            "p99": 5094.600000000001
+          },
+          "flow_nodes": {
+            "count": 1411,
+            "maximum": 407.0,
+            "mean": 80.8384124734231,
+            "median": 15.0,
+            "minimum": 1.0,
+            "p95": 319.0,
+            "p99": 363.9000000000001
+          },
+          "learner_array_payload_bytes": {
+            "count": 1411,
+            "maximum": 155355.0,
+            "mean": 30964.710843373494,
+            "median": 5739.0,
+            "minimum": 333.0,
+            "p95": 121917.0,
+            "p99": 138853.5
+          },
+          "payload_with_verification_ids_bytes": {
+            "count": 1411,
+            "maximum": 158611.0,
+            "mean": 31611.418143160878,
+            "median": 5859.0,
+            "minimum": 341.0,
+            "p95": 124469.0,
+            "p99": 141764.7
+          }
+        },
+        "hypothetical_learner_payload_bytes": 43691207,
+        "hypothetical_payload_with_verification_ids_bytes": 44603711,
+        "malicious_flows": 17591,
+        "node_count_totals": {
+          "flow": 114063,
+          "host": 12486,
+          "host_pair": 32056,
+          "port": 127254,
+          "protocol": 2475,
+          "service": 5837
+        },
+        "relations": {
+          "destination_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 12486,
+              "maximum": 103,
+              "mean": 9.135271504084574,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 36.0,
+              "p99": 52.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 114063,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 113640,
+            "sharing_denominator_applicable_flows": 114063,
+            "sharing_fraction": 0.9962915231056522
+          },
+          "destination_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 127254,
+              "maximum": 165,
+              "mean": 0.8925377591274145,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 2.0,
+              "p99": 17.0
+            },
+            "coverage_fraction": 0.9957567309293986,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 113579,
+            "missing_flows": 484,
+            "shared_flows_within_relation": 85063,
+            "sharing_denominator_applicable_flows": 113579,
+            "sharing_fraction": 0.7489324611063665
+          },
+          "host_pair": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 32056,
+              "maximum": 65,
+              "mean": 3.5582418268030946,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 14.25,
+              "p99": 18.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 114063,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 103661,
+            "sharing_denominator_applicable_flows": 114063,
+            "sharing_fraction": 0.9088047833214977
+          },
+          "protocol": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 2475,
+              "maximum": 336,
+              "mean": 46.086060606060606,
+              "median": 11.0,
+              "minimum": 1,
+              "p95": 221.0,
+              "p99": 280.25999999999976
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 114063,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 113514,
+            "sharing_denominator_applicable_flows": 114063,
+            "sharing_fraction": 0.9951868704137188
+          },
+          "service": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 5837,
+              "maximum": 199,
+              "mean": 19.541373993489806,
+              "median": 9.0,
+              "minimum": 1,
+              "p95": 69.0,
+              "p99": 126.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 114063,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 113412,
+            "sharing_denominator_applicable_flows": 114063,
+            "sharing_fraction": 0.994292627758344
+          },
+          "source_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 12486,
+              "maximum": 91,
+              "mean": 9.135271504084574,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 38.0,
+              "p99": 53.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 114063,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 113635,
+            "sharing_denominator_applicable_flows": 114063,
+            "sharing_fraction": 0.9962476876813691
+          },
+          "source_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 127254,
+              "maximum": 30,
+              "mean": 0.8925377591274145,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 11.0
+            },
+            "coverage_fraction": 0.9957567309293986,
+            "denominator_all_flows": 114063,
+            "flows_with_relation": 113579,
+            "missing_flows": 484,
+            "shared_flows_within_relation": 24019,
+            "sharing_denominator_applicable_flows": 113579,
+            "sharing_fraction": 0.21147395205099534
+          }
+        },
+        "singleton_flow_graphs": 55
+      },
+      "Generic": {
+        "benign_flows": 120378,
+        "directed_edge_total": 1812348,
+        "flow_count": 129612,
+        "forward_edge_totals": {
+          "destination_host": 129612,
+          "destination_port": 129057,
+          "host_pair": 129612,
+          "protocol": 129612,
+          "service": 129612,
+          "source_host": 129612,
+          "source_port": 129057
+        },
+        "graph_count": 1715,
+        "graph_size_distributions": {
+          "all_nodes": {
+            "count": 1715,
+            "maximum": 2147.0,
+            "mean": 195.64314868804664,
+            "median": 20.0,
+            "minimum": 6.0,
+            "p95": 752.3,
+            "p99": 814.8599999999999
+          },
+          "connected_components": {
+            "count": 1715,
+            "maximum": 3.0,
+            "mean": 1.2087463556851312,
+            "median": 1.0,
+            "minimum": 1.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "directed_edges": {
+            "count": 1715,
+            "maximum": 14854.0,
+            "mean": 1056.7626822157436,
+            "median": 98.0,
+            "minimum": 10.0,
+            "p95": 4355.799999999999,
+            "p99": 4985.239999999996
+          },
+          "flow_nodes": {
+            "count": 1715,
+            "maximum": 1061.0,
+            "mean": 75.57551020408164,
+            "median": 7.0,
+            "minimum": 1.0,
+            "p95": 311.29999999999995,
+            "p99": 356.5799999999997
+          },
+          "learner_array_payload_bytes": {
+            "count": 1715,
+            "maximum": 404341.0,
+            "mean": 28951.526530612246,
+            "median": 2671.0,
+            "minimum": 333.0,
+            "p95": 119069.29999999999,
+            "p99": 136091.7799999999
+          },
+          "payload_with_verification_ids_bytes": {
+            "count": 1715,
+            "maximum": 412829.0,
+            "mean": 29556.1306122449,
+            "median": 2727.0,
+            "minimum": 341.0,
+            "p95": 121559.69999999998,
+            "p99": 138944.4199999999
+          }
+        },
+        "hypothetical_learner_payload_bytes": 49651868,
+        "hypothetical_payload_with_verification_ids_bytes": 50688764,
+        "malicious_flows": 9234,
+        "node_count_totals": {
+          "flow": 129612,
+          "host": 14457,
+          "host_pair": 39366,
+          "port": 142325,
+          "protocol": 3110,
+          "service": 6658
+        },
+        "relations": {
+          "destination_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 14457,
+              "maximum": 162,
+              "mean": 8.965345507366674,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 37.0,
+              "p99": 52.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129612,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 127931,
+            "sharing_denominator_applicable_flows": 129612,
+            "sharing_fraction": 0.9870305218652594
+          },
+          "destination_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 142325,
+              "maximum": 648,
+              "mean": 0.9067767433690497,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 0.9957179890750857,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129057,
+            "missing_flows": 555,
+            "shared_flows_within_relation": 93097,
+            "sharing_denominator_applicable_flows": 129057,
+            "sharing_fraction": 0.7213634285625731
+          },
+          "host_pair": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 39366,
+              "maximum": 62,
+              "mean": 3.2924859015393997,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 14.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129612,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 115377,
+            "sharing_denominator_applicable_flows": 129612,
+            "sharing_fraction": 0.8901722062771965
+          },
+          "protocol": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 3110,
+              "maximum": 1002,
+              "mean": 41.67588424437299,
+              "median": 3.0,
+              "minimum": 1,
+              "p95": 218.0,
+              "p99": 267.90999999999985
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129612,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 128478,
+            "sharing_denominator_applicable_flows": 129612,
+            "sharing_fraction": 0.991250810110175
+          },
+          "service": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 6658,
+              "maximum": 802,
+              "mean": 19.467107239411234,
+              "median": 7.0,
+              "minimum": 1,
+              "p95": 71.0,
+              "p99": 129.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129612,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 128036,
+            "sharing_denominator_applicable_flows": 129612,
+            "sharing_fraction": 0.9878406320402432
+          },
+          "source_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 14457,
+              "maximum": 142,
+              "mean": 8.965345507366674,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 38.0,
+              "p99": 55.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129612,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 128128,
+            "sharing_denominator_applicable_flows": 129612,
+            "sharing_fraction": 0.988550442860229
+          },
+          "source_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 142325,
+              "maximum": 47,
+              "mean": 0.9067767433690497,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 11.0
+            },
+            "coverage_fraction": 0.9957179890750857,
+            "denominator_all_flows": 129612,
+            "flows_with_relation": 129057,
+            "missing_flows": 555,
+            "shared_flows_within_relation": 33044,
+            "sharing_denominator_applicable_flows": 129057,
+            "sharing_fraction": 0.2560419039649147
+          }
+        },
+        "singleton_flow_graphs": 302
+      },
+      "Reconnaissance": {
+        "benign_flows": 149750,
+        "directed_edge_total": 2212068,
+        "flow_count": 158050,
+        "forward_edge_totals": {
+          "destination_host": 158050,
+          "destination_port": 157892,
+          "host_pair": 158050,
+          "protocol": 158050,
+          "service": 158050,
+          "source_host": 158050,
+          "source_port": 157892
+        },
+        "graph_count": 2149,
+        "graph_size_distributions": {
+          "all_nodes": {
+            "count": 2149,
+            "maximum": 1020.0,
+            "mean": 197.18845974872033,
+            "median": 22.0,
+            "minimum": 8.0,
+            "p95": 749.5999999999999,
+            "p99": 814.0
+          },
+          "connected_components": {
+            "count": 2149,
+            "maximum": 3.0,
+            "mean": 1.093531875290833,
+            "median": 1.0,
+            "minimum": 1.0,
+            "p95": 2.0,
+            "p99": 2.0
+          },
+          "directed_edges": {
+            "count": 2149,
+            "maximum": 6086.0,
+            "mean": 1029.3476035365286,
+            "median": 56.0,
+            "minimum": 14.0,
+            "p95": 4301.599999999999,
+            "p99": 4898.48
+          },
+          "flow_nodes": {
+            "count": 2149,
+            "maximum": 435.0,
+            "mean": 73.54583527221963,
+            "median": 4.0,
+            "minimum": 1.0,
+            "p95": 307.5999999999999,
+            "p99": 350.03999999999996
+          },
+          "learner_array_payload_bytes": {
+            "count": 2149,
+            "maximum": 165971.0,
+            "mean": 28216.644951140064,
+            "median": 1576.0,
+            "minimum": 405.0,
+            "p95": 117626.79999999997,
+            "p99": 133783.31999999998
+          },
+          "payload_with_verification_ids_bytes": {
+            "count": 2149,
+            "maximum": 169451.0,
+            "mean": 28805.011633317823,
+            "median": 1608.0,
+            "minimum": 413.0,
+            "p95": 120087.59999999998,
+            "p99": 136583.63999999998
+          }
+        },
+        "hypothetical_learner_payload_bytes": 60637570,
+        "hypothetical_payload_with_verification_ids_bytes": 61901970,
+        "malicious_flows": 8300,
+        "node_count_totals": {
+          "flow": 158050,
+          "host": 21475,
+          "host_pair": 51422,
+          "port": 181071,
+          "protocol": 3687,
+          "service": 8053
+        },
+        "relations": {
+          "destination_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 21475,
+              "maximum": 105,
+              "mean": 7.359720605355064,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 36.0,
+              "p99": 50.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 158050,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 153468,
+            "sharing_denominator_applicable_flows": 158050,
+            "sharing_fraction": 0.9710091743119266
+          },
+          "destination_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 181071,
+              "maximum": 207,
+              "mean": 0.871989440606171,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 0.9990003163555837,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 157892,
+            "missing_flows": 158,
+            "shared_flows_within_relation": 112560,
+            "sharing_denominator_applicable_flows": 157892,
+            "sharing_fraction": 0.7128923568008512
+          },
+          "host_pair": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 51422,
+              "maximum": 88,
+              "mean": 3.0735871805841857,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 14.0,
+              "p99": 18.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 158050,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 137138,
+            "sharing_denominator_applicable_flows": 158050,
+            "sharing_fraction": 0.867687440683328
+          },
+          "protocol": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 3687,
+              "maximum": 361,
+              "mean": 42.86682940059669,
+              "median": 2.0,
+              "minimum": 1,
+              "p95": 218.0,
+              "p99": 268.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 158050,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 156848,
+            "sharing_denominator_applicable_flows": 158050,
+            "sharing_fraction": 0.9923948117684277
+          },
+          "service": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 8053,
+              "maximum": 221,
+              "mean": 19.626226251086553,
+              "median": 6.0,
+              "minimum": 1,
+              "p95": 70.39999999999964,
+              "p99": 122.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 158050,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 156558,
+            "sharing_denominator_applicable_flows": 158050,
+            "sharing_fraction": 0.9905599493831067
+          },
+          "source_host": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 21475,
+              "maximum": 115,
+              "mean": 7.359720605355064,
+              "median": 0.0,
+              "minimum": 0,
+              "p95": 36.0,
+              "p99": 52.0
+            },
+            "coverage_fraction": 1.0,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 158050,
+            "missing_flows": 0,
+            "shared_flows_within_relation": 154823,
+            "sharing_denominator_applicable_flows": 158050,
+            "sharing_fraction": 0.9795824106295477
+          },
+          "source_port": {
+            "auxiliary_degree": {
+              "auxiliary_nodes": 181071,
+              "maximum": 30,
+              "mean": 0.871989440606171,
+              "median": 1.0,
+              "minimum": 0,
+              "p95": 1.0,
+              "p99": 11.0
+            },
+            "coverage_fraction": 0.9990003163555837,
+            "denominator_all_flows": 158050,
+            "flows_with_relation": 157892,
+            "missing_flows": 158,
+            "shared_flows_within_relation": 33966,
+            "sharing_denominator_applicable_flows": 157892,
+            "sharing_fraction": 0.21512172877663213
+          }
+        },
+        "singleton_flow_graphs": 297
+      }
+    },
+    "representative_graphs": [
+      {
+        "attack_count": 2,
+        "benign_count": 0,
+        "category": "DoS",
+        "checks_passed": true,
+        "connected_components": 1,
+        "directed_edges": 28,
+        "flow_count": 2,
+        "learner_array_payload_bytes": 806,
+        "node_counts": {
+          "flow": 2,
+          "host": 4,
+          "host_pair": 2,
+          "port": 4,
+          "protocol": 1,
+          "service": 2
+        },
+        "selection": "closest flow count to category median; earliest window breaks ties",
+        "window_id": 142192756
+      },
+      {
+        "attack_count": 11,
+        "benign_count": 0,
+        "category": "Exploits",
+        "checks_passed": true,
+        "connected_components": 1,
+        "directed_edges": 154,
+        "flow_count": 11,
+        "learner_array_payload_bytes": 4279,
+        "node_counts": {
+          "flow": 11,
+          "host": 9,
+          "host_pair": 6,
+          "port": 14,
+          "protocol": 1,
+          "service": 3
+        },
+        "selection": "closest flow count to category median; earliest window breaks ties",
+        "window_id": 142192797
+      },
+      {
+        "attack_count": 15,
+        "benign_count": 0,
+        "category": "Fuzzers",
+        "checks_passed": true,
+        "connected_components": 1,
+        "directed_edges": 210,
+        "flow_count": 15,
+        "learner_array_payload_bytes": 5739,
+        "node_counts": {
+          "flow": 15,
+          "host": 2,
+          "host_pair": 1,
+          "port": 16,
+          "protocol": 1,
+          "service": 1
+        },
+        "selection": "closest flow count to category median; earliest window breaks ties",
+        "window_id": 142192820
+      },
+      {
+        "attack_count": 7,
+        "benign_count": 0,
+        "category": "Generic",
+        "checks_passed": true,
+        "connected_components": 2,
+        "directed_edges": 98,
+        "flow_count": 7,
+        "learner_array_payload_bytes": 2699,
+        "node_counts": {
+          "flow": 7,
+          "host": 4,
+          "host_pair": 2,
+          "port": 5,
+          "protocol": 2,
+          "service": 2
+        },
+        "selection": "closest flow count to category median; earliest window breaks ties",
+        "window_id": 142193089
+      },
+      {
+        "attack_count": 4,
+        "benign_count": 0,
+        "category": "Reconnaissance",
+        "checks_passed": true,
+        "connected_components": 1,
+        "directed_edges": 56,
+        "flow_count": 4,
+        "learner_array_payload_bytes": 1592,
+        "node_counts": {
+          "flow": 4,
+          "host": 8,
+          "host_pair": 4,
+          "port": 6,
+          "protocol": 2,
+          "service": 1
+        },
+        "selection": "closest flow count to category median; earliest window breaks ties",
+        "window_id": 142192748
+      }
+    ],
+    "resources": {
+      "audit_wall_seconds": 119.2460450000001,
+      "binding_seconds": 38.05375930000014,
+      "construction_latency_milliseconds": {
+        "count": 8889,
+        "maximum": 27.47810000005302,
+        "mean": 2.540175790304974,
+        "median": 1.3564999999289284,
+        "minimum": 0.3647999999429885,
+        "p95": 7.7146999999513355,
+        "p99": 10.212884000056876
+      },
+      "flows_per_audit_wall_second": 5663.969819711836,
+      "flows_per_construction_second": 29912.191712157957,
+      "graphs_per_audit_wall_second": 74.54335277954077,
+      "graphs_per_construction_second": 393.6735417354481,
+      "hypothetical_all_graph_learner_payload_bytes": 258969586,
+      "hypothetical_all_graph_payload_with_verification_ids_bytes": 264372834,
+      "hypothetical_payload_is_not_measured_disk_or_gpu_memory": true,
+      "lazy_loading_and_construction_seconds": 22.57962260002091,
+      "loader_initialization_seconds": {
+        "count": 10,
+        "maximum": 0.8012447999999495,
+        "mean": 0.7361338800000112,
+        "median": 0.7454575000000432,
+        "minimum": 0.6266537999999855,
+        "p95": 0.7946111700000301,
+        "p99": 0.7999180739999656
+      },
+      "loader_initialization_total_seconds": 7.361338800000112,
+      "maximum_learner_graph_payload_bytes": 404341.0,
+      "maximum_payload_with_verification_ids_bytes": 412829.0,
+      "peak_process_working_set_bytes": null,
+      "peak_process_working_set_method": "Windows GetProcessMemoryInfo unavailable"
+    },
+    "scope": {
+      "allocation": "unique-benign-v1",
+      "dataset": "NF-UNSW-NB15-v3",
+      "graph_persistence": false,
+      "graphs_constructed_exactly_once": 8889,
+      "partition": "train",
+      "preprocessing": "F0-v1",
+      "validation_test_access": false,
+      "window_ms": 10000
+    },
+    "verdict": "PASS"
+  },
+  "production_summary": {
+    "audit_wall_seconds_measured": 119.2460450000001,
+    "benign_flows": 615643,
+    "directed_edges": 9449008,
+    "flow_nodes": 675406,
+    "graphs": 8889,
+    "hypothetical_all_graph_learner_payload_bytes_calculated": 258969586,
+    "lazy_loading_and_construction_seconds_measured": 22.57962260002091,
+    "malicious_flows": 59763,
+    "maximum_graph": {
+      "category": "Generic",
+      "connected_components": 1,
+      "directed_edges": 14854,
+      "flow_count": 1061,
+      "learner_array_payload_bytes": 404341,
+      "node_counts": {
+        "flow": 1061,
+        "host": 22,
+        "host_pair": 96,
+        "port": 954,
+        "protocol": 2,
+        "service": 12
+      },
+      "window_id": 142192744
+    },
+    "maximum_learner_array_payload_bytes_calculated": 404341.0,
+    "no_missing_duplicated_isolated_or_truncated_flow_nodes": true,
+    "peak_process_ram": "unavailable in Step 4.4; researcher accepted deferral to Phase 5",
+    "singleton_flow_graphs": 1214,
+    "total_graph_local_nodes": 1787491
+  },
+  "regression": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "elapsed_seconds": 50.999,
+    "errors": 0,
+    "failures": 0,
+    "skips": 0,
+    "tests": 156
+  },
+  "researcher_approvals": {
+    "deferred_peak_ram_measurement": "accepted",
+    "professor_approval": "separate and pending",
+    "step_4_3_loader_integrity_correction": "approved",
+    "step_4_5": "closure package prepared; final approval pending",
+    "steps_4_1_through_4_4": "approved"
+  },
+  "scientific_interpretation": {
+    "claim_boundary": "structural sharing is descriptive and does not establish learned knowledge transfer",
+    "graph_size": "strongly skewed; median seven and maximum 1,061 Flow nodes",
+    "source_port_sharing": "substantially lower than other relations in the audited population",
+    "structural_hubs": "high-degree Protocol, Service and destination-Port nodes were observed"
+  },
+  "synthetic_reference": {
+    "directed_edges": 76,
+    "flows": 6,
+    "forward_destination_indices": {
+      "destination_host": [
+        1,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "destination_port": [
+        1,
+        1,
+        2,
+        4,
+        3
+      ],
+      "host_pair": [
+        0,
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "protocol": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "service": [
+        0,
+        0,
+        1,
+        2
+      ],
+      "source_host": [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1
+      ],
+      "source_port": [
+        0,
+        0,
+        0,
+        3,
+        4
+      ]
+    },
+    "forward_edges": 38,
+    "labels": [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0
+    ],
+    "node_counts": {
+      "Flow": 6,
+      "Host": 4,
+      "HostPair": 5,
+      "Port": 5,
+      "Protocol": 3,
+      "Service": 3
+    },
+    "reverse_edges": 38,
+    "total_nodes": 26,
+    "verification": "all exact node features, labels, edges, reverse edges and counts passed"
+  }
+}

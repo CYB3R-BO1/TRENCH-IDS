@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0, 1, 2 and 3 are formally researcher-approved and closed. Phase 3 closure and methodology v1.4 were approved on 2026-12-04 after independent review and CR01–CR03 reconciliation. Step 3.10d authorizes the final closure commit and annotated `phase3-frozen` tag; verify the actual tag separately. Phase 4 remains unauthorized.
+**Status:** Phases 0–3 are formally researcher-approved and closed. Steps 4.1–4.4 are researcher-approved. Step 4.5 has prepared methodology v1.5 and the Phase 4 closure package with status `READY_FOR_RESEARCHER_APPROVAL`; Phase 4 is not yet formally closed or frozen. Phase 5 remains unauthorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -10,7 +10,7 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 01 | Dataset acquisition and understanding | Closed — researcher approved 2026-11-30 |
 | 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
 | 03 | Attack analysis and task construction | Closed — researcher approved 2026-12-04 |
-| 04 | Heterogeneous graph construction | Not authorized |
+| 04 | Heterogeneous graph construction | Closure package ready — final researcher approval pending |
 | 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
 
 ## Human approval gate
@@ -214,6 +214,31 @@ Phase 3 used only the verified strict-training metadata and approved F0-v1 refer
 - **Evidence:** [phase3_results.json](evidence/phase-3/phase3_results.json) and [verification_bundle.zip](evidence/phase-3/verification_bundle.zip).
 - **Status:** Steps 3.10a–3.10c complete. Step 3.10d authorizes final closure-status updates, commit, push and the annotated `phase3-frozen` tag. The actual remote tag object and peeled commit must be verified separately; Phase 4 is not authorized.
 
-## Phase 4 handoff — not authorized
+## Phase 4 operation record
 
-After formal Phase 3 closure, a separately approved Phase 4 operation must specify exact heterogeneous node/edge schemas, seven semantic relation groups, port/protocol/service applicability, identity-free predictive representations, deterministic construction, task-scoped loading, synthetic graph fixtures, connectivity/size checks, oversized-graph behavior and resource measurements. Historical graph counts must not be assumed to survive the strict completed-flow and controlled-membership policies. No graph construction or model training is currently authorized.
+### Steps 4.1–4.2 — Graph schema and construction specification
+
+- **Purpose:** Freeze a simple heterogeneous representation and a leakage-controlled task-scoped loading boundary before implementation.
+- **Approved result:** Six node types (Flow, Host, directed HostPair, protocol-qualified Port, Protocol and exact valid Service), seven semantic relations and fourteen forward/reverse computational edge types. Flow nodes retain F0-v1; auxiliary nodes use `[1.0]`. Identities are graph-local grouping keys, not predictive magnitudes or global vocabularies.
+- **Boundary:** One independent graph per authorized controlled task window; canonical first-occurrence indexing; duplicates retained; unavailable services omit their edge; no cross-window, future-task or held-out graph state.
+
+### Step 4.3 — Implementation and synthetic verification
+
+- **Purpose:** Implement deterministic lazy graph conversion and verify it against the approved six-flow fixture.
+- **Result:** [graph_construct.py](src/graph_construct.py) and [test_graph_construct.py](tests/test_graph_construct.py) preserve the 26-node, 76-directed-edge reference exactly. An independent correction binds each loading session to the verified task configuration, authoritative preprocessing manifest and consumed file identities and rejects substituted or redirected inputs.
+- **Verification:** 12 focused graph tests and 156 complete repository tests passed. No production graph was accessed during implementation verification.
+- **Limitations:** Logical task-scoped loading is not an operating-system sandbox; graph benefit and model feasibility remain untested.
+
+### Step 4.4 — Production graph audit and feasibility
+
+- **Purpose:** Construct and independently inspect every approved primary training graph lazily without persisting a graph dataset.
+- **Result:** PASS. All 8,889 graphs and 675,406 Flow nodes reconciled exactly, comprising 1,787,491 graph-local nodes and 9,449,008 directed edges. There were 1,214 singleton-flow graphs and no missing, duplicated, isolated or truncated flows.
+- **Measured evidence:** Median graph size was 7 flows, P95 311 and maximum 1,061; the largest graph had 2,147 nodes and 14,854 directed edges. Source-port sharing was 22.66%, substantially below the other relation groups. Lazy loading/construction took 22.580 seconds and the complete audit 119.246 seconds. Maximum learner array payload was calculated as 404,341 bytes.
+- **Evidence:** Original audit program and exact results are preserved in the Phase 4 [verification bundle](evidence/phase-4/verification_bundle.zip); consolidated results are in [phase4_results.json](evidence/phase-4/phase4_results.json).
+- **Limitations:** Peak process RAM was unavailable and is researcher-approved for deferral to Phase 5. Calculated array payload is not measured process, framework or GPU memory. Structural sharing does not establish learned transfer.
+
+### Step 4.5 — Phase review and closure preparation
+
+- **Purpose:** Preserve the approved implementation and evidence, advance the methodology to v1.5 and record remaining model-stage obligations without adding experiments.
+- **Result:** Exactly two graph files, two Phase 4 evidence files and four root documents form the closure candidate. Frozen preprocessing and task artifacts remain unchanged.
+- **Status:** `READY_FOR_RESEARCHER_APPROVAL`. Phase 4 is not formally closed or frozen; no closure commit, push or tag is authorized by this preparation step. Phase 5 remains unauthorized.
