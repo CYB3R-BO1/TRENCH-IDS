@@ -4,7 +4,7 @@
 
 This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at `step1-frozen` and Phase 2 at `phase2-frozen`.
 
-Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized. Professor approval remains separate.
+Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized. Professor approval remains separate.
 
 ## Human-guided workflow
 
@@ -19,7 +19,7 @@ Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and S
 
 - The prepared `data/processed/NF-UNSW-NB15-v3/F0-v1/train/` directory and `temporal_exclusions.json` are immutable.
 - The Phase 2 root manifest is a closure snapshot. A separately authorized held-out operation may update only the root index and must leave the train arrays, train manifest and exclusions unchanged.
-- Validation and test preparation remain unauthorized. Do not create, inspect or transform their feature arrays.
+- The separately authorized `data/processed/NF-UNSW-NB15-v3/F0-v1-validation/` root is a protected Phase 5 evaluation artifact. It must not update or replace the frozen training root. Test preparation remains unauthorized.
 - Preprocessing is single-process. Never delete, overwrite or regenerate F0-v1 to satisfy a check; verification is read-only.
 
 ## Protected Phase 3 artifacts
@@ -39,6 +39,15 @@ Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and S
 - Preserve the six-node, seven-relation and fourteen-edge representation; frozen F0-v1 Flow features; constant auxiliary features; directed HostPair identities; protocol-qualified ports; and exact valid L7 byte identities.
 - Trusted loading must remain bound to the verified task configuration, authoritative preprocessing manifest and consumed file identities. Learner-facing graph objects must not expose unrestricted arrays or raw structural identities.
 - Preserve [phase4_results.json](evidence/phase-4/phase4_results.json) and [verification_bundle.zip](evidence/phase-4/verification_bundle.zip). The closure record includes final researcher approval; the bundle preserves the original audit evidence.
+
+## Protected Phase 5 implementation and evidence
+
+- Preserve [models.py](src/models.py), [train.py](src/train.py), [validation.py](src/validation.py) and [test_models.py](tests/test_models.py) at their approved identities. Do not change architectures, initialization, metrics, threshold logic, lazy traversal or validation binding without a separately authorized implementation operation.
+- The architecture roles are fixed for closure review: Flat MLP conventional baseline, Host-aware GNN restricted graph baseline, Heterogeneous GNN primary research architecture, and Flat-plus-structural MLP strongest static baseline/proposed transfer comparator.
+- Preserve the common recipe: 38-dimensional F0-v1 input, 32-dimensional hidden/relation representations, ReLU, Adam `0.001`, zero weight decay, unweighted mean-per-graph BCE-with-logits, Float32, one graph per chronological cyclic update, 2,297 updates, seeds 11/23/37/53/71, checkpoints 0/23/230/575/1149/2297 and CPU with four PyTorch intra-operation threads.
+- Preserve `data/experiments/phase5/step53/` and `step54/` checkpoints, learning curves and results as ignored local evidence. Do not overwrite, resume or reinterpret a run as a new seed.
+- Preserve [phase5_results.json](evidence/phase-5/phase5_results.json) and [verification_bundle.zip](evidence/phase-5/verification_bundle.zip). Published driver copies are documented portability derivatives because the private originals contained personal absolute paths; original identities remain recorded.
+- Static validation-development evidence does not authorize transfer, continual learning, natural-traffic evaluation or test access. The exact Structural-MLP transfer matrix requires Phase 6 approval.
 
 ## Information-access and learner rules
 
@@ -60,8 +69,8 @@ Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and S
 - Fail closed on checksum, schema, count, validity, authorization, temporal, conservation or publication errors. Never silently repair, clip, wrap, impute or reassign records.
 - Preserve stable dataset-qualified record IDs, exact physical-window membership and deterministic ordering.
 - Distinguish measured results from expectations. Report negative results, unavailable evidence and limitations; hashes establish consistency, not authentication.
-- No model training, validation/test preparation, sensitivity construction or ToN-IoT processing is authorized by the Phase 4 closure.
+- No additional model training, validation/test preparation, sensitivity construction or ToN-IoT processing is authorized by the Phase 5 closure preparation.
 
 ## Current gate
 
-Only the final Phase 4 status-only commit, push and annotated `phase4-frozen` tag are authorized. Verify the tag against the closure commit. Preserve all frozen artifacts. No further repository mutation or Phase 5 operation is authorized without separate researcher approval.
+Only the final Phase 5 approval-status update, exact ten-path closure commit, push and annotated `phase5-frozen` tag are authorized. Verify the tag against the final closure commit and preserve every frozen/local experiment artifact. Do not begin Phase 6 or perform additional training, evaluation or data preparation.

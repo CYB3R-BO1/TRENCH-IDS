@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0–4 are formally researcher-approved and closed. Methodology v1.5 and Step 4.5 were approved on 2026-12-08; closure verdict `PASS_RESEARCHER_APPROVED`. The final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized.
+**Status:** Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -11,7 +11,8 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 02 | Data validation and preprocessing | Closed (researcher approved 2026-11-30) |
 | 03 | Attack analysis and task construction | Closed — researcher approved 2026-12-04 |
 | 04 | Heterogeneous graph construction | Closed — researcher approved 2026-12-08 |
-| 05–12 | Models, transfer, continual learning and evaluation | Not authorized |
+| 05 | Static detection and representation learning | Closed — researcher approved 2026-12-11 |
+| 06–12 | Transfer, continual learning and final evaluation | Not authorized |
 
 ## Human approval gate
 
@@ -242,3 +243,40 @@ Phase 3 used only the verified strict-training metadata and approved F0-v1 refer
 - **Purpose:** Preserve the approved implementation and evidence, advance the methodology to v1.5 and record remaining model-stage obligations without adding experiments.
 - **Result:** Exactly two graph files, two Phase 4 evidence files and four root documents form the closure candidate. Frozen preprocessing and task artifacts remain unchanged.
 - **Status:** `PASS_RESEARCHER_APPROVED`. Preparation checkpoint `af5b2fa8d9b275def72572291c426b4f641b0b92` passed final review; methodology v1.5 and Phase 4 were formally approved on 2026-12-08. Final status-only commit, push and annotated `phase4-frozen` tag are authorized; verify the actual tag separately. Phase 5 remains unauthorized.
+
+## Phase 5 operation record
+
+Phase 5 uses the frozen task-scoped graph representation and a separately authorized validation-only F0-v1 root. Its consolidated closure candidate is [phase5_results.json](evidence/phase-5/phase5_results.json); original numerical results, plots and publication-safe driver derivatives are in [verification_bundle.zip](evidence/phase-5/verification_bundle.zip).
+
+### Step 5.1 — Model and development protocol
+
+- **Purpose:** Freeze lightweight static architectures, learner/evaluator boundaries, common optimization, metrics and the validation-development procedure before implementation.
+- **Approved result:** Four models share the 38→32 flow encoder and one-logit classifier: Flat MLP, Host-aware GNN, seven-relation Heterogeneous GNN and Flat-plus-structural MLP. Graph branches use graph-local means and `log1p(degree)`; the structural baseline computes fixed statistics from original F0 rather than learned embeddings.
+- **Boundary:** One lazy graph per update, no validation access by the optimizer, raw-logit ranking metrics and no test preparation.
+
+### Step 5.2 — Implementation and synthetic verification
+
+- **Purpose:** Implement the four architectures, deterministic training/evaluation utilities and bound validation adapter without production training.
+- **Result:** [models.py](src/models.py), [train.py](src/train.py), [validation.py](src/validation.py) and [test_models.py](tests/test_models.py) preserve exact parameter counts of 2,337/6,561/17,121/18,465. Corrections use raw logits for AP/AUROC, an O(N log N) tied-score threshold selector, lazy continuous-optimizer training and exact validation ordering/conservation.
+- **Verification:** Focused synthetic tests cover aggregation, missing relations, learning, checkpoint continuity, ranking saturation, threshold equivalence and validation authorization. The complete closure regression contains 173 passing tests.
+- **Limitations:** Logical access boundaries are not an OS sandbox; no production model was trained in Step 5.2.
+
+### Step 5.3 — Engineering pilot and resource feasibility
+
+- **Purpose:** Prepare only strict validation, verify split-local membership, benchmark execution and run the seed-11 Exploits pilot.
+- **Result:** The separate validation root contains 354,582 records and remains independent of frozen training. Exploits validation contains 1,164 graphs, 89,780 flows, 10,518 malicious and 79,262 benign observations. All four models completed 2,297 updates and six full-validation checkpoints.
+- **Execution:** Python 3.13.5, NumPy 2.2.4, PyTorch 2.14.0+cu130 and scikit-learn 1.7.2. CPU with four PyTorch intra-operation threads was selected from resource measurements; CUDA feasibility was bounded to the benchmark workload.
+- **Evidence:** Original driver/results remain local and are publication-preserved in the Phase 5 bundle; checkpoints and full curves remain ignored with recorded identities.
+
+### Step 5.4 — Static detection experiments
+
+- **Purpose:** Complete seeds 23, 37, 53 and 71 for every architecture and combine them with the compatible seed-11 pilot.
+- **Result:** Twenty runs completed 45,940 optimizer updates and 120 checkpoint evaluations under identical exposure. Final AP mean ± sample SD was 0.986294±0.007596 Flat, 0.993376±0.000811 Host, 0.997615±0.001218 Heterogeneous and 0.998081±0.000793 Structural.
+- **Interpretation:** Context-aware models learned faster. Heterogeneous and Structural exceeded Flat on every seed. Heterogeneous exceeded Host on every seed, while Heterogeneous-versus-Structural outcomes were mixed near the ceiling. These are controlled Exploits validation-development results, not natural-traffic, test, transfer or continual-learning evidence.
+
+### Step 5.5 — Model selection and closure preparation
+
+- **Purpose:** Freeze the research roles and common recipe, preserve exact experiment evidence, advance methodology to v1.6 and prepare Phase 5 for final review.
+- **Approved selection:** Flat is the conventional baseline; Host is the restricted graph baseline; Heterogeneous is the primary research architecture; Structural is the strongest observed static baseline and proposed transfer comparator. Heterogeneous is selected for identifiable learned relation representations, not superior static AP over Structural.
+- **Frozen recipe:** F0-v1, 32-dimensional hidden/relation representations, ReLU, Adam `0.001`, zero weight decay, unweighted mean-per-graph BCE-with-logits, Float32, chronological cyclic one-graph updates, 2,297 updates, five seeds, six checkpoints, CPU/four threads and continuous optimizer state.
+- **Status:** `PASS_RESEARCHER_APPROVED`. Steps 5.1–5.5, methodology v1.6, model selection, frozen recipe and closure package were formally approved on 2026-12-11; closure status `CLOSED_RESEARCHER_APPROVED`. Final commit, push and the annotated `phase5-frozen` tag are authorized, with separate verification required. The exact Phase 6 transfer matrix, natural-traffic/test evaluation and professor approval remain pending.
