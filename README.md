@@ -2,15 +2,15 @@
 
 Transferable representation learning for continual heterogeneous graph-based network intrusion detection.
 
-**Current status:** Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized. Professor approval remains separate and pending.
+**Current status:** Phases 0–6 are formally researcher-approved and closed. Step 6.5 and methodology v1.7 were approved on 2026-12-16; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase6-frozen` tag are authorized and must be verified separately. Phase 7 remains unauthorized. Professor approval remains separate and pending.
 
-This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. The rebuilt pipeline constructs verified task-scoped heterogeneous graphs lazily and has completed controlled static detection experiments; no graph dataset has been persisted and no transfer or continual-learning experiment has begun.
+This solo research project investigates whether representations learned from previous attack categories help a binary intrusion detector adapt to new categories, which network relations contribute to transfer, and whether validated relation guidance improves continual learning. The rebuilt pipeline constructs verified task-scoped heterogeneous graphs lazily and has completed the prespecified controlled directional-transfer matrix. No graph dataset has been persisted; relation-specific and continual-learning experiments have not begun.
 
 ## Repository navigation
 
 | Path | Purpose |
 |---|---|
-| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.6 — Phase 5 closure candidate pending researcher approval |
+| [METHODOLOGY.md](METHODOLOGY.md) | Methodology v1.7 — researcher-approved Phase 6 closure |
 | [FLOW.md](FLOW.md) | Operation history, approvals, evidence and next gate |
 | [AGENTS.md](AGENTS.md) | Human-guided execution, artifact protection and information-access rules |
 | [src/preprocess.py](src/preprocess.py) | Approved checksum-gated UNSW F0-v1 preprocessing implementation |
@@ -23,6 +23,8 @@ This solo research project investigates whether representations learned from pre
 | [src/train.py](src/train.py) | Shared deterministic training, evaluation, threshold and checkpoint utilities |
 | [src/validation.py](src/validation.py) | Bound validation membership and graph-loading adapter |
 | [tests/test_models.py](tests/test_models.py) | 17 focused model, metric, training and validation tests |
+| [src/transfer.py](src/transfer.py) | Approved directional-transfer initialization, provenance, orchestration and metric utilities |
+| [tests/test_transfer.py](tests/test_transfer.py) | 10 focused transfer and checkpoint-provenance tests |
 | [evidence/phase-1/](evidence/phase-1/) | Phase 1 dataset-inspection evidence and feature dictionary |
 | [evidence/phase-2/](evidence/phase-2/) | Phase 2 policies, preprocessing evidence and verification bundle |
 | [phase3_results.json](evidence/phase-3/phase3_results.json) | Consolidated Phase 3 policies, measurements, identities and closure state |
@@ -31,6 +33,9 @@ This solo research project investigates whether representations learned from pre
 | [verification_bundle.zip](evidence/phase-4/verification_bundle.zip) | Original Step 4.4 audit program, results and reproduction inventory |
 | [phase5_results.json](evidence/phase-5/phase5_results.json) | Consolidated model definitions, validation-development results and artifact identities |
 | [verification_bundle.zip](evidence/phase-5/verification_bundle.zip) | Publication-safe Step 5.3/5.4 drivers, original results, plots and inventory |
+| [phase6_results.json](evidence/phase-6/phase6_results.json) | Consolidated transfer matrix, per-seed measurements, verification and closure state |
+| [phase6_final_report.md](evidence/phase-6/phase6_final_report.md) | Phase 6 scientific results and closure-readiness report |
+| [verification_bundle.zip](evidence/phase-6/verification_bundle.zip) | Reproducibility drivers, manifest, verification evidence and publication figures |
 | [archive/](archive/) | Preserved historical research and evidence |
 | `data/` | Local raw, processed and task artifacts; intentionally Git-ignored |
 
@@ -67,9 +72,17 @@ The Heterogeneous GNN is the selected primary research architecture because it e
 
 All results concern one supervised controlled Exploits validation-development population. They do not establish natural-traffic or independent test performance, statistical equivalence, knowledge transfer or continual-learning benefit.
 
+## Phase 6 directional-transfer result
+
+The approved matrix compares scratch, full warm-start, encoder-only, frozen-source and frozen-random arms across six directed heterogeneous-GNN contrasts and one prespecified Structural-MLP comparator, five seeds and six checkpoints. It comprises 175 logical configurations, 155 unique completed fits and 1,050 logical checkpoint measurements. Step 6.5 independently reconciled all evidence, including 321,580 optimizer updates in the 140 newly completed fits.
+
+At the final 2,297-update endpoint, 14 of 35 comparisons were positive, 19 negligible and 2 negative under the approved descriptive ±0.001 AP margin. All 35 showed positive zero-shot, frozen-representation and AUTC advantages. Generic→Exploits and Fuzzers→Exploits had mean final transfer above the positive margin; Exploits→Generic had a negative classifier-reuse effect in all seeds. Heterogeneous superiority over the Structural comparator remains unestablished.
+
+These are paired controlled validation-development measurements. Near-ceiling AP, shared references, supervised population construction, dataset-specific shortcuts and five-seed reuse of the same traffic limit inference. The descriptive margin is not statistical equivalence, and the results do not establish relation-specific transfer, continual retention, natural-traffic generalization or reserved-test performance.
+
 ## Verification commands
 
-Run the complete 173-test synthetic regression suite in the approved Phase 5 environment:
+Run the complete 183-test synthetic regression suite in the approved Phase 5/6 environment:
 
 ```powershell
 python -B -m unittest discover -s tests
@@ -85,4 +98,4 @@ Do not rerun task preparation, preprocessing, validation preparation, the produc
 
 ## Next gate
 
-Steps 5.1–5.5, methodology v1.6, the selected Heterogeneous research architecture, frozen training recipe and Phase 5 closure package were formally researcher-approved on 2026-12-11. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the tag against the closure commit after creation. Phase 6 transfer learning remains unauthorized, and professor approval remains pending.
+Steps 6.1–6.5 and methodology v1.7 were formally researcher-approved on 2026-12-16. Phase 6 closure verdict is `PASS_RESEARCHER_APPROVED` and status is `CLOSED_RESEARCHER_APPROVED`. The authorized closure commit, push and annotated `phase6-frozen` tag require separate identity verification. Phase 7 remains unauthorized, and professor approval remains pending.

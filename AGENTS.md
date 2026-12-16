@@ -4,7 +4,7 @@
 
 This is the active clean-rebuild workspace for TRENCH-IDS. Read [METHODOLOGY.md](METHODOLOGY.md) and [FLOW.md](FLOW.md) completely before changing anything. Historical research is preserved in `archive/`; the original Step 1 layout is frozen at `step1-frozen` and Phase 2 at `phase2-frozen`.
 
-Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized. Professor approval remains separate.
+Phases 0–6 are formally researcher-approved and closed. Step 6.5 and methodology v1.7 were approved on 2026-12-16; verdict `PASS_RESEARCHER_APPROVED`, status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase6-frozen` tag are authorized and require separate verification. Phase 7 remains unauthorized. Professor approval remains separate.
 
 ## Human-guided workflow
 
@@ -47,7 +47,16 @@ Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and me
 - Preserve the common recipe: 38-dimensional F0-v1 input, 32-dimensional hidden/relation representations, ReLU, Adam `0.001`, zero weight decay, unweighted mean-per-graph BCE-with-logits, Float32, one graph per chronological cyclic update, 2,297 updates, seeds 11/23/37/53/71, checkpoints 0/23/230/575/1149/2297 and CPU with four PyTorch intra-operation threads.
 - Preserve `data/experiments/phase5/step53/` and `step54/` checkpoints, learning curves and results as ignored local evidence. Do not overwrite, resume or reinterpret a run as a new seed.
 - Preserve [phase5_results.json](evidence/phase-5/phase5_results.json) and [verification_bundle.zip](evidence/phase-5/verification_bundle.zip). Published driver copies are documented portability derivatives because the private originals contained personal absolute paths; original identities remain recorded.
-- Static validation-development evidence does not authorize transfer, continual learning, natural-traffic evaluation or test access. The exact Structural-MLP transfer matrix requires Phase 6 approval.
+- Static validation-development artifacts remain frozen. Phase 6 transfer used only the separately authorized matrix and does not authorize continual learning, natural-traffic evaluation or test access.
+
+## Protected Phase 6 implementation and evidence
+
+- Preserve [transfer.py](src/transfer.py) and [test_transfer.py](tests/test_transfer.py) at their closure-candidate identities. They reuse the frozen Phase 5 architectures and implement provenance-bound reference loading, the five approved arms, trainable-only frozen optimizers, zero-shot ordering and matched transfer metrics.
+- Preserve `data/experiments/phase6/step63/` and `step64/` as ignored original evidence. Do not overwrite completed checkpoints or curves, resume a completed fit, discard partial-attempt evidence or reinterpret reused fits as independent runs.
+- Preserve the 175 logical configurations, 155 unique fits, 321,580 completed new-fit updates and 1,050 logical checkpoint measurements. Discarded host-interruption computation is separate and must not be added to scientific exposure totals.
+- Preserve [phase6_results.json](evidence/phase-6/phase6_results.json), [phase6_final_report.md](evidence/phase-6/phase6_final_report.md) and [verification_bundle.zip](evidence/phase-6/verification_bundle.zip) at their final approved identities. The original Step 6.4 results remain private and byte-identical; the bundled derivative changes only one personal executable path and is explicitly distinguished by fingerprint.
+- The ±0.001 final-transfer classification margin is descriptive, not an equivalence test. Retain negative, negligible and contradictory results. Do not select seeds, tune the frozen recipe or replace the primary final-budget endpoint.
+- Phase 6 findings concern supervised controlled validation-development populations. They do not establish relation-specific transfer, continual retention, natural-traffic generalization, reserved-test performance or Heterogeneous superiority over Structural.
 
 ## Information-access and learner rules
 
@@ -69,8 +78,8 @@ Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and me
 - Fail closed on checksum, schema, count, validity, authorization, temporal, conservation or publication errors. Never silently repair, clip, wrap, impute or reassign records.
 - Preserve stable dataset-qualified record IDs, exact physical-window membership and deterministic ordering.
 - Distinguish measured results from expectations. Report negative results, unavailable evidence and limitations; hashes establish consistency, not authentication.
-- No additional model training, validation/test preparation, sensitivity construction or ToN-IoT processing is authorized by the Phase 5 closure preparation.
+- No additional model or transfer training, validation/test preparation, sensitivity construction, relation masking, continual-learning implementation or ToN-IoT processing is authorized by the Phase 6 closure preparation.
 
 ## Current gate
 
-Only the final Phase 5 approval-status update, exact ten-path closure commit, push and annotated `phase5-frozen` tag are authorized. Verify the tag against the final closure commit and preserve every frozen/local experiment artifact. Do not begin Phase 6 or perform additional training, evaluation or data preparation.
+Only the authorized nine-path Phase 6 closure commit, push and annotated `phase6-frozen` tag operation is permitted. Verify the tag against the exact closure commit and preserve every frozen/local experiment artifact. Do not begin Phase 7, run more transfer experiments or access test data without separate researcher authorization.

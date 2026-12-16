@@ -1,9 +1,9 @@
 # TRENCH-IDS
 ## Transferable Representation Learning for Continual Heterogeneous Graph-Based Network Intrusion Detection
 
-**Version:** 1.6 — Phase 5 closure (researcher-approved 2026-12-11)
+**Version:** 1.7 — Phase 6 closure (researcher-approved 2026-12-16)
 **Date:** 2026-12-11
-**Status:** Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized. Professor approval remains separate and pending.
+**Status:** Phases 0–6 are formally researcher-approved and closed. Step 6.5 and methodology v1.7 were approved on 2026-12-16; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase6-frozen` tag are authorized and require separate verification. Phase 7 remains unauthorized. Professor approval remains separate and pending.
 
 This document defines the research direction and validation plan, not a predetermined winning algorithm. The [initial proposal](archive/INITIAL_METHODOLOGY.md) and [frozen Step 1 research](archive/step-1/STEP1_FINAL_REPORT.md) are historical evidence. The original reproducible layout is available at the [step1-frozen tag](https://github.com/CYB3R-BO1/TRENCH-IDS/tree/step1-frozen). The active protocol amendments approved in Phase 0 are recorded below; the historical no-replay specification remains unchanged. Further changes to frozen decisions require explicit approval and renewed verification where applicable.
 
@@ -300,7 +300,7 @@ Steps 5.1–5.4 are researcher-approved. The approved implementation uses native
 
 All models use a `38 → 32` ReLU flow encoder and one raw binary output logit. The Flat MLP adds a `32 → 32` hidden projection. Each graph branch aggregates applicable flow representations by graph-local relation-specific mean, concatenates `log1p(degree)`, then applies an independent `33 → 32` ReLU transform. Source and destination roles remain independent. The Heterogeneous GNN uses all seven approved relations and concatenation/projection fusion; its pre-fusion relation embeddings and parameter groups remain identifiable. The Structural MLP instead computes fixed graph-local means of the original 38 F0 features plus `log1p(degree)` and projects each 39-dimensional statistic independently, without learned aggregation.
 
-The Heterogeneous GNN is selected as the primary research architecture because its independently identifiable learned relation representations align with the transfer objective. The Structural MLP is retained as the strongest static baseline and proposed transfer comparator. This is a research-role decision, not a claim that the Heterogeneous GNN achieved superior static detection. The exact Structural-MLP transfer matrix remains subject to Phase 6 approval.
+The Heterogeneous GNN is selected as the primary research architecture because its independently identifiable learned relation representations align with the transfer objective. The Structural MLP is retained as the strongest static baseline and proposed transfer comparator. This is a research-role decision, not a claim that the Heterogeneous GNN achieved superior static detection. At Phase 5 closure the exact Structural-MLP transfer matrix remained subject to Phase 6 approval; the subsequently approved scope is recorded in Phase 6 below.
 
 ### Frozen training and evaluation recipe
 
@@ -329,30 +329,36 @@ Context-aware models learned faster than Flat under matched exposure. Heterogene
 
 These are controlled Exploits validation-development results, not independent test estimates. Supervised task construction may create contextual shortcuts. Five seeds characterize initialization/optimization variability on the same data, not independent traffic populations. The evidence establishes neither statistical equivalence nor superiority between Heterogeneous and Structural, and static gains do not establish transfer or continual-learning benefit. Historical exposure remains qualified by A17; natural-traffic evaluation, test evaluation and professor approval remain pending. Sampled RSS may be below the absolute process peak.
 
-**Output/gate:** Approved implementations, 173 passing regression tests, a verified validation boundary, twenty completed static runs and a frozen primary architecture/training recipe. Step 5.5, methodology v1.6 and Phase 5 were formally researcher-approved on 2026-12-11; verdict `PASS_RESEARCHER_APPROVED`. Phase 6 remains unauthorized.
+**Output/gate:** Approved implementations, 173 passing regression tests, a verified validation boundary, twenty completed static runs and a frozen primary architecture/training recipe. Step 5.5, methodology v1.6 and Phase 5 were formally researcher-approved on 2026-12-11; verdict `PASS_RESEARCHER_APPROVED`. Phase 6 was unauthorized at this gate and was authorized separately afterward.
 
 ## Phase 6 — Knowledge transfer investigation
 
 **Objective:** Measure actual source-to-target transfer before developing preservation mechanisms.
 
-1. Use Exploits → Fuzzers as the first engineering pilot (adequate archived support and relation contrast); one seed/small predetermined subset for debugging, not scientific proof.
-2. Train source only; preserve encoder, classifier and configuration.
-3. Measure zero-shot detection before target-dependent fitting; compare with a seed-matched untrained detector and report prevalence.
-4. Compare matched arms:
+The approved primary matrix uses the Heterogeneous GNN for DoS→Fuzzers, Fuzzers→DoS, Generic→Exploits, Exploits→Generic, Exploits→Fuzzers and Fuzzers→Exploits, plus the prespecified Structural-MLP Exploits→Fuzzers comparator. Every direction uses seeds 11, 23, 37, 53 and 71. Source references are independently trained final 2,297-update checkpoints bound to trusted Phase 5 evidence. Target adaptation uses the frozen recipe: Adam `0.001`, zero weight decay, unweighted mean-per-graph BCE-with-logits, Float32, one lazy graph per chronological cyclic update and checkpoints 0/23/230/575/1149/2297.
+
+Compare five matched training arms and one evaluation-only reference:
 
 | Arm | Initialization |
 |---|---|
 | Target-only scratch | Random encoder and fresh head |
 | Full warm-start | Source encoder and source head |
 | Encoder-only transfer | Source encoder and fresh head paired with scratch |
-| Frozen encoder transfer | Frozen source encoder and trainable fresh head |
-| Untrained reference | No learning; zero-shot reference |
+| Frozen-source | Frozen source encoder and trainable fresh head |
+| Frozen-random | Frozen seed-matched random encoder and trainable fresh head |
+| Untrained reference | Seed-matched initial model; evaluation only |
 
-Reset target optimizer state consistently. Match target examples, update budget, learning-rate schedule, traversal and validation access. Report source pretraining cost separately. The archived 10-second budget is U = max eligible training graph count, one graph per update, chronological cyclic traversal; validate computational feasibility before freezing a revised recipe. The archived checkpoint fractions are 0, 1%, 10%, 25%, 50%, 100%, rounded up and deduplicated. Zero is the zero-shot comparison; positive checkpoints measure matched target learning.
+Each arm has an independent model and fresh optimizer; frozen arms optimize only the 33-parameter classifier. Comparable arms receive identical target graph order and cumulative flow exposure. Zero-shot evaluation precedes target-training graph access and uses the exact logit≥0 fixed decision without target-derived threshold calibration. Positive checkpoints additionally report validation-selected recall under the empirical 1% FPR cap. AP and AUROC use raw logits pooled over the complete controlled target validation population.
 
-Define directional transfer T(A→B) = AP(pretrained on A, then trained on B) − AP(scratch trained on B). Final matched-budget AP advantage is the primary transfer endpoint, early learning curves secondary. Encoder-only comparisons isolate representation reuse from classifier reuse. Record positive, negative and negligible transfer, including reverse directions. Use validation for development measurements; seal confirmatory test outputs.
+Final matched-budget overall transfer remains primary: `T = AP_full_warm − AP_scratch`. Secondary measurements are encoder transfer `T_enc = AP_encoder_only − AP_scratch`, classifier reuse `T_head = AP_full_warm − AP_encoder_only`, frozen representation advantage `T_frozen = AP_frozen_source − AP_frozen_random`, zero-shot advantage `Z = AP_full_warm(0) − AP_scratch(0)`, and trapezoidal AUTC of the matched warm-start advantage over actual normalized checkpoint updates including zero. The arithmetic identity `T = T_enc + T_head` is mandatory. The descriptive labels are positive for `T > 0.001`, negative for `T < -0.001` and negligible otherwise; this is not a statistical equivalence test.
 
-**Output/gate:** Directional transfer measurements and learning curves; quantify where previous knowledge helps, harms or has no effect.
+The completed matrix contains 175 logical configurations, 155 unique fits, 140 new Step 6.4 fits, 10 reused Step 6.3 pilot fits and 5 compatible Phase 5 scratch references. The 140 new fits performed 321,580 completed-fit optimizer updates. There are 1,050 logical arm-checkpoint measurements and 35 direction-seed comparisons. Final transfer was positive in 14, negligible in 19 and negative in 2 comparisons. Every comparison had positive zero-shot, frozen-representation and AUTC advantages. Generic→Exploits and Fuzzers→Exploits had mean final transfer above the positive margin; Exploits→Generic had a negative classifier-reuse effect in all seeds. The Heterogeneous-versus-Structural Exploits→Fuzzers transfer difference was mixed across seeds, so architecture superiority remains unestablished.
+
+Two host interruptions were resumed without scientific-code changes. Nine partial checkpoint files were preserved. Their discarded computation is bounded at 1,724–4,592 updates and excluded from completed-fit exposure totals because the exact post-checkpoint work is unrecoverable. Independent Step 6.5 verification passed logical coverage, source states, artifacts, matched exposures, confusion metrics, fixed thresholds, calibration boundaries, FPR caps, transfer arithmetic, AUTC and frozen-encoder integrity. The complete 183-test regression suite passed.
+
+These findings concern supervised controlled validation-development populations. Shared references, paired dependence, contextual shortcuts, dataset-specific structure, near-ceiling AP and five seeds on the same traffic constrain inference. Strong frozen-source gains do not alone establish higher absolute or category-specific representation quality. Similar transfer from distinct sources may reflect general malicious-versus-benign discrimination. Relation-specific transfer, continual retention, natural-traffic generalization and reserved-test performance remain unverified.
+
+**Output/gate:** Phase 6 evidence and methodology v1.7 were formally researcher-approved on 2026-12-16. Verdict `PASS_RESEARCHER_APPROVED`; status `CLOSED_RESEARCHER_APPROVED`. The closure commit, push and annotated freeze tag are authorized with separate identity verification. Phase 7 is not authorized.
 
 ## Phase 7 — Relation-specific transfer analysis
 
@@ -508,10 +514,10 @@ References motivate the design; they do not establish the novelty or expected pe
 
 ## 7. Decision register
 
-**Frozen/approved:** domain-incremental binary flow detection; UNSW primary/ToN secondary; graph-based relation transfer with matched comparisons; AP; fine-tuning/EWC/replay comparators; leakage-controlled evaluation; A01–A18; exact UNSW identity and stable IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; the 112-policy primary task specification; reviewed task implementation; 10-second unique-benign training membership; six directional contrasts; five order seeds; five training seeds; canonical manifests and primary sequence identities; the six-node, seven-relation, fourteen-edge task-scoped graph representation; exact graph-local structural identities; constant auxiliary features; lazy verified construction; the complete primary training graph audit; four static architectures and their stated roles; the Heterogeneous GNN as primary research architecture; the Structural MLP as strongest static baseline/proposed transfer comparator; and the common Phase 5 training recipe, budget, checkpoints and CPU execution configuration.
+**Frozen/approved:** domain-incremental binary flow detection; UNSW primary/ToN secondary; graph-based relation transfer with matched comparisons; AP; fine-tuning/EWC/replay comparators; leakage-controlled evaluation; A01–A18; exact UNSW identity and stable IDs; strict completed-flow splits; duplicate retention; fixed parameter-free 38-dimensional F0-v1; explicit partition authorization; the 112-policy primary task specification; reviewed task implementation; 10-second unique-benign training membership; six directional contrasts; five order seeds; five training seeds; canonical manifests and primary sequence identities; the six-node, seven-relation, fourteen-edge task-scoped graph representation; exact graph-local structural identities; constant auxiliary features; lazy verified construction; the complete primary training graph audit; four static architectures and their stated roles; the Heterogeneous GNN as primary research architecture; the Structural MLP as strongest static baseline/proposed transfer comparator; the common Phase 5 training recipe, budget, checkpoints and CPU execution configuration; and the researcher-approved Phase 6 Steps 6.1–6.4 transfer protocol, implementation and complete directional experiment matrix.
 
-**Provisional:** overall primary-category eligibility beyond the completed Exploits development task, independent test and natural-traffic support, ToN-IoT rebuild policy, the Phase 6 transfer matrix, continual-learning breadth and confirmatory resource caps. Amendments require approval and renewed validation where applicable.
+**Provisional:** independent test and natural-traffic support, ToN-IoT rebuild policy, relation-specific transfer attribution, continual-learning breadth and confirmatory resource caps. Amendments require approval and renewed validation where applicable.
 
-**Experimental:** actual graph benefit, learned transfer, relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism.
+**Experimental:** relation contribution, estimator validity, prototype design, warm-up, fusion, continual-learning performance, weighting direction, memory lifecycle and any adaptive mechanism. Phase 6 provides controlled directional learned-transfer evidence but not natural-traffic generalization or relation-level attribution.
 
-Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 and professor review remain separate and pending.
+Phases 0–6 are formally researcher-approved and closed. Step 6.5 and methodology v1.7 were approved on 2026-12-16 with verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final closure commit, push and annotated `phase6-frozen` tag are authorized and require separate verification. Phase 7 is unauthorized. Professor review remains separate and pending.

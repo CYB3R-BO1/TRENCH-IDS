@@ -1,6 +1,6 @@
 # TRENCH-IDS — Operational flow
 
-**Status:** Phases 0–5 are formally researcher-approved and closed. Steps 5.1–5.5 and methodology v1.6 were approved on 2026-12-11; closure verdict `PASS_RESEARCHER_APPROVED` and status `CLOSED_RESEARCHER_APPROVED`. The final commit, push and annotated `phase5-frozen` tag are authorized; verify the actual tag separately. Phase 6 remains unauthorized.
+**Status:** Phases 0–6 are formally researcher-approved and closed. Step 6.5 and methodology v1.7 were approved on 2026-12-16; verdict `PASS_RESEARCHER_APPROVED`, status `CLOSED_RESEARCHER_APPROVED`. The authorized closure commit, push and annotated `phase6-frozen` tag require separate verification. Phase 7 remains unauthorized.
 
 The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 results are in [phase2_results.json](evidence/phase-2/phase2_results.json); reproducibility artifacts are in [verification_bundle.zip](evidence/phase-2/verification_bundle.zip). Historical research remains in [archive/](archive/).
 
@@ -12,7 +12,8 @@ The authoritative design is [METHODOLOGY.md](METHODOLOGY.md). Compact Phase 2 re
 | 03 | Attack analysis and task construction | Closed — researcher approved 2026-12-04 |
 | 04 | Heterogeneous graph construction | Closed — researcher approved 2026-12-08 |
 | 05 | Static detection and representation learning | Closed — researcher approved 2026-12-11 |
-| 06–12 | Transfer, continual learning and final evaluation | Not authorized |
+| 06 | Directional knowledge transfer | Closed — researcher approved 2026-12-16 |
+| 07–12 | Relation analysis, continual learning and final evaluation | Not authorized |
 
 ## Human approval gate
 
@@ -280,3 +281,41 @@ Phase 5 uses the frozen task-scoped graph representation and a separately author
 - **Approved selection:** Flat is the conventional baseline; Host is the restricted graph baseline; Heterogeneous is the primary research architecture; Structural is the strongest observed static baseline and proposed transfer comparator. Heterogeneous is selected for identifiable learned relation representations, not superior static AP over Structural.
 - **Frozen recipe:** F0-v1, 32-dimensional hidden/relation representations, ReLU, Adam `0.001`, zero weight decay, unweighted mean-per-graph BCE-with-logits, Float32, chronological cyclic one-graph updates, 2,297 updates, five seeds, six checkpoints, CPU/four threads and continuous optimizer state.
 - **Status:** `PASS_RESEARCHER_APPROVED`. Steps 5.1–5.5, methodology v1.6, model selection, frozen recipe and closure package were formally approved on 2026-12-11; closure status `CLOSED_RESEARCHER_APPROVED`. Final commit, push and the annotated `phase5-frozen` tag are authorized, with separate verification required. The exact Phase 6 transfer matrix, natural-traffic/test evaluation and professor approval remain pending.
+
+## Phase 6 operation record
+
+Phase 6 uses the frozen Phase 5 architectures, training recipe and controlled task/validation populations. Consolidated results are in [phase6_results.json](evidence/phase-6/phase6_results.json); the scientific report is [phase6_final_report.md](evidence/phase-6/phase6_final_report.md), and reproducibility material is in [verification_bundle.zip](evidence/phase-6/verification_bundle.zip).
+
+### Step 6.1 — Directional-transfer protocol
+
+- **Purpose:** Prespecify matched source-to-target comparisons before production transfer training.
+- **Approved result:** Five arms—scratch, full warm-start, encoder-only, frozen-source and frozen-random—use the frozen recipe, target exposure, five seeds and six checkpoints. Final-budget AP advantage at 2,297 updates is primary; zero-shot advantage, encoder/head decomposition, frozen-representation advantage and AUTC are secondary.
+- **Interpretation:** The ±0.001 AP label is descriptive, not statistical equivalence. Target validation is evaluation-only and update zero has no target-derived threshold calibration.
+
+### Step 6.2 — Implementation and synthetic verification
+
+- **Purpose:** Implement checkpoint-provenance binding, transfer initialization, frozen-encoder training, matched traversal and transfer metrics without production data access.
+- **Result:** [transfer.py](src/transfer.py) and [test_transfer.py](tests/test_transfer.py) preserve the frozen Phase 5 architectures and provide the approved five-arm orchestration. Synthetic checks cover exact parameter ownership, independent storage, immutable source state, trainable-only optimizers, zero-shot ordering, provenance rejection and nonuniform AUTC.
+- **Verification:** Ten focused transfer tests passed; the then-current complete suite contained 183 passing tests.
+
+### Step 6.3 — Exploits→Fuzzers engineering pilot
+
+- **Purpose:** Verify real checkpoint provenance, zero-shot ordering, Fuzzers adaptation and practical feasibility for the Heterogeneous and Structural architectures.
+- **Result:** Ten seed-11 full-budget fits completed. Both architectures preserved matched exposure and frozen encoders. The pilot established reproducible positive zero-shot, frozen-representation and early-learning advantages without requiring positive final transfer.
+- **Boundary:** Only Exploits source references and Fuzzers target graphs were accessed; debugging states were discarded and no protocol tuning followed pilot outcomes.
+
+### Step 6.4 — Full directional-transfer matrix
+
+- **Purpose:** Complete the six heterogeneous directions and prespecified Structural Exploits→Fuzzers comparison across five seeds.
+- **Result:** 175 logical configurations reconciled to 155 unique completed fits: 140 new, 10 Step 6.3 reuses and 5 compatible Phase 5 scratch reuses. Newly completed fits performed 321,580 optimizer updates; 1,050 logical arm-checkpoint measurements support 35 direction-seed comparisons.
+- **Findings:** Final transfer labels were 14 positive, 19 negligible and 2 negative. All comparisons had positive zero-shot, frozen-representation and AUTC advantages. Generic→Exploits and Fuzzers→Exploits had mean final transfer above the positive margin; Exploits→Generic had negative classifier reuse in every seed. Heterogeneous superiority over Structural was not established.
+- **Interruptions:** Two host interruptions produced nine preserved partial files. Their completed retries are included once; discarded-attempt work is bounded separately and excluded from the 321,580 completed-fit updates. Resume changes affected only execution and bookkeeping.
+
+### Step 6.5 — Results verification and closure preparation
+
+- **Purpose:** Independently recalculate the complete matrix, preserve original evidence, generate publication figures, document anomalies and prepare methodology v1.7 without new training.
+- **Verification:** Exact logical coverage, source states, artifact hashes, exposures, confusion metrics, zero-logit decisions, no update-zero calibration, FPR caps, transfer identities, AUTC and frozen encoders all passed. The complete regression suite ran 183 tests in 80.710 seconds with no failures, errors or skips.
+- **Evidence:** Original Step 6.3/6.4 evidence remains unchanged. The final manifest binds the unchanged results after publication finalization; the documented pre-finalization manifest hash is not presented as the final identity. A publication-safe Step 6.4-results derivative removes one personal executable path while retaining the original private fingerprint.
+- **Independent review:** Step 6.5 passed numerical, artifact, implementation and publication-readiness review. The review verified all five supplied artifact identities and statically reviewed the transfer implementation and post-interruption driver revisions. It did not rerun production training, independently execute the complete regression suite or directly inspect binary checkpoint contents.
+- **Non-blocking observation:** The final resume driver accepts only recognized host-interruption reasons but does not explicitly enforce a maximum retry count. The actual execution manifest records exactly two interruptions. No scientific implementation change or retraining was required.
+- **Status:** `PASS_RESEARCHER_APPROVED`; closure status `CLOSED_RESEARCHER_APPROVED` as of 2026-12-16. Final commit, push and annotated `phase6-frozen` tag are authorized with separate verification. Phase 7, additional transfer runs and test access remain unauthorized.
